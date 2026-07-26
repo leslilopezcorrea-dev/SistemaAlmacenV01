@@ -1,0 +1,99 @@
+﻿<ul class="nav flex-column mt-3">
+
+    
+        <li class="nav-item">
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="nav-link sidebar-link text-white">
+                Dashboard
+            </a>
+        </li>
+    
+
+    <li class="nav-item">
+
+        <a class="nav-link sidebar-link text-white"
+           data-bs-toggle="collapse"
+           href="#menuCatalogos">
+
+            Catálogos
+
+        </a>
+
+        <div class="collapse" id="menuCatalogos">
+
+            <ul class="nav flex-column ms-3">
+
+                <li>
+                    <a asp-controller="Productos"
+                       asp-action="Index"
+                       class="nav-link sidebar-link text-white">
+
+                        Productos
+
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-link sidebar-link text-white">
+                        Categorías
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </li>
+
+    <li class="nav-item">
+
+        <a class="nav-link sidebar-link text-white"
+           data-bs-toggle="collapse"
+           href="#menuMovimientos">
+
+            Movimientos
+
+        </a>
+
+        <div class="collapse" id="menuMovimientos">
+
+            <ul class="nav flex-column ms-3">
+
+                <li>
+                    <a class="nav-link sidebar-link text-white">
+                        Entradas
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-link sidebar-link text-white">
+                        Salidas
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-link sidebar-link text-white">
+                        Inventario
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </li>
+
+</ul>
+
+<div class="mt-auto p-3">
+
+    <a asp-controller="Account"
+       asp-action="CerrarSesion"
+       class="nav-link sidebar-link text-white">
+
+        Cerrar sesión
+
+    </a>
+
+</div>

@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ALMACEN_V01</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/LayoutP.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ALMACEN_V01.styles.css" asp-append-version="true" />
+</head>
+<body>
+
+
+    <div class="container-fluid  p-0">
+        <!-- Offcanvas -->
+        <nav class="navbar navbar-light bg-white shadow-sm d-lg-none">
+
+            <div class="container-fluid ">
+
+                <button class="btn btn-success"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#menuMovil">
+
+                    ☰
+
+                </button>
+
+                <span class="fw-bold">
+                    PALMA SOLA
+                </span>
+
+            </div>
+
+        </nav>
+
+
+        <div class="layout">
+
+
+            <!-- Sidebar -->
+            <aside class="sidebar d-none d-lg-flex flex-column ">
+
+                <div class="p-3 border-bottom">
+
+                    <h4 class="text-center text-white">PALMA SOLA</h4>
+
+                </div>
+                <div class="d-flex flex-column flex-grow-1">
+
+                    @await Html.PartialAsync("_SidebarMenu")
+
+                </div>
+
+            </aside>
+
+            <!-- Contenido -->
+
+
+
+            <main class="main-content">
+
+
+
+
+
+
+                @RenderBody()
+
+
+
+
+            </main>
+
+
+        </div>
+
+
+
+        
+
+   
+
+    <div class="offcanvas offcanvas-start text-black" tabindex="-1" id="menuMovil">
+
+        <div class="offcanvas-header">
+
+            <h5>PALMA SOLA</h5>
+
+            <button class="btn-close"
+                    data-bs-dismiss="offcanvas">
+            </button>
+
+        </div>
+
+        <div class="offcanvas-body d-flex flex-column">
+
+            @await Html.PartialAsync("_SidebarMenu")
+
+        </div>
+
+        </div>
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
