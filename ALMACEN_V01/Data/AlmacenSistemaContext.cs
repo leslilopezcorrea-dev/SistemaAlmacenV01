@@ -1,0 +1,81 @@
+﻿using System;
+using System.Collections.Generic;
+using ALMACEN_V01.Models.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace ALMACEN_V01.Data;
+
+public partial class AlmacenSistemaContext : DbContext
+{
+    public AlmacenSistemaContext()
+    {
+    }
+
+    public AlmacenSistemaContext(DbContextOptions<AlmacenSistemaContext> options)
+        : base(options)
+    {
+    }
+
+    public virtual DbSet<Rol> Rols { get; set; }
+
+    public virtual DbSet<Usuario> Usuarios { get; set; }
+
+  /*  protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        => optionsBuilder.UseSqlServer("Name=ConnectionStrings:DefaultConnection");
+
+    */
+
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Rol>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__Rol__3214EC0736159C27");
+
+            entity.ToTable("Rol");
+
+            entity.HasIndex(e => e.Nombre, "UQ__Rol__75E3EFCF7DC8CB08").IsUnique();
+
+            entity.Property(e => e.FechaCreacion)
+                .HasColumnType("datetime")
+                .HasColumnName("Fecha_creacion");
+            entity.Property(e => e.FechaModificacion)
+                .HasColumnType("datetime")
+                .HasColumnName("Fecha_modificacion");
+            entity.Property(e => e.Nombre)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.UsuarioCreacionId).HasColumnName("Usuario_creacion_id");
+            entity.Property(e => e.UsuarioModificacionId).HasColumnName("Usuario_modificacion_id");
+        });
+
+        modelBuilder.Entity<Usuario>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__Usuario__3214EC07F8D73A86");
+
+            entity.ToTable("Usuario");
+
+            entity.Property(e => e.FechaCreacion)
+                .HasColumnType("datetime")
+                .HasColumnName("Fecha_creacion");
+            entity.Property(e => e.FechaModificacion)
+                .HasColumnType("datetime")
+                .HasColumnName("Fecha_modificacion");
+            entity.Property(e => e.Nombre)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.RolId).HasColumnName("Rol_id");
+            entity.Property(e => e.UsuarioCreacionId).HasColumnName("Usuario_creacion_id");
+            entity.Property(e => e.UsuarioModificacionId).HasColumnName("Usuario_modificacion_id");
+
+            entity.HasOne(d => d.Rol).WithMany(p => p.Usuarios)
+                .HasForeignKey(d => d.RolId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Usuario_Rol");
+        });
+
+        OnModelCreatingPartial(modelBuilder);
+    }
+
+    partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
+}

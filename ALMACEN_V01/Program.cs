@@ -1,3 +1,7 @@
+using ALMACEN_V01.Data;
+using ALMACEN_V01.Repository;
+using Microsoft.EntityFrameworkCore;
+
 namespace ALMACEN_V01
 {
     public class Program
@@ -8,6 +12,16 @@ namespace ALMACEN_V01
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddDbContext<AlmacenSistemaContext>(options =>
+            options.UseSqlServer(
+            builder.Configuration.GetConnectionString("DefaultConnection")));
+
+
+
+            //Inyeccion de dependencias
+            //Repositoris
+            builder.Services.AddScoped<RepositoryUsuario>(); 
 
             var app = builder.Build();
 
