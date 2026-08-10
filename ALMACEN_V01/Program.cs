@@ -1,5 +1,6 @@
 using ALMACEN_V01.Data;
 using ALMACEN_V01.Repository;
+using ALMACEN_V01.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace ALMACEN_V01
@@ -20,8 +21,10 @@ namespace ALMACEN_V01
 
 
             //Inyeccion de dependencias
-            //Repositoris
-            builder.Services.AddScoped<RepositoryUsuario>(); 
+            //Repositoris  
+            builder.Services.AddScoped<RepositoryUsuario>();
+            builder.Services.AddScoped<RepositoryRol>();
+            builder.Services.AddScoped<ServiceUsuario>();
 
             var app = builder.Build();
 

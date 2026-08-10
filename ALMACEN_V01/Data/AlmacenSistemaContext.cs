@@ -64,12 +64,12 @@ public partial class AlmacenSistemaContext : DbContext
             entity.Property(e => e.Nombre)
                 .HasMaxLength(50)
                 .IsUnicode(false);
-            entity.Property(e => e.RolId).HasColumnName("Rol_id");
+            entity.Property(e => e.Rol_id).HasColumnName("Rol_id");
             entity.Property(e => e.UsuarioCreacionId).HasColumnName("Usuario_creacion_id");
             entity.Property(e => e.UsuarioModificacionId).HasColumnName("Usuario_modificacion_id");
 
             entity.HasOne(d => d.Rol).WithMany(p => p.Usuarios)
-                .HasForeignKey(d => d.RolId)
+                .HasForeignKey(d => d.Rol_id)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Usuario_Rol");
         });

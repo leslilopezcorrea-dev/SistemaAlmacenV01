@@ -9,7 +9,9 @@ public partial class Usuario
 
     public string Nombre { get; set; } = null!;
 
-    public int RolId { get; set; }
+    public string Contrasena { get; set; } = null!;
+
+    public int Rol_id { get; set; }
 
     public bool Activo { get; set; }
 

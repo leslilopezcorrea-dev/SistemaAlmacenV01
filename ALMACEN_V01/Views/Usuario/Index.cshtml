@@ -1,0 +1,206 @@
+﻿
+<link rel="stylesheet"
+      href="https://cdn.datatables.net/2.3.2/css/dataTables.bootstrap5.min.css" />
+<link rel="stylesheet"
+      href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+
+
+
+
+<div><button class="btn btn-primary" id="btnAgregar">Agregar</button></div>
+<div class="card-body">
+    <div class="table-responsive">
+        <table id="table">
+            <thead>
+            <tr>
+
+               <th>Id</th>
+                <th>Nombre</th>
+                 <th>Rol</th>
+                    <th>Activo</th>
+                    <th>Acciones</th>
+                 
+               
+            </tr>
+
+            </thead>
+            <tbody id="tbusuarios"></tbody>
+        </table>
+
+
+
+
+    </div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="modal fade" id="modalDetalle">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 id="tituloModal">Nuevo Usuario</h5>
+                <button class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <form class=" needs-validation" novalidate>
+
+                    <input  type="hidden" id="txtid"/>
+                    <div class="mb-3">
+                        <label for="txtNombre" class="form-label">Nombre</label>
+                        <input type="text" class="form-control" id="txtNombre" required placeholder="User">
+                        <div class="valid-feedback">
+                            Perfecto
+                        </div>
+                    </div>
+                   
+                    <div class="mb-3">
+                        <label for="selectRol" class="form-label">Rol</label>
+                        <select class="form-select" id="selectRol" required>
+                            <!--   <option selected disabled value="">Choose...</option>   -->
+
+                        </select>
+                        <div class="invalid-feedback">
+                            Por favor elige un rol.
+                        </div>
+                    </div>
+                    
+
+                         <div class="form-check form-switch mt-4">
+                        
+
+                        <label class="form-check-label"
+                               for="chkActivo">
+                            Activo
+                        </label>
+                            <input class="form-check-input" type="checkbox" id="chkActivo">
+                             </div>
+                    
+
+                    <div class="col-12 text-end">
+                        <button class="btn btn-primary" type="submit" id="btnGuardar">
+                            Guardar
+                        </button>
+                    </div>
+
+                 </form>
+
+
+
+
+
+              
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+<div class="modal fade" id="modalPassword">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5>Cambiar Contraseña</h5>
+                <button class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <form class=" needs-validation" novalidate>
+
+                    <input type="hidden" id="txtid" />
+                    <div class="mb-3">
+                        <label for="txtNombre" class="form-label">Contraseña</label>
+                        <input type="text" class="form-control" id="txtPassword1" required>
+                        <div class="valid-feedback">
+                            Perfecto
+                        </div>
+                    </div>
+
+                  
+                    <div class="mb-3">
+                        <label for="txtNombre" class="form-label">Confirmar contraseña</label>
+                        <input type="text" class="form-control" id="txtPassword2" required>
+                        <div class="valid-feedback">
+                            Perfecto
+                        </div>
+                    </div>
+
+
+                    
+
+                    <div class="col-12 text-end">
+                        <button class="btn btn-primary" type="submit" id="btnGuardarPassword">
+                            Guardar
+                        </button>
+                    </div>
+
+                </form>
+
+
+
+
+
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@section Scripts
+{
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/js/Usuario/GetUsers.js"></script>
+   
+    <script src="~/js/Usuario/AccionesUser.js"></script>
+    <script src="~/js/Utilidades/DropDown.js"></script>
+}
