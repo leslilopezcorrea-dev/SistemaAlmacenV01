@@ -2,6 +2,8 @@
 using ALMACEN_V01.Models.Dto.Request;
 using ALMACEN_V01.Models.Dto.Response;
 using ALMACEN_V01.Models.Entities;
+using Microsoft.EntityFrameworkCore;
+using System.Runtime.CompilerServices;
 
 namespace ALMACEN_V01.Repository
 {
@@ -15,11 +17,11 @@ namespace ALMACEN_V01.Repository
         }
 
 
-        public List<DtoUsuario> GetUsuarios() 
+        public async Task<List<DtoUsuario>> GetUsuarios() 
         {
-           
 
-            var usuarios = _context.Usuarios.Select(u => new DtoUsuario
+
+            return await _context.Usuarios.Select(u => new DtoUsuario
             {
                 Id = u.Id,
                 Nombre = u.Nombre,
@@ -28,32 +30,39 @@ namespace ALMACEN_V01.Repository
                 Rol = u.Rol.Nombre
 
 
-            }).ToList();
+            }).ToListAsync();
 
-            return usuarios;
+          
 
         }
 
 
-        public void SaveUsuario(Usuario usuario) 
+        public  async Task SaveUsuario(Usuario usuario) 
         {
         
-           _context.Usuarios.Add(usuario);
-            _context.SaveChanges();
+          _context.Usuarios.Add(usuario);
+          await  _context.SaveChangesAsync();
         
         
         }
 
 
-        public void UpdateUsuario(int Id, UsuarioRequest usuarioRequest)
+
+       
+
+
+
+
+
+        public async Task<bool> UpdateUsuario(int Id, UsuarioRequest usuarioRequest)
         {
 
-
-            var Usuario = _context.Usuarios.FirstOrDefault(i => i.Id == Id);
+           
+            var Usuario = await _context.Usuarios.FirstOrDefaultAsync(i => i.Id == Id);
 
             if (Usuario == null) 
             {
-                return;
+                return false;
             
             }
 
@@ -65,28 +74,40 @@ namespace ALMACEN_V01.Repository
             //Modificar con el id de las seciones
             Usuario.UsuarioModificacionId = 1;
             Usuario.FechaModificacion = DateTime.Now;
-            _context.SaveChanges();
-
+           await  _context.SaveChangesAsync();
+            return true;
 
         }
 
-        public void Password(NuevaContraseñaRequest nuevaContraseñaRequest)
+        public async Task< bool> Password(NuevaContraseñaRequest nuevaContraseñaRequest)
         {
 
 
-            var UsuarioId = _context.Usuarios.FirstOrDefault(i => i.Id == nuevaContraseñaRequest.Id);
+            var UsuarioId = await _context.Usuarios.FirstOrDefaultAsync(i => i.Id == nuevaContraseñaRequest.Id);
 
             if (UsuarioId == null)
             {
-                return;
+                return false;
 
             }
 
 
             UsuarioId.Contrasena = nuevaContraseñaRequest.Password1;
-            _context.SaveChanges();
+           await _context.SaveChangesAsync();
+            return true;
 
 
+        }
+
+
+
+        //VALIDACIONES
+
+        public async Task<bool> ExisteUsuario(string nombre)
+        {
+            return await _context.Usuarios.AnyAsync(n=>n.Nombre==nombre);
+
+            
         }
 
     }

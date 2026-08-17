@@ -1,5 +1,6 @@
 ﻿using ALMACEN_V01.Data;
 using ALMACEN_V01.Models.Dto.Response;
+using Microsoft.EntityFrameworkCore;
 
 namespace ALMACEN_V01.Repository
 {
@@ -11,15 +12,15 @@ namespace ALMACEN_V01.Repository
             _context = context;
         }
 
-        public List<DropDownDto> GetDropRol()
+        public async Task< List<DropDownDto>> GetDropRol()
         {
             var roles = _context.Rols.Select(r => new DropDownDto
             {
                 Value= r.Id.ToString(),
                 Text=r.Nombre
-            }).ToList();
+            }).ToListAsync();
 
-            return roles;
+            return await roles;
         }
     }
 }

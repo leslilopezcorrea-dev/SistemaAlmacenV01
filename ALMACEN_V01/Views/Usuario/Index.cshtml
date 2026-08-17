@@ -4,7 +4,8 @@
 <link rel="stylesheet"
       href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
 
-
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
 
 
@@ -71,14 +72,14 @@
             </div>
 
             <div class="modal-body">
-                <form class=" needs-validation" novalidate>
+                <form class="needs-validation" id="formGeneral" novalidate>
 
                     <input  type="hidden" id="txtid"/>
                     <div class="mb-3">
                         <label for="txtNombre" class="form-label">Nombre</label>
                         <input type="text" class="form-control" id="txtNombre" required placeholder="User">
-                        <div class="valid-feedback">
-                            Perfecto
+                        <div class="invalid-feedback">
+                            Por favor ingresa un nombre de usuario
                         </div>
                     </div>
                    
@@ -105,17 +106,17 @@
                              </div>
                     
 
-                    <div class="col-12 text-end">
-                        <button class="btn btn-primary" type="submit" id="btnGuardar">
-                            Guardar
-                        </button>
-                    </div>
+                   
 
                  </form>
 
 
 
-
+                <div class="col-12 text-end">
+                    <button class="btn btn-primary" id="btnGuardar">
+                        Guardar
+                    </button>
+                </div>
 
               
 
@@ -139,38 +140,76 @@
             </div>
 
             <div class="modal-body">
-                <form class=" needs-validation" novalidate>
+                <form class=" needs-validation-password" novalidate>
 
                     <input type="hidden" id="txtid" />
                     <div class="mb-3">
+
                         <label for="txtNombre" class="form-label">Contraseña</label>
-                        <input type="text" class="form-control" id="txtPassword1" required>
-                        <div class="valid-feedback">
-                            Perfecto
+                        <div class="input-group mt-1">
+                           <input type="password" class="form-control" id="txtPassword1" required>
+
+                            <button type="button" class="btn btn-eye" onclick="MostrarPassword('txtPassword1',this)">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                        </div>
+
+                        <div class="invalid-feedback">
+                           
+                        </div>
+
+
+                        <div id="passwordRules">
+
+                        <div id="longitud">
+                            <span class="span_icon"></span> Al menos 8 caracteres
+                        </div>
+                            <div id="mayuscula">
+                                <span class="span_icon" ></span> Una letra mayúscula
+                            </div>
+                            <div id="minuscula">
+                                <span class="span_icon"></span> Una letra minuscula
+                            </div>
+                            <div id="numero">
+                                <span class="span_icon"></span> Un número
+                            </div>
+                            <div id="especial">
+                                <span class="span_icon"></span> Un carácter especial
+                            </div>
                         </div>
                     </div>
 
                   
                     <div class="mb-3">
                         <label for="txtNombre" class="form-label">Confirmar contraseña</label>
-                        <input type="text" class="form-control" id="txtPassword2" required>
-                        <div class="valid-feedback">
-                            Perfecto
+                        <div class="input-group mt-1" >
+                        <input type="password" class="form-control" id="txtPassword2" required>
+                            <button type="button" class="btn btn-eye" onclick="MostrarPassword('txtPassword2',this)">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                        </div>
+
+
+                        <div class="invalid-feedback">
+                            
+                        </div>
+                        <div id="coinciden">
+                            <span class="span_icon"></span> Las contraseñas coinciden
                         </div>
                     </div>
 
 
                     
 
-                    <div class="col-12 text-end">
-                        <button class="btn btn-primary" type="submit" id="btnGuardarPassword">
-                            Guardar
-                        </button>
-                    </div>
+                   
 
                 </form>
 
-
+                <div class="col-12 text-end">
+                    <button class="btn btn-primary" id="btnGuardarPassword">
+                        Guardar
+                    </button>
+                </div>
 
 
 
@@ -203,4 +242,8 @@
    
     <script src="~/js/Usuario/AccionesUser.js"></script>
     <script src="~/js/Utilidades/DropDown.js"></script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+   
 }

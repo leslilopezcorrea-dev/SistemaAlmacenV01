@@ -18,13 +18,20 @@ namespace ALMACEN_V01.Services
         }
 
 
-        public List<DtoUsuario> Get()
+        public async Task<List<DtoUsuario>> Get()
         {
-          return _repositoryUsuario.GetUsuarios();
+          return await  _repositoryUsuario.GetUsuarios();
         }
 
-        public void Save(UsuarioRequest usuarioRequest)
+        public async Task<bool> Save(UsuarioRequest usuarioRequest)
         {
+
+            var Existe =  await _repositoryUsuario.ExisteUsuario(usuarioRequest.Nombre);
+
+            if(Existe)
+            {
+                return false;
+            }
             Usuario usuario = new Usuario()
             {
                 Nombre = usuarioRequest.Nombre,
@@ -36,28 +43,34 @@ namespace ALMACEN_V01.Services
             };
 
 
-            _repositoryUsuario.SaveUsuario(usuario);
+           await _repositoryUsuario.SaveUsuario(usuario);
+            return true;
         }
         
 
-        public List<DropDownDto>GetDrownRol()
+        public async Task <List<DropDownDto>>GetDrownRol()
         {
-            return _repositoryrol.GetDropRol();    
+            return await _repositoryrol.GetDropRol();    
            
         }
 
-        public void Update(int Id, UsuarioRequest usuarioRequest)
+        public async Task<bool> Update(int Id, UsuarioRequest usuarioRequest)
         {
-            _repositoryUsuario.UpdateUsuario(Id, usuarioRequest);
+
+
+
+          return  await  _repositoryUsuario.UpdateUsuario(Id, usuarioRequest);
         }
 
-        public void UpdatePassword(NuevaContraseñaRequest nuevaContraseñaRequest)
+        public async Task<bool> UpdatePassword(NuevaContraseñaRequest nuevaContraseñaRequest)
         {
             if( nuevaContraseñaRequest.Password1 != nuevaContraseñaRequest.Password2)
             {
-                return;
+                return false;
             }
-            _repositoryUsuario.Password(nuevaContraseñaRequest);
+         
+               await  _repositoryUsuario.Password(nuevaContraseñaRequest);
+            return true;    
         }
 
     }

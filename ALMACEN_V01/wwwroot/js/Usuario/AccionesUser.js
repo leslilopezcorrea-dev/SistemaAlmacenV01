@@ -17,7 +17,7 @@ const BtnSavePassword = document.getElementById("btnGuardarPassword");
 const table = document.querySelector("#table");
 
 //Cambiar Texto al Modal
-const TituloModalEditar = document.getElementById("tituloModal");
+const TituloModal = document.getElementById("tituloModal");
 
 const TxtId = document.getElementById("txtid");
 const TxtNombre = document.getElementById("txtNombre");
@@ -29,12 +29,18 @@ const Password1 = document.getElementById("txtPassword1");
 const Password2 = document.getElementById("txtPassword2");
 
 
+//Validar Modales
+const ModalGeneral = document.getElementById("formGeneral");
+
 
 //EVENTOS//
 //------//
 BtnAgregar?.addEventListener("click", () => {
-    TituloModalEditar.textContent = '';
-    TituloModalEditar.textContent = 'Crear Usuario'
+    ModalGeneral.classList.remove('was-validated');
+    ModalGeneral.classList.remove('ModalEditar');
+    TituloModal.textContent = '';
+    TituloModal.textContent = 'Crear Usuario'
+    ModalGeneral.classList.add('ModalCrear'); 
     MostrarModal("modalDetalle");
 
   
@@ -51,10 +57,93 @@ BtnGuardar?.addEventListener("click", () => {
 //CHANGE PASSWORD
 
 BtnSavePassword.addEventListener("click", () => {
-
-    ChangePasword(Password1.value, Password2.value);
+   
+    if (PasswordValidada) {
+        ChangePasword(Password1.value, Password2.value);
+    }
+   
 });
 
+
+
+//VALIDAR CONTRASEÑA
+
+//const password = document.getElementById("txtPassword1");
+//const password2 = document.getElementById("txtPassword2");
+let PasswordValidada = false;
+
+Password1.addEventListener("input", ValidarContraseña);
+Password2.addEventListener("input", ValidarContraseña);
+
+
+function ValidarContraseña() {
+    const valor = Password1.value.trim();
+    const valor2 = Password2.value.trim();
+
+    const longitud = valor.length >= 8;
+    const mayuscula = /[A-Z]/.test(valor);
+    const minuscula = /[a-z]/.test(valor);
+    const numero = /\d/.test(valor);
+    const especial = /[^A-Za-z\d]/.test(valor);
+    const coinciden = ValidarCoincidencia(valor, valor2);
+
+    actualizarRegla("longitud", longitud);
+    actualizarRegla("mayuscula", mayuscula);
+    actualizarRegla("minuscula", minuscula);
+    actualizarRegla("numero", numero);
+    actualizarRegla("especial", especial);
+
+
+    PasswordValidada =
+        longitud &&
+        mayuscula &&
+        minuscula &&
+        numero &&
+        especial &&
+        coinciden;
+}
+
+
+
+function ValidarCoincidencia(password1, password2) {
+    const coinciden =
+        password1 === password2 &&
+        password1 !== "" &&
+        password2 !== "";
+
+    actualizarRegla("coinciden", coinciden);
+    return coinciden;
+}
+function actualizarRegla(id, cumple) {
+    const elemento = document.getElementById(id);
+    const icon = elemento.querySelector(".span_icon");
+
+    elemento.classList.toggle("Valido", cumple);
+    
+   
+    icon.textContent = cumple ? "✓" : "X";
+    icon.classList.toggle("Valido", cumple);
+    icon.classList.toggle("Invalido", !cumple);
+    
+    return cumple;
+    
+}
+function MostrarPassword(id, boton) {
+    const input = document.getElementById(id);
+    const icono = boton.querySelector("i");
+    if (input.type === "password") {
+        input.type = "text";
+        icono.classList.remove("bi-eye");
+        icono.classList.add("bi-eye-slash");
+
+    }
+    else {
+        input.type = "password";
+        icono.classList.remove("bi-eye-slash");
+        icono.classList.add("bi-eye");
+
+    }
+}
 
 
 
@@ -70,11 +159,17 @@ table.addEventListener("click", (e) => {
     const btnEditar = e.target.closest(".btnEditar");
     if (btnEditar) {
         const fila = btnEditar.closest("tr");
+       
         usuario = tabla.row(fila).data();
 
-       
-        TituloModalEditar.textContent = '';
-        TituloModalEditar.textContent='Editar Usuario'
+
+
+        ModalGeneral.classList.remove('was-validated');
+        ModalGeneral.classList.remove('ModalCrear');
+        TituloModal.textContent = '';
+        TituloModal.textContent = 'Editar Usuario'
+        //ModalGeneral.id = ''
+        ModalGeneral.classList.add('ModalEditar');
         MostrarModal("modalDetalle");
         CargarInputs(usuario);
 
@@ -87,13 +182,6 @@ table.addEventListener("click", (e) => {
         MostrarModal("modalPassword");
     }
 });
-
-
-
-
-
-
-
 
 
 
@@ -113,6 +201,9 @@ function SaveUsuario() {
     };
     console.log("id",Usuario.Id)
 
+
+   
+
     if (Usuario.Id == 0) {
 
         CreateUser(Usuario);
@@ -123,36 +214,69 @@ function SaveUsuario() {
 
 };
 
-function CreateUser(Usuario) {
+//CREATE
+async function CreateUser(Usuario) {
 
-    fetch("https://localhost:7242/Usuario/Save",
-        {
-            method:'POST',
-            headers:
+
+
+    const form = document.querySelector('.ModalCrear');
+
+    if (!form.checkValidity()) {
+
+        form.classList.add('was-validated');
+
+        return;
+    }
+    try {
+        const response = await fetch("https://localhost:7242/Usuario/Save",
             {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(Usuario)
-        })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error("Error al guardar el usuario");
-               
-            }
+                method: 'POST',
+                headers:
+                {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(Usuario)
+            })
 
-        })
-        .catch(error => {
-            console.error(error);
+        if (!response.ok) {
+
+            const mensaje = await response.text();
+            throw new Error(mensaje || "Error al crear el usuario"
+            );
+
+        }
+        Swal.fire({
+            icon: 'success',
+            title: 'Guardado',
+            text: 'El Usuario se guardó correctamente'
+        });
+        GetUsers();
+
+    } catch(error) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: error.message
+            });
            
-     });
+     }
 };
 
 
 //UPDATE
-function UpdateUser(Id, Usuario) {
+async function UpdateUser(Id, Usuario) {
 
-    console.log("Entramos al fetch")
-    fetch(`https://localhost:7242/Usuario/UpdateUsuario/${Id}`,
+    const form = document.querySelector('.ModalEditar');
+    if (!form.checkValidity()) {
+
+        form.classList.add('was-validated');
+
+        return;
+    }
+
+
+    try { 
+    const response = await fetch(`https://localhost:7242/Usuario/UpdateUsuario/${Id}`,
         {
             method: "POST",
             headers:
@@ -160,20 +284,42 @@ function UpdateUser(Id, Usuario) {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify(Usuario)
-        })
-        .then(response => {
+        }
+    );
+       
             if (!response.ok) {
-                throw new Error("Error al editar el usuario");
+                const mensaje = await response.text();
+                throw new Error(mensaje|| "Error al editar usuario");
             }
-        })
-        .catch(error => {
-            console.error(error);
-        });
-};
+
+           
+            Swal.fire({
+                icon: 'success',
+                title: 'Guardado',
+                text: 'Se guardaron los cambios correctamente'
+            });
+        GetUsers();
+        
+       }catch(error) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: error.message
+            });
+        }
+}
 
 //CHANGE PASSWORD
-function ChangePasword(Password1, Password2) {
-    
+async function ChangePasword(Password1, Password2) {
+
+    const form = document.querySelector('.needs-validation-password');
+    if (!form.checkValidity()) {
+
+        form.classList.add('was-validated');
+
+        return;
+    }
+   
     let UsuarioPassword =
     {
         Id: usuario.id,
@@ -181,35 +327,41 @@ function ChangePasword(Password1, Password2) {
         Password2: Password2
     }
     console.log("contraseñas", UsuarioPassword);
-
-    fetch(`https://localhost:7242/Usuario/UpdatePassword`,
-        {
-            method: "POST",
-            headers:
+    try {
+        const response = await fetch(`https://localhost:7242/Usuario/UpdatePassword`,
             {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(UsuarioPassword)
+                method: "POST",
+                headers:
+                {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(UsuarioPassword)
 
-        })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error("Error al cambiar la contraseña");
             }
-
-        })
-        .catch(error => {
-            console.error(error);
+        );
+         
+            if (!response.ok) {
+                const mensaje = await response.text();
+                throw new Error(mensaje|| "Error al cambiar la contraseña");
+                
+        }
+        Swal.fire({
+            icon: "success",
+            title: "¡Guardado!",
+            text: "Contraseña cambiada exitosamente"
         });
+           
+        }catch(error) {
+
+        Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: error.message
+        });
+      }
 
 
 };
-
-
-
-
-
-
 
 
 

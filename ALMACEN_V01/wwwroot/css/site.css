@@ -18,3 +18,48 @@ body {
     margin: 0;
     overflow: hidden;
 }
+
+
+/* ===========================
+   Cambiar contraseña color de iconos
+=========================== */
+
+.Invalido{
+    color:red;
+}
+.Valido span{
+    color:green;
+}
+
+
+/*Efecto del boton de ver password*/
+.btn-eye {
+    border: 1px solid #dee2e6 !important;
+    
+    background: white;
+    color: #6c757d;
+}
+    .btn-eye:hover,
+    .btn-eye:focus,
+    .btn-eye:active {
+       
+        background: white !important;
+        color: #212529;
+        box-shadow: none !important;
+    }
+.form-label {
+    color: black;
+    font-size: 17px;
+   
+}
+
+
+
+/*Tabla para que los botones entren bien*/
+.table-responsive {
+    overflow-x: auto;
+}
+
+#table {
+    min-width: 800px;
+}

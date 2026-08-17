@@ -25,42 +25,90 @@ namespace ALMACEN_V01.Controllers
 
 
         [HttpGet]
-        public IActionResult Get() 
+        public async Task<IActionResult> Get() 
         {
-            var usuario=_serviceUsuario.Get();
+            var usuario= await _serviceUsuario.Get();
             return Json(usuario);
         
         }
 
         [HttpPost]
-        public IActionResult Save([FromBody]UsuarioRequest usuarioRequest)
+        public async Task<IActionResult>Save([FromBody]UsuarioRequest usuarioRequest)
         {
-             _serviceUsuario.Save(usuarioRequest);
+
+            if (!ModelState.IsValid) 
+            {
+            return BadRequest(ModelState);
+            
+            
+            }
+             var resultado= await  _serviceUsuario.Save(usuarioRequest);
+
+            if(!resultado)
+            {
+                return BadRequest("El usuario ya exise");
+            }
             return Ok();
 
         }
+
+
+
 
         [HttpGet]
-        public IActionResult GetDropRoles()
+        public async Task<IActionResult> GetDropRoles()
         {
-            return Json(_serviceUsuario.GetDrownRol());
+            return Json(await _serviceUsuario.GetDrownRol());
         }
 
 
+
+
+
         [HttpPost]
-        public IActionResult UpdateUsuario(int Id, [FromBody]  UsuarioRequest usuarioRequest)
+        public async Task< IActionResult> UpdateUsuario(int Id, [FromBody]  UsuarioRequest usuarioRequest)
         {
-            _serviceUsuario.Update(Id, usuarioRequest);
+
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+           
+
+
+           var UsuarioUpdate= await _serviceUsuario.Update(Id, usuarioRequest);
+
+            if(!UsuarioUpdate)
+            {
+                return BadRequest("Ocurrio un error al buscar el usuario, verifique si existe");
+
+            }
             return Ok();
         }
 
 
+
+
         [HttpPost]
-        public IActionResult UpdatePassword([FromBody]NuevaContraseñaRequest nuevaContraseñaRequest)
+        public async Task< IActionResult> UpdatePassword([FromBody]NuevaContraseñaRequest nuevaContraseñaRequest)
         {
+           if(!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+
+
            
-                _serviceUsuario.UpdatePassword(nuevaContraseñaRequest);
-                return Ok();
+            if(!await _serviceUsuario.UpdatePassword(nuevaContraseñaRequest))
+            {
+                return BadRequest("Las contraseñas no coinciden");
+            }
+            
+
+
+            return Ok();
             
                
         }
