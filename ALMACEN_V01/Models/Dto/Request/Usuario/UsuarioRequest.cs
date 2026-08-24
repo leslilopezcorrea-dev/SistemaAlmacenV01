@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace ALMACEN_V01.Models.Dto.Request
+namespace ALMACEN_V01.Models.Dto.Request.Usuario
 {
     public class UsuarioRequest
     {

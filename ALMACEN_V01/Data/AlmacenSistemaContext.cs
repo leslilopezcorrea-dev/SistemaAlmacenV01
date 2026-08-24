@@ -19,11 +19,14 @@ public partial class AlmacenSistemaContext : DbContext
     public virtual DbSet<Rol> Rols { get; set; }
 
     public virtual DbSet<Usuario> Usuarios { get; set; }
+    public virtual DbSet<Categoria> Categoria { get; set; }
+    public virtual DbSet<Proveedor> Proveedor { get; set; }
+    public virtual DbSet<CentroDeCosto> CentroDeCosto { get; set; }
 
-  /*  protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        => optionsBuilder.UseSqlServer("Name=ConnectionStrings:DefaultConnection");
+    /*  protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+          => optionsBuilder.UseSqlServer("Name=ConnectionStrings:DefaultConnection");
 
-    */
+      */
 
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

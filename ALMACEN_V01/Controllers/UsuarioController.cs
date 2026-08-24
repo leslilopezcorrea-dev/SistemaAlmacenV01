@@ -1,4 +1,4 @@
-﻿using ALMACEN_V01.Models.Dto.Request;
+﻿using ALMACEN_V01.Models.Dto.Request.Usuario;
 using ALMACEN_V01.Services;
 using Microsoft.AspNetCore.Mvc;
 

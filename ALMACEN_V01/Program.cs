@@ -26,6 +26,23 @@ namespace ALMACEN_V01
             builder.Services.AddScoped<RepositoryRol>();
             builder.Services.AddScoped<ServiceUsuario>();
 
+
+            builder.Services.AddScoped<RepositoryCategoria>();
+            builder.Services.AddScoped<ServiceCategoria>();
+
+            builder.Services.AddScoped<RepositoryProveedor>();
+            builder.Services.AddScoped<ServiceProveedor>();
+
+
+            builder.Services.AddScoped<RepositoryCentroC>();
+            builder.Services.AddScoped<ServiceCentroC>();
+
+
+
+
+
+
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

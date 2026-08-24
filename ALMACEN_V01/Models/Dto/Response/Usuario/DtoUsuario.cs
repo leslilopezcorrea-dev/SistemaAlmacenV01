@@ -1,4 +1,4 @@
-﻿namespace ALMACEN_V01.Models.Dto.Response
+﻿namespace ALMACEN_V01.Models.Dto.Response.Usuario
 {
     public class DtoUsuario
     {
