@@ -37,6 +37,19 @@ namespace ALMACEN_V01
             builder.Services.AddScoped<RepositoryCentroC>();
             builder.Services.AddScoped<ServiceCentroC>();
 
+            builder.Services.AddScoped<RepositoryMaquina>();
+            builder.Services.AddScoped<ServiceMaquina>();
+
+            builder.Services.AddScoped<RepositoryReceptor>();
+            builder.Services.AddScoped<ServiceReceptor>();
+
+
+            builder.Services.AddScoped<RepositoryUbicacion>();
+            builder.Services.AddScoped<ServiceUbicacion>();
+
+            builder.Services.AddScoped<RepositoryTipoInventario>();
+            builder.Services.AddScoped<ServiceTipoInventario>();
+
 
 
 

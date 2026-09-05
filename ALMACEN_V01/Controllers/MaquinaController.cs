@@ -1,0 +1,53 @@
+﻿using ALMACEN_V01.Models.Dto.Request.Maquina;
+using ALMACEN_V01.Services;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ALMACEN_V01.Controllers
+{
+    public class MaquinaController : Controller
+    {
+        private readonly ServiceMaquina _serviceMaquina;
+        public MaquinaController(ServiceMaquina serviceMaquina)
+        {
+            _serviceMaquina = serviceMaquina;
+
+        }
+
+
+
+        public IActionResult Index()
+        {
+            return View();
+        }
+
+
+
+        public async Task<IActionResult> Get()
+        {
+            return Json( await  _serviceMaquina.Get());    
+        }
+
+        public async Task<IActionResult> Save([FromBody]MaquinaRequest maquinaRequest)
+        {
+           await _serviceMaquina.Save(maquinaRequest);
+           return Ok();
+        }
+
+        public async Task<IActionResult> Update([FromBody] MaquinaRequest maquinaRequest)
+        {
+
+            if(!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            
+            if(!await _serviceMaquina.Update(maquinaRequest))
+            {
+                return BadRequest("Ocurrio un error al buscar la máquina");
+            }
+            
+            return Ok();
+        }
+    }
+}

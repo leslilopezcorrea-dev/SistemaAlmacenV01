@@ -2,7 +2,23 @@
 {
     public class Producto
     {
+        public int Id { get; set; } 
+        public string Nombre { get; set; }
+        public string? Codigo { get; set; }
+        public string UnidadMedida  { get; set; }
+        public int CategoriaId { get; set; }
+        public int TipoInventarioId { get; set; }   
+        public bool Activo { get; set; }
 
+        public int? Usuario_creacion_id { get; set; }
+        public DateTime? Fecha_creacion { get; set; }
+
+        public int? Usuario_modificacion_id { get; set; }
+        public DateTime? Fecha_modificacion { get; set; }
+
+
+        public Categoria Categoria { get; set; }
+        public TipoInventario TipoInventario { get; set; }
 
 
 
