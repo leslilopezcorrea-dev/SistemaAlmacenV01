@@ -46,7 +46,11 @@ namespace ALMACEN_V01.Controllers
         [HttpPost]
         public async Task<IActionResult> Save([FromBody] CentroCRequest centroCRequest)
         {
-                await _serviceCentroC.Save(centroCRequest);
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+            await _serviceCentroC.Save(centroCRequest);
                 return Ok();
         }
     }

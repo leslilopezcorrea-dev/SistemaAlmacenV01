@@ -12,6 +12,10 @@ const CheckActivo = document.getElementById("chkActivo");
 //DATATABLE
 const table = document.querySelector("#table");
 
+//VALIDAR MODAL
+const modalGeneralRecep = document.getElementById("formGeneralReceptor");
+//CAMBIAR TITULO MODAL
+const tituloModal = document.getElementById("tituloModal");
 
 
 //DELEGACION DE EVENTOS
@@ -23,6 +27,8 @@ table.addEventListener("click", (e) => {
     if (btnEditar) {
         const fila = btnEditar.closest("tr");
         receptor = tabla.row(fila).data();
+
+        ValidarUpdate(modalGeneralRecep, tituloModal, "Editar Receptor");
         CargarInputs(receptor);
         MostrarModal("modalDetalleReceptor");
     }
@@ -36,6 +42,8 @@ table.addEventListener("click", (e) => {
 
 btnAgregar.addEventListener("click", () => {
     LimpiarInputs();
+
+    ValidarCreate(modalGeneralRecep, tituloModal, "Crear Receptor");
     MostrarModal("modalDetalleReceptor");
 });
 
@@ -68,6 +76,14 @@ function Save() {
 
 async function Create(receptor)
 {
+    const form = document.querySelector('.ModalCrear');
+
+    if (!form.checkValidity()) {
+
+        form.classList.add('was-validated');
+
+        return;
+    }
     try {
         const respuesta = await fetch("https://localhost:7242/Receptor/Save",
             {
@@ -103,6 +119,13 @@ async function Create(receptor)
 
 //UPDATE
 async function Update(receptor) {
+    const form = document.querySelector('.ModalEditar');
+    if (!form.checkValidity()) {
+
+        form.classList.add('was-validated');
+
+        return;
+    }
     try {
         const respuesta = await fetch("https://localhost:7242/Receptor/Update",
             {

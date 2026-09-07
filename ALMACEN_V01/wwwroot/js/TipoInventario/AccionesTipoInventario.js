@@ -11,11 +11,16 @@ const CheckActivo = document.getElementById("chkActivo");
 //DATATABLE
 const table = document.querySelector("#table");
 
-
+//VALIDAR MODAL
+const modalGeneralInventario = document.getElementById("formGeneralInventario");
+//CAMBIAR TITULO MODAL
+const tituloModal = document.getElementById("tituloModal");
 
 
 //EVENTOS
 btnAgregar.addEventListener("click", () => {
+    LimpiarInputs();
+    ValidarCreate(modalGeneralInventario, tituloModal, "Crear Inventario");
     MostrarModal("modalDetalleTipoInventario");
 });
 
@@ -27,12 +32,13 @@ btnGuardar.addEventListener("click", () => {
 //DELEGACION DE EVENTOS
 let tipoinventario;
 table.addEventListener("click", (e) => {
-
+    LimpiarInputs();
     const btnEditar = e.target.closest(".btnEditar");
 
     if (btnEditar) {
         const fila = btnEditar.closest("tr");
         tipoinventario = tabla.row(fila).data();
+        ValidarUpdate(modalGeneralInventario, tituloModal, "Editar Inventario");
         CargarInputs(tipoinventario);
         MostrarModal("modalDetalleTipoInventario");
     }
@@ -66,6 +72,14 @@ function Save() {
 
 
 async function Create(TipoInventariol) {
+    const form = document.querySelector('.ModalCrear');
+
+    if (!form.checkValidity()) {
+
+        form.classList.add('was-validated');
+
+        return;
+    }
     try {
 
         const respuesta = await fetch("https://localhost:7242/TipoInventario/Save",
@@ -108,6 +122,14 @@ async function Create(TipoInventariol) {
 
 
 async function Update(TipoInventariol) {
+    const form = document.querySelector('.ModalEditar');
+    if (!form.checkValidity()) {
+
+        form.classList.add('was-validated');
+
+        return;
+    }
+
     try {
 
         const respuesta = await fetch("https://localhost:7242/TipoInventario/Update",
@@ -162,5 +184,14 @@ function CargarInputs(tipoinventario) {
     txtNombre.value = tipoinventario.nombre;
     txtDescripcion.value = tipoinventario.descripcion;
     CheckActivo.checked = tipoinventario.activo;
+
+} 
+
+function LimpiarInputs() {
+
+    txtId.value = "";
+    txtNombre.value ="";
+    txtDescripcion.value = "";
+    CheckActivo.checked = "";
 
 } 

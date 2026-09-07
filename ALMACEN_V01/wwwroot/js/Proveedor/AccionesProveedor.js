@@ -14,6 +14,12 @@ const CheckActivo = document.getElementById("chkActivo");
 //Variable para acceder al la tabla del datatable
 const table = document.querySelector("#table");
 
+//Validar Modal
+const modalGeneralProvee = document.getElementById("formGeneralProvee");
+//Cambiar Texto al Modal
+const TituloModal = document.getElementById("tituloModal");
+
+
 
 //DELEGACION DE EVENTOS
 
@@ -27,6 +33,8 @@ table.addEventListener("click", (e) => {
     if (btnEditar) {
         const fila = btnEditar.closest("tr");
         proveedor = tabla.row(fila).data();
+
+        ValidarUpdate(modalGeneralProvee, TituloModal,"Editar Proveedor");
         MostrarModal("modalDetalleProvee");
         CargarInputs(proveedor);
 
@@ -39,6 +47,8 @@ table.addEventListener("click", (e) => {
 
 //EVENTOS
 BtnAgregar?.addEventListener("click", () => {
+
+    ValidarCreate(modalGeneralProvee, TituloModal, "Crear Proveedor");
     LimpiarInputs();
     MostrarModal("modalDetalleProvee");
 });
@@ -73,6 +83,15 @@ function Save() {
 //ACCIOBES CRUD
 
 async function Create(proveedor) {
+
+    const form = document.querySelector('.ModalCrear');
+
+    if (!form.checkValidity()) {
+
+        form.classList.add('was-validated');
+
+        return;
+    }
     try {
         const respuesta = await fetch("https://localhost:7242/Proveedor/Save",
             {
@@ -110,6 +129,13 @@ async function Create(proveedor) {
 //UPDATE
 
 async function Update(proveedor) {
+    const form = document.querySelector('.ModalEditar');
+    if (!form.checkValidity()) {
+
+        form.classList.add('was-validated');
+
+        return;
+    }
     try {
         const respuesta = await fetch("https://localhost:7242/Proveedor/Update",
             {

@@ -26,6 +26,10 @@ namespace ALMACEN_V01.Controllers
         [HttpPost]
         public async Task<IActionResult>Save([FromBody]ReceptorRequest receptor)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
             await _serviceReceptor.Save(receptor);
             return Ok();
         }
@@ -33,6 +37,11 @@ namespace ALMACEN_V01.Controllers
         [HttpPost]
         public async Task<IActionResult> Update([FromBody] ReceptorRequest receptorRequest)
         {
+
+            if(!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
             await _serviceReceptor.Update(receptorRequest);
             return Ok();
 

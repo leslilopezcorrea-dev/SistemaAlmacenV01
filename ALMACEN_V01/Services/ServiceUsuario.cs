@@ -10,7 +10,7 @@ namespace ALMACEN_V01.Services
     public class ServiceUsuario
     {
         public readonly RepositoryUsuario _repositoryUsuario;
-            public readonly RepositoryRol _repositoryrol;
+        public readonly RepositoryRol _repositoryrol;
 
         public ServiceUsuario (RepositoryUsuario repositoryUsuario, RepositoryRol repositoryRol)
         {

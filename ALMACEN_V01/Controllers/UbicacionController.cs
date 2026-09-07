@@ -31,6 +31,11 @@ namespace ALMACEN_V01.Controllers
 
         public async Task<IActionResult> Save([FromBody] UbicacionRequest ubicacionRequest)
         {
+            if (!ModelState.IsValid)
+            {
+
+                return BadRequest(ModelState);
+            }
             await _serviceUbicacion.Save(ubicacionRequest);
             return Ok();
         }

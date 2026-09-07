@@ -17,8 +17,8 @@
         public DateTime? Fecha_modificacion { get; set; }
 
 
-        public Categoria Categoria { get; set; }
-        public TipoInventario TipoInventario { get; set; }
+        public virtual Categoria Categoria { get; set; }
+        public virtual TipoInventario TipoInventario { get; set; }
 
 
 

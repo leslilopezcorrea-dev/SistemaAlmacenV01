@@ -31,7 +31,12 @@ namespace ALMACEN_V01.Controllers
         public async Task<IActionResult>Save ([FromBody] TipoInventarioRequest tipoInventarioRequest)
         {
 
-           if(!await _serviceTipoInventario.Save(tipoInventarioRequest))
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            if (!await _serviceTipoInventario.Save(tipoInventarioRequest))
             {
                 return BadRequest("Ya existe ese nombre");
 
@@ -44,6 +49,11 @@ namespace ALMACEN_V01.Controllers
         [HttpPost]
         public async Task<IActionResult> Update([FromBody] TipoInventarioRequest tipoInventarioRequest)
         {
+
+            if(!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
 
             if (!await _serviceTipoInventario.Update(tipoInventarioRequest))
             {

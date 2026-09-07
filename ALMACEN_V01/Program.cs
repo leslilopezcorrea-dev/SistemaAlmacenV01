@@ -50,6 +50,9 @@ namespace ALMACEN_V01
             builder.Services.AddScoped<RepositoryTipoInventario>();
             builder.Services.AddScoped<ServiceTipoInventario>();
 
+            builder.Services.AddScoped<RepositoryProducto>();
+            builder.Services.AddScoped<ServiceProducto>();
+
 
 
 

@@ -36,6 +36,12 @@ namespace ALMACEN_V01.Controllers
         [HttpPost]
         public async Task<IActionResult> Save([FromBody]CategoriaRequest categoria)
         {
+            if (!ModelState.IsValid)
+            {
+
+                return BadRequest(ModelState);
+
+            }
             await _serviceCategoria.Save(categoria);
             return Ok();
         }

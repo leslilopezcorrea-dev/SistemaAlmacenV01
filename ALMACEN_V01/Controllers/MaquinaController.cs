@@ -29,7 +29,11 @@ namespace ALMACEN_V01.Controllers
 
         public async Task<IActionResult> Save([FromBody]MaquinaRequest maquinaRequest)
         {
-           await _serviceMaquina.Save(maquinaRequest);
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+            await _serviceMaquina.Save(maquinaRequest);
            return Ok();
         }
 

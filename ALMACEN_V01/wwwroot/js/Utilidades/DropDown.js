@@ -6,11 +6,11 @@
 });
 
 //DROPDOWN
-function LoadDropDown(url, SelectId) {
+function LoadDropDown(url, SelectId, MessageError) {
     fetch(url)
         .then(response => {
             if (!response.ok) {
-                throw new Error("Ocurrio un error al traer los roles");
+                throw new Error(MessageError);
             }
             return response.json();
         })

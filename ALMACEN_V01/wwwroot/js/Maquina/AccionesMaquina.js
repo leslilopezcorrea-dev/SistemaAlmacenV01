@@ -11,11 +11,18 @@ const txtSerie = document.getElementById("txtSerie");
 const checkActivo = document.getElementById("chkActivo");
 
 //ACCEDEMOS AL DATATABLE
-const table= document.querySelector("#table")
+const table = document.querySelector("#table")
+
+//VALIDAMOS MODAL
+const modalGeneralMaquina = document.getElementById("formGeneralMaquina");
+
+//CAMBIAR TITULO AL MODAL
+const tituloModal = document.getElementById("tituloModal");
 
 //EVENTOS
 btnAgregar?.addEventListener("click", () => {
     LimpiarInputs();
+    ValidarCreate(modalGeneralMaquina, tituloModal, "Crear Máquina");
     MostrarModal("modalDetalleMaquina");
 });
 
@@ -33,6 +40,8 @@ table.addEventListener("click", (e) => {
     if (btnEditar) {
         const fila = btnEditar.closest("tr");
         maquina = tabla.row(fila).data();
+
+        ValidarUpdate(modalGeneralMaquina, tituloModal, "Editar Máquina");
         MostrarModal("modalDetalleMaquina");
         CargarInpust(maquina);
     }
@@ -62,6 +71,14 @@ function Save() {
 
 
 async function Create(maquina) {
+    const form = document.querySelector('.ModalCrear');
+
+    if (!form.checkValidity()) {
+
+        form.classList.add('was-validated');
+
+        return;
+    }
     try {
 
         const respuesta = await fetch("https://localhost:7242/Maquina/Save",
@@ -93,6 +110,15 @@ async function Create(maquina) {
 }
 
 async function Update(maquina) {
+
+    const form = document.querySelector('.ModalEditar');
+    if (!form.checkValidity()) {
+
+        form.classList.add('was-validated');
+
+        return;
+    }
+
     try {
 
         const respuesta = await fetch("https://localhost:7242/Maquina/Update",

@@ -1,7 +1,7 @@
 ﻿
 document.addEventListener("DOMContentLoaded", () => {
 
-    LoadDropDown("https://localhost:7242/Usuario/GetDropRoles", "selectRol");
+    LoadDropDown("https://localhost:7242/Usuario/GetDropRoles", "selectRol","Ocurrio un error al mostrar los roles");
 });
 
 

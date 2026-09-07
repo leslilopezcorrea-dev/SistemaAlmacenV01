@@ -13,7 +13,7 @@
         public int Usuario_modificacion_id { get; set; }
         public DateTime? Fecha_modificacion { get; set; }
 
-
+        public virtual ICollection<Producto> Productos { get; set; } = new List<Producto>();
 
 
 

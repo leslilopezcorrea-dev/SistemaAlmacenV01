@@ -1,5 +1,6 @@
 ﻿using ALMACEN_V01.Data;
 using ALMACEN_V01.Models.Dto.Request.Categoria;
+using ALMACEN_V01.Models.Dto.Response;
 using ALMACEN_V01.Models.Dto.Response.Categoria;
 using ALMACEN_V01.Models.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -63,7 +64,14 @@ namespace ALMACEN_V01.Repository
         }
 
 
-
+        public async Task<List<DropDownDto>>GetDropCategoria()
+        {
+            return await _context.Categoria.Select(c => new DropDownDto
+            {
+                Value = c.Id.ToString(),
+                Text = c.Nombre
+            }).ToListAsync();
+        }
 
 
 

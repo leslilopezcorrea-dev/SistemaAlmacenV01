@@ -31,6 +31,13 @@ namespace ALMACEN_V01.Controllers
         [HttpPost]
         public async Task<IActionResult> Save([FromBody] ProveedorRequest proveedor)
         {
+
+            if (!ModelState.IsValid)
+            {
+
+                return BadRequest(ModelState);
+
+            }
             await _serviceProveedor.Save(proveedor);
             return Ok();
         }

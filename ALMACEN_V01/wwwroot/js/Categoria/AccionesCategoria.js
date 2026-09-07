@@ -15,20 +15,29 @@ const CheckActivo = document.getElementById("chkActivo");
 //Variable para acceder al la tabla del datatable
 const table = document.querySelector("#table");
 
-
+//Validar Modal
+const modalCategoria = document.getElementById("formGeneralCate");
+//Cambiar text al modal
+const tituloModal = document.getElementById("tituloModal");
 
 //DELEGACION DE EVENTOS
 let categoria;
 
 table.addEventListener("click", (e) => {
-    console.log("entramossss");
+    limpiarInputs();
     const btnEditar = e.target.closest(".btnEditar");
 
     if (btnEditar) {
         const fila = btnEditar.closest("tr");
 
         categoria = tabla.row(fila).data();
-        console.log("cate", categoria);
+
+        modalCategoria.classList.remove('was-validated');
+        modalCategoria.classList.remove('ModalCrear');
+        tituloModal.textContent = '';
+        tituloModal.textContent = 'Editar Categoria'
+        modalCategoria.classList.add('ModalEditar');
+
         MostrarModal("modalDetalleCat");
         CargarInputs(categoria);
 
@@ -52,6 +61,12 @@ table.addEventListener("click", (e) => {
 //EVENTOS
 
 BtnAgregar?.addEventListener("click", () => {
+    limpiarInputs();
+    modalCategoria.classList.remove('was-validated');
+    modalCategoria.classList.remove('ModalEditar');
+    tituloModal.textContent = '';
+    tituloModal.textContent = 'Crear Categoria'
+    modalCategoria.classList.add('ModalCrear');
     MostrarModal("modalDetalleCat");
 });
 
@@ -90,6 +105,13 @@ BtnGuardar?.addEventListener("click", () => {
 
 async function CreateCategoria(categoria) {
 
+    const form = document.querySelector('.ModalCrear');
+    if (!form.checkValidity()) {
+
+        form.classList.add('was-validated');
+
+        return;
+    }
 
     try {
         const respuesta = await fetch("https://localhost:7242/Categoria/Save",
@@ -128,14 +150,14 @@ async function CreateCategoria(categoria) {
 //UPDATE
 async function UpdateCategoria(Categoria) {
 
-  /*  const form = document.querySelector('.ModalEditar');
+    const form = document.querySelector('.ModalEditar');
     if (!form.checkValidity()) {
 
         form.classList.add('was-validated');
 
         return;
     }
-    */
+    
 
     try {
         const response = await fetch(`https://localhost:7242/Categoria/Update`,
@@ -187,10 +209,18 @@ function MostrarModal(modalId) {
 }
 
 function CargarInputs(categoria) {
-    console.log(categoria);
+    
     txtId.value = categoria.id;
     txtNombre.value = categoria.nombre;
     txtDescripcion.value = categoria.descripcion,
     CheckActivo.checked=categoria.activa
+
+};
+function limpiarInputs() {
+   
+    txtId.value = "";
+    txtNombre.value = "";
+    txtDescripcion.value = "";
+    CheckActivo.checked = "";
 
 };

@@ -12,13 +12,17 @@ const checkActivo = document.getElementById("chkActivo");
 //DATATABLE
 const table = document.querySelector("#table");
 
-
+//VALIDAR MODAL
+const modalGeneralUbi = document.getElementById("formGeneralUbicacion");
+//CAMBIAR TITULO AL MODAL
+const tituloModal = document.getElementById("tituloModal");
 
 
 //EVENTOS
 
 btnAgregar.addEventListener("click", () => {
     LimpiarInputs();
+    ValidarCreate(modalGeneralUbi, tituloModal, "Crear Ubicación")
     MostrarModal("modalDetalleUbicacion");
 });
 
@@ -37,6 +41,7 @@ table.addEventListener("click", (e) => {
     if (btnEditar) {
         const fila = btnEditar.closest("tr");
         ubicacion = tabla.row(fila).data();
+        ValidarUpdate(modalGeneralUbi, tituloModal,"Editar Ubicación")
         CargarInputs(ubicacion);
         MostrarModal("modalDetalleUbicacion");
 
@@ -76,6 +81,13 @@ function Save() {
 }
 
 async function Create(Ubicacion) {
+    const form = document.querySelector('.ModalCrear');
+    if (!form.checkValidity()) {
+
+        form.classList.add('was-validated');
+
+        return;
+    }
     try {
         const respuesta = await fetch("https://localhost:7242/Ubicacion/Save",
             {
@@ -114,6 +126,13 @@ async function Create(Ubicacion) {
 
 
 async function Update(Ubicacion) {
+    const form = document.querySelector('.ModalEditar');
+    if (!form.checkValidity()) {
+
+        form.classList.add('was-validated');
+
+        return;
+    }
     try {
         const respuesta = await fetch("https://localhost:7242/Ubicacion/Update",
             {

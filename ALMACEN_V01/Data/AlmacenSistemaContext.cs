@@ -26,6 +26,7 @@ public partial class AlmacenSistemaContext : DbContext
     public virtual DbSet<Receptor> Receptor { get; set; }
     public virtual DbSet<Ubicacion> Ubicacion { get; set; }
     public virtual DbSet<TipoInventario> TipoInventario { get; set; }
+    public virtual DbSet<Producto> Producto { get; set; }
 
     /*  protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
           => optionsBuilder.UseSqlServer("Name=ConnectionStrings:DefaultConnection");

@@ -1,5 +1,6 @@
 ﻿using ALMACEN_V01.Data;
 using ALMACEN_V01.Models.Dto.Request.TipoInventario;
+using ALMACEN_V01.Models.Dto.Response;
 using ALMACEN_V01.Models.Dto.Response.TipoInventario;
 using ALMACEN_V01.Models.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -73,6 +74,19 @@ namespace ALMACEN_V01.Repository
             await _context.SaveChangesAsync();
             return true;
         }
+
+
+        public async Task<List<DropDownDto>> GetDropInventario()
+        {
+            return await _context.TipoInventario.Select(t=> new DropDownDto
+            {
+                Value=t.Id.ToString(),
+                Text=t.Nombre,
+            }).ToListAsync();
+        }
+
+
+
 
     }
 }

@@ -14,11 +14,17 @@ const CheckActivo = document.getElementById("chkActivo");
 //Variable para acceder al la tabla del datatable
 const table = document.querySelector("#table");
 
+//Validar Modal
+const modalGeneralCentro = document.getElementById("formGeneralCentro");
+
+//Cambiar texto al Modal
+const TituloModal = document.getElementById("tituloModal");
 
 
 //EVENTOS
 btnAgregar?.addEventListener("click", () => {
     LimpiarInputs();
+    ValidarCreate(modalGeneralCentro, TituloModal, "Crear Centro")
     MostrarModal("modalDetalleCentroC");
 });
 
@@ -36,6 +42,8 @@ table.addEventListener("click", (e) => {
     if (btnEditar) {
         const fila = btnEditar.closest("tr");
         centro = tabla.row(fila).data();
+
+        ValidarUpdate(modalGeneralCentro, TituloModal, "Editar Centro")
         MostrarModal("modalDetalleCentroC");
         CargarInputs(centro);
         console.log("inputs",centro);
@@ -72,6 +80,15 @@ function Save() {
 //CREATE
 
 async function Create(centro) {
+
+    const form = document.querySelector('.ModalCrear');
+
+    if (!form.checkValidity()) {
+
+        form.classList.add('was-validated');
+
+        return;
+    }
     try {
         const respuesta = await fetch("https://localhost:7242/CentroC/Save",
             {
@@ -109,6 +126,13 @@ async function Create(centro) {
 
 //UPDATE
 async function Update(centro) {
+    const form = document.querySelector('.ModalEditar');
+    if (!form.checkValidity()) {
+
+        form.classList.add('was-validated');
+
+        return;
+    }
     try {
         const respuesta = await fetch("https://localhost:7242/CentroC/Update",
             {
