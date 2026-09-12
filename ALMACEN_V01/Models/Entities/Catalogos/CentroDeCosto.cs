@@ -1,4 +1,4 @@
-﻿namespace ALMACEN_V01.Models.Entities
+﻿namespace ALMACEN_V01.Models.Entities.Catalogos
 {
     public class CentroDeCosto
     {

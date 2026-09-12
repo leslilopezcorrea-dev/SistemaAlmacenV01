@@ -1,7 +1,7 @@
 ﻿using ALMACEN_V01.Data;
 using ALMACEN_V01.Models.Dto.Request.Receptor;
 using ALMACEN_V01.Models.Dto.Response.Receptor;
-using ALMACEN_V01.Models.Entities;
+using ALMACEN_V01.Models.Entities.Catalogos;
 using Microsoft.EntityFrameworkCore;
 
 namespace ALMACEN_V01.Repository

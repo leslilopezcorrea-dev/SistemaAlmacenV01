@@ -1,0 +1,65 @@
+﻿using ALMACEN_V01.Models.Dto.Request.Entrada;
+using ALMACEN_V01.Models.Dto.Response.Entrada;
+using ALMACEN_V01.Models.Entities;
+using ALMACEN_V01.Repository;
+
+namespace ALMACEN_V01.Services
+{
+    public class ServiceEntrada
+    {
+        private readonly RepositoryEntrada _repositoryEntrada;
+        private readonly RepositoryDetalleEntrada _repositoryDetalleEntrada;
+
+        public ServiceEntrada(RepositoryEntrada repositoryEntrada, RepositoryDetalleEntrada repositoryDetalleEntrada)
+        {
+            _repositoryEntrada = repositoryEntrada;
+            _repositoryDetalleEntrada = repositoryDetalleEntrada;
+        }
+
+        public async Task<List<DtoEntrada>>Get()
+        {
+            return await _repositoryEntrada.GetEntrada();
+        }
+
+        public async Task<DtoEntradaDetalles?>GetEntradaDetalle(int id)
+        {
+            return await _repositoryEntrada.GetEntradaDetalle(id);
+        }
+
+
+        public async Task SaveEntrada(EntradaRequest entradaRequest)
+        {
+
+           Entrada entrada= new Entrada()
+           {
+               Fecha= entradaRequest.Fecha,
+               ProveedorId=entradaRequest.ProveedorId,
+               NoFactura=entradaRequest.NoFactura,
+               Notas=entradaRequest.Notas,
+               Usuario_creacion_id = 1,
+               Fecha_creacion = DateTime.Now,
+
+           };
+            foreach (var e in entradaRequest.DetalleEntradas) 
+            {
+                entrada.DetalleEntradas.Add(new DetalleEntrada
+                {
+                    EntradaId = entrada.Id,
+                    ProductoId = e.ProductoId,
+                    Cantidad = e.Cantidad,
+                    PrecioUnitario = e.PrecioUnitario,
+                    UbicacionId = e.UbicacionId,
+                    Usuario_creacion_id = 1,
+                    Fecha_creacion = DateTime.Now,
+
+
+
+                });
+
+                
+            }
+
+            await _repositoryEntrada.SaveEntrada(entrada);
+        }
+    }
+}

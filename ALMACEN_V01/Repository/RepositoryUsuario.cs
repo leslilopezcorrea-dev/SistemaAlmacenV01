@@ -1,7 +1,7 @@
 ﻿using ALMACEN_V01.Data;
 using ALMACEN_V01.Models.Dto.Request.Usuario;
 using ALMACEN_V01.Models.Dto.Response.Usuario;
-using ALMACEN_V01.Models.Entities;
+using ALMACEN_V01.Models.Entities.Catalogos;
 using Microsoft.EntityFrameworkCore;
 using System.Runtime.CompilerServices;
 

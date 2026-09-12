@@ -2,7 +2,7 @@
 using ALMACEN_V01.Models.Dto.Request.TipoInventario;
 using ALMACEN_V01.Models.Dto.Response;
 using ALMACEN_V01.Models.Dto.Response.TipoInventario;
-using ALMACEN_V01.Models.Entities;
+using ALMACEN_V01.Models.Entities.Catalogos;
 using Microsoft.EntityFrameworkCore;
 
 namespace ALMACEN_V01.Repository

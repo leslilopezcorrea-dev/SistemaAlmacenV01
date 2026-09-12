@@ -1,7 +1,7 @@
 ﻿using ALMACEN_V01.Models.Dto.Request.Usuario;
 using ALMACEN_V01.Models.Dto.Response;
 using ALMACEN_V01.Models.Dto.Response.Usuario;
-using ALMACEN_V01.Models.Entities;
+using ALMACEN_V01.Models.Entities.Catalogos;
 using ALMACEN_V01.Repository;
 using Microsoft.AspNetCore.Http.HttpResults;
 

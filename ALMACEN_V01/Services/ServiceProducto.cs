@@ -2,7 +2,7 @@
 using ALMACEN_V01.Models.Dto.Request.Producto;
 using ALMACEN_V01.Models.Dto.Response;
 using ALMACEN_V01.Models.Dto.Response.Producto;
-using ALMACEN_V01.Models.Entities;
+using ALMACEN_V01.Models.Entities.Catalogos;
 using ALMACEN_V01.Repository;
 
 namespace ALMACEN_V01.Services

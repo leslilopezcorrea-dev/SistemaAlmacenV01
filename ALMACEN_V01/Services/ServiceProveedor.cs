@@ -1,6 +1,6 @@
 ﻿using ALMACEN_V01.Models.Dto.Request.Proveedor;
 using ALMACEN_V01.Models.Dto.Response.Proveedor;
-using ALMACEN_V01.Models.Entities;
+using ALMACEN_V01.Models.Entities.Catalogos;
 using ALMACEN_V01.Repository;
 
 namespace ALMACEN_V01.Services

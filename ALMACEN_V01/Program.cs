@@ -1,4 +1,5 @@
 using ALMACEN_V01.Data;
+using ALMACEN_V01.Models.Entities;
 using ALMACEN_V01.Repository;
 using ALMACEN_V01.Services;
 using Microsoft.EntityFrameworkCore;
@@ -52,6 +53,12 @@ namespace ALMACEN_V01
 
             builder.Services.AddScoped<RepositoryProducto>();
             builder.Services.AddScoped<ServiceProducto>();
+
+            builder.Services.AddScoped<RepositoryEntrada>();
+            builder.Services.AddScoped<ServiceEntrada>();
+
+            builder.Services.AddScoped<RepositoryDetalleEntrada>();
+            builder.Services.AddScoped<ServiceDetalleEntrada>();
 
 
 

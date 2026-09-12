@@ -1,4 +1,4 @@
-﻿namespace ALMACEN_V01.Models.Entities
+﻿namespace ALMACEN_V01.Models.Entities.Catalogos
 {
     public class Producto
     {
@@ -20,7 +20,7 @@
         public virtual Categoria Categoria { get; set; }
         public virtual TipoInventario TipoInventario { get; set; }
 
-
+        public virtual ICollection<DetalleEntrada> DetalleEntradas { get; set; } = new List<DetalleEntrada>();
 
 
     }

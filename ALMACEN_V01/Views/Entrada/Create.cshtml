@@ -1,0 +1,301 @@
+﻿<div class="container">
+
+    <form class="needs-validation" id="formEntrada" novalidate>
+
+        <!-- ========================= -->
+        <!-- DATOS GENERALES ENTRADA   -->
+        <!-- ========================= -->
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-header">
+                <h5 class="mb-0">Datos de la entrada</h5>
+            </div>
+
+            <div class="card-body">
+
+                <div class="row g-3">
+
+
+                    <input type="hidden" id="txtidEntrada" />
+                    <!-- Fecha -->
+                    <div class="col-md-2">
+                        <label for="txtFecha" class="form-label">
+                            Fecha
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               id="txtFecha"
+                               required>
+
+                        <div class="invalid-feedback">
+                            Por favor ingresa una fecha.
+                        </div>
+                    </div>
+
+
+                    <!-- Proveedor -->
+                    <div class="col-md-4">
+                        <label for="txtProveedor" class="form-label">
+                            Proveedor
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="txtProveedor"
+                               required>
+
+                        <div class="invalid-feedback">
+                            Por favor ingresa un proveedor.
+                        </div>
+                    </div>
+
+
+                    <!-- Factura -->
+                    <div class="col-md-3">
+                        <label for="txtNoFactura" class="form-label">
+                            No. Factura
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="txtNoFactura"
+                               required>
+
+                        <div class="invalid-feedback">
+                            Por favor ingresa un número de factura.
+                        </div>
+                    </div>
+
+
+                    <!-- Notas -->
+                    <div class="col-md-3">
+                        <label for="txtNotas" class="form-label">
+                            Notas
+                        </label>
+
+                        <textarea class="form-control"
+                                  id="txtNotas"
+                                  rows="1"></textarea>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+
+
+        <!-- ========================= -->
+        <!-- AGREGAR DETALLE            -->
+        <!-- ========================= -->
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-header">
+                <h5 class="mb-0">Agregar producto</h5>
+            </div>
+
+            <div class="card-body">
+
+                <div class="row g-3 align-items-end">
+
+                    <input type="hidden" id="txtidDetalleEntrada" />
+                    <!-- Producto -->
+                    <div class="col-md-4">
+
+                        <label for="txtProducto" class="form-label">
+                            Producto
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="txtProducto"
+                               required>
+
+                        <div class="invalid-feedback">
+                            Por favor ingresa un producto.
+                        </div>
+
+                    </div>
+
+
+                    <!-- Cantidad -->
+                    <div class="col-md-2">
+
+                        <label for="txtCantidad" class="form-label">
+                            Cantidad
+                        </label>
+
+                        <input type="number"
+                               class="form-control"
+                               id="txtCantidad"
+                               min="0.01"
+                               step="0.01"
+                               required>
+
+                        <div class="invalid-feedback">
+                            Por favor ingresa una cantidad válida.
+                        </div>
+
+                    </div>
+
+
+                    <!-- Precio -->
+                    <div class="col-md-2">
+
+                        <label for="txtPrecioU" class="form-label">
+                            Precio unitario
+                        </label>
+
+                        <input type="number"
+                               class="form-control"
+                               id="txtPrecioU"
+                               min="0"
+                               step="0.01"
+                               required>
+
+                        <div class="invalid-feedback">
+                            Por favor ingresa un precio válido.
+                        </div>
+
+                    </div>
+
+
+                    <!-- Ubicación -->
+                    <div class="col-md-2">
+
+                        <label for="txtUbicacion" class="form-label">
+                            Ubicación
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="txtUbicacion"
+                               required>
+
+                        <div class="invalid-feedback">
+                            Por favor ingresa una ubicación.
+                        </div>
+
+                    </div>
+
+
+                    <!-- Botón agregar -->
+                    <div class="col-md-2">
+
+                        <button type="button"
+                                class="btn btn-outline-primary w-100"
+                                id="btnAgregarDetalle">
+
+                            <i class="bi bi-plus-lg"></i>
+                            Agregar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+
+
+        <!-- ========================= -->
+        <!-- TABLA DE DETALLES          -->
+        <!-- ========================= -->
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-header">
+                <h5 class="mb-0">Detalles de la entrada</h5>
+            </div>
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0"
+                           id="tablaDetalles">
+
+                        <thead>
+                            <tr>
+                               
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Precio unitario</th>
+                                <th>Ubicación</th>
+                                <th class="text-center">Acción</th>
+                                 
+                            </tr>
+                        </thead>
+
+                        <tbody id="tbodyDetalles">
+
+                            <!--
+                            Aquí JavaScript irá agregando
+                            los detalles
+                            -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Mensaje cuando no hay detalles -->
+                <div id="mensajeSinDetalles"
+                     class="text-center text-muted py-4">
+
+                    No hay productos agregados a esta entrada.
+
+                </div>
+
+            </div>
+        </div>
+
+
+
+        <!-- ========================= -->
+        <!-- BOTONES FINALES             -->
+        <!-- ========================= -->
+
+        <div class="d-flex justify-content-end gap-2 mb-4">
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    id="btnCancelar">
+
+                Cancelar
+
+            </button>
+
+            <button type="button"
+                    class="btn btn-primary"
+                    id="btnGuardar">
+
+                Guardar entrada
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+@section Scripts
+{
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/js/Entrada/AccionesEntrada.js"></script>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+}

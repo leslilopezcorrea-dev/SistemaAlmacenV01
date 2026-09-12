@@ -1,4 +1,4 @@
-﻿namespace ALMACEN_V01.Models.Entities
+﻿namespace ALMACEN_V01.Models.Entities.Catalogos
 {
     public class Proveedor
     {
@@ -12,7 +12,9 @@
         public DateTime? Fecha_creacion { get; set; }    
 
         public int Usuario_modificacion_id { get; set; }    
-        public DateTime? Fecha_modificacion { get; set; }    
+        public DateTime? Fecha_modificacion { get; set; }
+
+        public virtual ICollection<Entrada> Entrada { get; set; } = new List<Entrada>();
 
     }
 }

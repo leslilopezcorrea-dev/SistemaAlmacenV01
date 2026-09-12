@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using ALMACEN_V01.Models.Entities;
+using ALMACEN_V01.Models.Entities.Catalogos;
 using Microsoft.EntityFrameworkCore;
 
 namespace ALMACEN_V01.Data;
@@ -27,6 +28,8 @@ public partial class AlmacenSistemaContext : DbContext
     public virtual DbSet<Ubicacion> Ubicacion { get; set; }
     public virtual DbSet<TipoInventario> TipoInventario { get; set; }
     public virtual DbSet<Producto> Producto { get; set; }
+    public virtual DbSet<Entrada> Entrada { get; set; }
+    public virtual DbSet<DetalleEntrada> DetalleEntrada { get; set; }
 
     /*  protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
           => optionsBuilder.UseSqlServer("Name=ConnectionStrings:DefaultConnection");

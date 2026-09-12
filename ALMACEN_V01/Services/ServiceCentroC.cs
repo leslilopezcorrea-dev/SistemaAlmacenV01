@@ -1,6 +1,6 @@
 ﻿using ALMACEN_V01.Models.Dto.Request.CentroC;
 using ALMACEN_V01.Models.Dto.Response.CentroC;
-using ALMACEN_V01.Models.Entities;
+using ALMACEN_V01.Models.Entities.Catalogos;
 using ALMACEN_V01.Repository;
 
 namespace ALMACEN_V01.Services
