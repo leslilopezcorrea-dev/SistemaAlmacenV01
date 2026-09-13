@@ -1,4 +1,5 @@
 ﻿using ALMACEN_V01.Data;
+using ALMACEN_V01.Models.Dto.Response;
 using ALMACEN_V01.Models.Dto.Response.Entrada;
 using ALMACEN_V01.Models.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -40,18 +41,18 @@ namespace ALMACEN_V01.Repository
               Id= e.Id,
               Fecha=e.Fecha,
               ProveedorId=e.ProveedorId,
-             // Proveedor=e.Proveedor.Nombre,
+              Proveedor=e.Proveedor.Nombre,
               NoFactura=e.NoFactura,
               Notas=e.Notas,
               Detalles=e.DetalleEntradas.Select(d=> new DtoDetalles
               {
                   Id= d.Id,
                   ProductoId= d.ProductoId,
-                 // Producto=d.Producto.Nombre,
+                  Producto=d.Producto.Nombre,
                   Cantidad=d.Cantidad,
                   PrecioUnitario=d.PrecioUnitario,
                   UbicacionId=d.UbicacionId,
-                 // Ubicacion=  $"{ d.Ubicacion.Estante }-{d.Ubicacion.Nivel}"
+                  Ubicacion=  $"{ d.Ubicacion.Estante }-{d.Ubicacion.Nivel}"
                  
 
               }).ToList(),
@@ -72,6 +73,35 @@ namespace ALMACEN_V01.Repository
         }
 
 
+        public async Task<List<DropDownDto>> GetProveedor()
+        {
+            return await _context.Proveedor.Select(p => new DropDownDto
+            {
+                Text=p.Nombre,
+                Value=p.Id.ToString(),
 
+            }).ToListAsync();
+        }
+
+        public async Task<List<DropDownDto>> GetUbicacion()
+        {
+            return await _context.Ubicacion.Select(u=> new DropDownDto
+            {
+                Text = $"{u.Nivel}-{u.Estante}",
+                Value = u.Id.ToString(),
+
+            }).ToListAsync();
+        }
+
+
+        public async Task<List<DropDownDto>> GetProducto()
+        {
+            return await _context.Producto.Select(p => new DropDownDto
+            {
+                Text = p.Nombre,
+                Value = p.Id.ToString(),
+
+            }).ToListAsync();
+        }
     }
 }

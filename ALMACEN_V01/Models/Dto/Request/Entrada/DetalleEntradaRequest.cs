@@ -1,4 +1,6 @@
-﻿namespace ALMACEN_V01.Models.Dto.Request.Entrada
+﻿using System.Reflection.Metadata;
+
+namespace ALMACEN_V01.Models.Dto.Request.Entrada
 {
     public class DetalleEntradaRequest
     {
@@ -8,3 +10,6 @@
         public int UbicacionId { get; set; }
     }
 }
+
+
+

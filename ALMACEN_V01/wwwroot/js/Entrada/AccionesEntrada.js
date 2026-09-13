@@ -1,4 +1,13 @@
-﻿import { param } from "jquery";
+﻿
+
+
+//VARIABLES DEL FORMULARIO ENTRADA
+const txtIdEntrada = document.getElementById("txtidEntrada");
+const txtFecha = document.getElementById("txtFecha");
+const txtProveedor = document.getElementById("txtProveedor");
+const txtNoFactura = document.getElementById("txtNoFactura");
+const txtNotas = document.getElementById("txtNotas");
+
 
 
 //VARIABLES DEL FORMULARIO DETALLE
@@ -7,13 +16,6 @@ const txtProducto = document.getElementById("txtProducto");
 const txtCantidad = document.getElementById("txtCantidad");
 const txtPrecioU = document.getElementById("txtPrecioU");
 const txtUbicacion = document.getElementById("txtUbicacion");
-
-//VARIABLES DEL FORMULARIO ENTRADA
-const txtIdEntrada = document.getElementById("txtidEntrada");
-const txtFecha = document.getElementById("txtFecha");
-const txtProveedor = document.getElementById("txtProveedor");
-const txtNoFactura = document.getElementById("txtNoFactura");
-const txtNotas = document.getElementById("txtNotas");
 
 
 
@@ -37,7 +39,7 @@ const btnSave = document.getElementById("btnGuardar");
 //LOGICA PARA LA TABLA DETALLES
 //ARREGLO DETALLE ENTRADA
 let DetalleEntrada = [];
-
+let DetalleEliminados = [];
 
 const parametros = new URLSearchParams(window.location.search);
 const idEntrada = parametros.get("id");
@@ -46,6 +48,9 @@ const idEntrada = parametros.get("id");
 
 //VENTOS
 document.addEventListener("DOMContentLoaded", async () => {
+   LoadDropDown("https://localhost:7242/Entrada/GetDropUbicacion", "txtUbicacion", "Ocurrio un error al mostrar la ubicación");
+   LoadDropDown("https://localhost:7242/Entrada/GetDropProveedor", "txtProveedor", "Ocurrio un error al mostrar los proveedores");
+
     if (idEntrada) {
         const datos = await ObtenerEntrada(idEntrada);
         console.log("res", datos);
@@ -60,8 +65,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
 
-btnGuardarDetalle?.addEventListener("click", () => {
 
+
+
+btnGuardarDetalle?.addEventListener("click", () => {
 
     let detalle =
     {
@@ -69,8 +76,24 @@ btnGuardarDetalle?.addEventListener("click", () => {
         cantidad: parseFloat(txtCantidad.value),
         precioUnitario: parseFloat(txtPrecioU.value),
         ubicacionId: parseInt(txtUbicacion.value),
-    }
+        ubicacion: txtUbicacion.options[txtUbicacion.selectedIndex].text,
 
+    }
+    
+   /* if (idEntrada) {
+        
+    } else {
+        detalle =
+        {
+            productoId: parseInt(txtProducto.value),
+            cantidad: parseFloat(txtCantidad.value),
+            precioUnitario: parseFloat(txtPrecioU.value),
+            ubicacionId: parseInt(txtUbicacion.value),
+            ubicacion:txtUbicacion.options[txtUbicacion.selectedIndex].text,
+
+
+        }
+    }*/
 
     AgregarDetalle(detalle);
 });
@@ -140,14 +163,21 @@ function MostrarDetalle(Detalles) {
 
        
         let celdaAcciones = nuevaFila.insertCell(4);
-        const boton = document.createElement("button");
+        
 
+        if (Detalles.length == 0) {
 
-        boton.type = "button";
+            mensajeTabla.textContent = "No hay productos agregadados a esta entrada";
+        }
+        else {
+            mensajeTabla.textContent = "";
+        }
+
+       /* boton.type = "button";
         boton.classList.add("btn", "btn-sm", "btn-danger");
         boton.textContent = "Eliminar";
        
-        boton.addEventListener("click", () => {
+        boton?.addEventListener("click", () => {
             DetalleEntrada.splice(indice, 1);
 
             MostrarDetalle(DetalleEntrada);
@@ -162,6 +192,9 @@ function MostrarDetalle(Detalles) {
 
 
         celdaAcciones.appendChild(boton);
+        */
+        BtnDetalles(Detalles, celdaAcciones,indice);
+        
     })
 
 
@@ -178,12 +211,16 @@ function Save() {
         notas: txtNotas.value,
 
         detalleEntradas: DetalleEntrada,
-
+        detalleEliminados: DetalleEliminados,
 
     }
     console.log(entrada);
 
-    Create(entrada);
+
+
+       Create(entrada);
+    
+   
    
 }
 
@@ -261,13 +298,112 @@ async function ObtenerEntrada(id) {
 
 function CargarDatos(datos) {
     txtidEntrada.value = datos.id;
-    txtFecha.value = datos.fecha;
+    txtFecha.value = datos.fecha.substring(0,10);
     txtProveedor.value = datos.proveedorId;
     txtNoFactura.value = datos.noFactura;
     txtNotas.value = datos.notas;
 
+};
+
+//Creamos esta funcion para crear los botones dinamicamente de la tabla donde cargamos los detalles
+function BtnDetalles(Detalles, celdaAcciones,indice) {
+
+    //Obtenemos el indice de caja fila
+    const detalle = Detalles[indice];
+
+    //si no hay un id de entrada creamos el boton Eliminar ya que estaremos CREANDO un objeto
+    if (!idEntrada ) {
+
+        //Creamos el boton
+        const botonEliminar = document.createElement("button");
+        
+        botonEliminar.type = "button";
+        botonEliminar.classList.add("btn", "btn-sm", "btn-danger");
+        botonEliminar.textContent = "Eliminar";
+
+        //Creamos el evento del boton eliminar
+        botonEliminar.addEventListener("click", () => {
+            Detalles.splice(detalle, 1);
+
+            //Volvemos a pintar la tabla
+            MostrarDetalle(DetalleEntrada);
 
 
+            
+            if (Detalles.length == 0) {
+
+                mensajeTabla.textContent = "No hay productos agregadados a esta entrada";
+            }
+        });
+
+        //Agregamos el boton al html
+        celdaAcciones.appendChild(botonEliminar);
+    }
+
+        //UPDATE una entrada
+
+    else {
+
+      //Creamos el boton Editar
+        const botonEditar = document.createElement("button");
+
+        botonEditar.type = "button";
+        botonEditar.classList.add("btn", "btn-sm", "btn-primary");
+        botonEditar.textContent = "Editar";
 
 
-}
+        //Le asignamos el su evento al boton Editar
+        botonEditar.addEventListener("click", () => {
+
+            txtId.value = detalle.id;
+            txtProducto.value = detalle.id;
+            txtCantidad.value = detalle.cantidad;
+            txtPrecioU.value = detalle.precioUnitario;
+            txtUbicacion.value = detalle.ubicacionId;
+
+
+            const idEditar = detalle.id;
+
+
+            console.log("ID Editar", idEditar);
+
+            
+        });
+
+
+        //Creamos el boton Eliminar
+        const botonEliminar = document.createElement("button");
+
+        botonEliminar.type = "button";
+        botonEliminar.classList.add("btn", "btn-sm", "btn-danger");
+        botonEliminar.textContent = "Eliminar";
+
+
+        //Le asignamos el su evento al boton Eliminar
+        botonEliminar.addEventListener("click", () => {
+            const idEliminar = detalle.id;
+
+            //Agregamos el id que se elimina al arreglo DetalleEliminar
+            DetalleEliminados.push(idEliminar);
+
+            console.log("Arreglo eliminados", DetalleEliminados);
+
+            //Borramos ese elemento del arreglo
+            Detalles.splice(detalle, 1);
+
+            //Pintamos la tabla
+            MostrarDetalle(DetalleEntrada);
+
+            console.log("ID Eliminar", idEliminar);
+
+            if (Detalles.length == 0) {
+
+                mensajeTabla.textContent = "No hay productos agregadados a esta entrada";
+            }
+        });
+        //Agregamos lo botones al html
+        celdaAcciones.appendChild(botonEditar);
+        celdaAcciones.appendChild(botonEliminar);
+    }
+
+};

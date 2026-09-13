@@ -14,5 +14,9 @@ namespace ALMACEN_V01.Models.Dto.Request.Entrada
         public List<DetalleEntradaRequest> DetalleEntradas { get; set; }
          = new List<DetalleEntradaRequest>();
 
+        public List<int> IdEliminados { get; set; }
+         = new List<int>();
+
+
     }
 }

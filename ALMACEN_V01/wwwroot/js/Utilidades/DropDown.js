@@ -6,7 +6,7 @@
 });
 
 //DROPDOWN
-function LoadDropDown(url, SelectId, MessageError) {
+async function LoadDropDown(url, SelectId, MessageError) {
     fetch(url)
         .then(response => {
             if (!response.ok) {

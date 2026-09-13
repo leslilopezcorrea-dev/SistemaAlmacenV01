@@ -47,6 +47,25 @@ namespace ALMACEN_V01.Controllers
 
 
 
+        [HttpGet]
+        public async Task<IActionResult>GetDropProveedor()
+        {
+            return Json(await _serviceEntrada.DropProveedor());
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult>GetDropUbicacion()
+        {
+            return Json(await _serviceEntrada.DropUbicacion());
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetDropProducto()
+        {
+            return Json(await _serviceEntrada.DropProducto());
+        }
+
 
 
     }

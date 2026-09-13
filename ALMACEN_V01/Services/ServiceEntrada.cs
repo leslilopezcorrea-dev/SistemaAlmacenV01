@@ -1,4 +1,5 @@
 ﻿using ALMACEN_V01.Models.Dto.Request.Entrada;
+using ALMACEN_V01.Models.Dto.Response;
 using ALMACEN_V01.Models.Dto.Response.Entrada;
 using ALMACEN_V01.Models.Entities;
 using ALMACEN_V01.Repository;
@@ -60,6 +61,22 @@ namespace ALMACEN_V01.Services
             }
 
             await _repositoryEntrada.SaveEntrada(entrada);
+        }
+
+        public async Task<List<DropDownDto>> DropProveedor()
+        {
+            return await _repositoryEntrada.GetProveedor();
+        }
+
+
+            public async Task<List<DropDownDto>> DropUbicacion()
+        {
+            return await _repositoryEntrada.GetUbicacion();
+        }
+
+        public async Task<List<DropDownDto>>DropProducto()
+        {
+            return await _repositoryEntrada.GetProducto();  
         }
     }
 }
