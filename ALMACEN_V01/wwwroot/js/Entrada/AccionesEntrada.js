@@ -72,14 +72,16 @@ btnGuardarDetalle?.addEventListener("click", () => {
 
     let detalle =
     {
-        productoId: parseInt(txtProducto.value),
+
+        productoId: idseleccionado,
+        producto: txtProducto.value,
         cantidad: parseFloat(txtCantidad.value),
         precioUnitario: parseFloat(txtPrecioU.value),
         ubicacionId: parseInt(txtUbicacion.value),
         ubicacion: txtUbicacion.options[txtUbicacion.selectedIndex].text,
 
     }
-    
+    console.log("DETALLE", detalle);
    /* if (idEntrada) {
         
     } else {
@@ -211,7 +213,7 @@ function Save() {
         notas: txtNotas.value,
 
         detalleEntradas: DetalleEntrada,
-        detalleEliminados: DetalleEliminados,
+        idEliminados: DetalleEliminados,
 
     }
     console.log(entrada);
@@ -356,7 +358,7 @@ function BtnDetalles(Detalles, celdaAcciones,indice) {
         botonEditar.addEventListener("click", () => {
 
             txtId.value = detalle.id;
-            txtProducto.value = detalle.id;
+            txtProducto.value = detalle.producto;
             txtCantidad.value = detalle.cantidad;
             txtPrecioU.value = detalle.precioUnitario;
             txtUbicacion.value = detalle.ubicacionId;

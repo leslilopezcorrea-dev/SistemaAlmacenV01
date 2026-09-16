@@ -1,4 +1,7 @@
-﻿<div class="container">
+﻿<link rel="stylesheet" href="~/css/Entradas/styleBuscador.css" />
+
+
+<div class="container">
 
     <form class="needs-validation" id="formEntrada" novalidate>
 
@@ -109,16 +112,19 @@
                         <label for="txtProducto" class="form-label">
                             Producto
                         </label>
-
+                        <div class="position-relative">
                         <input type="text"
                                class="form-control"
                                id="txtProducto"
-                               required>
-
+                                   autocomplete="off" required>
+                       
                         <div class="invalid-feedback">
                             Por favor ingresa un producto.
                         </div>
+                        <ul id="listaProductos">
 
+                        </ul>
+                        </div>
                     </div>
 
 

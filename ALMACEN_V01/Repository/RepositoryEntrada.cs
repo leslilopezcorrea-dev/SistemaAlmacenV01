@@ -1,4 +1,5 @@
 ﻿using ALMACEN_V01.Data;
+using ALMACEN_V01.Models.Dto.Request.Entrada;
 using ALMACEN_V01.Models.Dto.Response;
 using ALMACEN_V01.Models.Dto.Response.Entrada;
 using ALMACEN_V01.Models.Entities;
@@ -70,6 +71,41 @@ namespace ALMACEN_V01.Repository
         {
             await _context.AddAsync(entrada);
             await _context.SaveChangesAsync();
+        }
+
+        public async Task<bool> UpdateEntrada(EntradaRequest entradaRequest)
+        {
+           var IdActualizar= await _context.Entrada.FirstOrDefaultAsync(e=> e.Id==entradaRequest.Id);
+            if (IdActualizar == null)
+            {
+
+                return false;
+            }
+
+            IdActualizar.Fecha= entradaRequest.Fecha;
+            IdActualizar.ProveedorId= entradaRequest.ProveedorId;
+            IdActualizar.NoFactura= entradaRequest.NoFactura;
+            IdActualizar.Notas= entradaRequest.Notas;
+            IdActualizar.Usuario_modificacion_id = 1;
+            IdActualizar.Fecha_modificacion=DateTime.Now;
+
+
+            foreach (var entrada in IdActualizar.DetalleEntradas)
+            {
+                foreach (var detalle in entradaRequest.DetalleEntradas)
+                {
+                   // entrada.EntradaId=entradaRequest.Id;
+                    entrada.ProductoId=detalle.ProductoId;
+                    entrada.Cantidad=detalle.Cantidad;
+                    entrada.PrecioUnitario=detalle.PrecioUnitario;
+                    entrada.UbicacionId=detalle.UbicacionId;
+                    entrada.Usuario_modificacion_id = 1;
+                    entrada.Fecha_modificacion= DateTime.Now;   
+                }
+            }
+
+            await _context.SaveChangesAsync();
+            return true;
         }
 
 

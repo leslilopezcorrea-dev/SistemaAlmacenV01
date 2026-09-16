@@ -41,8 +41,29 @@ namespace ALMACEN_V01.Controllers
         [HttpPost]
         public async Task<IActionResult> Save([FromBody]EntradaRequest entradaRequest)
         {
-           await _serviceEntrada.SaveEntrada(entradaRequest);
-            return Ok();
+            if (entradaRequest.Id==0 ) 
+            {
+                await _serviceEntrada.SaveEntrada(entradaRequest);
+
+
+
+                Console.WriteLine("CREATE");
+            }
+            if( entradaRequest.Id!=0)
+            {
+                if(!await _serviceEntrada.Update(entradaRequest))
+                {
+                    return BadRequest("Ocurrio un error al buscar la entrada");
+                }
+                
+                Console.WriteLine("UPDATE");
+            }
+            if(entradaRequest.IdEliminados!=null)
+            {
+                Console.WriteLine("DELETE");
+            }
+
+                return Ok();
         }
 
 
@@ -50,6 +71,8 @@ namespace ALMACEN_V01.Controllers
         [HttpGet]
         public async Task<IActionResult>GetDropProveedor()
         {
+
+
             return Json(await _serviceEntrada.DropProveedor());
         }
 

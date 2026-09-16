@@ -63,6 +63,13 @@ namespace ALMACEN_V01.Services
             await _repositoryEntrada.SaveEntrada(entrada);
         }
 
+        public async Task<bool> Update(EntradaRequest entradaRequest)
+        {
+            return await _repositoryEntrada.UpdateEntrada(entradaRequest);
+           
+          
+        }
+
         public async Task<List<DropDownDto>> DropProveedor()
         {
             return await _repositoryEntrada.GetProveedor();
