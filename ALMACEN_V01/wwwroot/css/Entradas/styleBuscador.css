@@ -33,3 +33,37 @@
         color: #6c757d;
         cursor: default;
     }
+
+
+
+
+
+
+#Form2 .invalid-feedback, #Form1 .invalid-feedback {
+    display: block;
+    min-height: 15px;
+    visibility: hidden;
+}
+
+#formEntrada .was-validated .form-control:invalid ~ .invalid-feedback,
+#formEntrada .was-validated .form-select:invalid ~ .invalid-feedback {
+    visibility: visible;
+}
+.acciones-detalle {
+  
+  padding:30px;
+ height:70px;
+}
+
+#listaProductos {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    z-index: 1050;
+}
+#btnCancelarDetalle,
+#btnAgregarDetalle {
+   
+    
+}

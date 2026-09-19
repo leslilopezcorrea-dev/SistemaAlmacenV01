@@ -13,6 +13,7 @@ const txtNotas = document.getElementById("txtNotas");
 //VARIABLES DEL FORMULARIO DETALLE
 const txtId = document.getElementById("txtidDetalleEntrada");
 const txtProducto = document.getElementById("txtProducto");
+const txtProductoId = document.getElementById("txtProductoId");
 const txtCantidad = document.getElementById("txtCantidad");
 const txtPrecioU = document.getElementById("txtPrecioU");
 const txtUbicacion = document.getElementById("txtUbicacion");
@@ -27,6 +28,10 @@ const tablaDetalle = document.getElementById("tbodyDetalles");
 const btnGuardarDetalle = document.getElementById("btnAgregarDetalle");
 //GUARDAMOS EL FORMULARIO
 const btnSave = document.getElementById("btnGuardar");
+//CANCELAMOS LOS DETALLES
+const btnCancelarD = document.getElementById("btnCancelarDetalle");
+//VALIDAMOS EL FORM
+const formEntrada = document.getElementById("formEntrada");
 
 //ACCEDEMOS AL DATATABLE
 //const table= document.querySelector("#table");
@@ -64,73 +69,62 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 
 
-
+btnCancelarD.addEventListener("click", () => {
+    LimpiarDetallesForm();
+    btnGuardarDetalle.textContent = "Agregar";
+});
 
 
 
 btnGuardarDetalle?.addEventListener("click", () => {
 
-    let detalle =
-    {
-
-        productoId: idseleccionado,
-        producto: txtProducto.value,
-        cantidad: parseFloat(txtCantidad.value),
-        precioUnitario: parseFloat(txtPrecioU.value),
-        ubicacionId: parseInt(txtUbicacion.value),
-        ubicacion: txtUbicacion.options[txtUbicacion.selectedIndex].text,
-
+    if (!ValidarForm("Form2")) {
+        return;
     }
-    console.log("DETALLE", detalle);
-   /* if (idEntrada) {
-        
-    } else {
-        detalle =
+    
+
+        let detalle =
         {
-            productoId: parseInt(txtProducto.value),
+            id: parseInt(txtId.value) || 0,
+            productoId: parseInt(txtProductoId.value),
+            producto: txtProducto.value,
             cantidad: parseFloat(txtCantidad.value),
             precioUnitario: parseFloat(txtPrecioU.value),
             ubicacionId: parseInt(txtUbicacion.value),
-            ubicacion:txtUbicacion.options[txtUbicacion.selectedIndex].text,
-
+            ubicacion: txtUbicacion.options[txtUbicacion.selectedIndex].text,
 
         }
-    }*/
 
-    AgregarDetalle(detalle);
+        if (!idEntrada) {
+
+            AgregarDetalle(detalle);
+            LimpiarDetallesForm();
+        }
+        else {
+            UpdateDetalle(detalle);
+            LimpiarDetallesForm();
+        
+    }
+
+   
 });
 
 btnSave.addEventListener("click", () => {
-
-    Save();
-});
-
-
-//DELEGACION DE EVENTOS
-/*
-table?.addEventListener("click", (e) => {
-    console.log("delegacion");
-    const btnEditar = e.target.closest(".btnEditar");
-    if (btnEditar) {
-        const id = e.target.dataset.id;
-        console.log("id", id)
-        // Update(id);
-        CreartablaEditar(id);
-       
-       
-      //  console.log("respuesta", Update(id));
-    }
-
-
-});
-
-*/
-
-
-
-
-function AgregarDetalle(detalle) {
+    if (!ValidarForm("Form1")) {
+        return;
+    } 
+        Save();
+        btnGuardarDetalle.textContent = "Agregar";
     
+
+});
+
+
+
+
+//Esta funcíon agrega un nuevo detalle al la tabla DETALLES
+function AgregarDetalle(detalle) {
+  
     DetalleEntrada.push(detalle);
     MostrarDetalle(DetalleEntrada);
 
@@ -138,7 +132,35 @@ function AgregarDetalle(detalle) {
 
         mensajeTabla.textContent = "";
     }
-   
+  
+}
+
+//Esta funcion edita el detalle que seleccionamos
+function UpdateDetalle(detalle) {
+
+    if (detalle.id == 0) {
+
+        AgregarDetalle(detalle);
+    }
+    let EditarDetalle = DetalleEntrada.find(p=>p.id==detalle.id);
+
+    if (EditarDetalle) {
+        EditarDetalle.producto = detalle.producto;
+        EditarDetalle.productoId = detalle.productoId;
+        EditarDetalle.cantidad = detalle.cantidad;
+        EditarDetalle.precioUnitario = detalle.precioUnitario;
+        EditarDetalle.ubicacionId = detalle.ubicacionId;
+        EditarDetalle.ubicacion = detalle.ubicacion;
+
+    }
+    console.log("ARREGLO MODIFICADO", DetalleEntrada);
+    MostrarDetalle(DetalleEntrada);
+
+    if (DetalleEntrada.length > 0) {
+
+        mensajeTabla.textContent = "";
+    }
+
 }
 
 
@@ -175,26 +197,6 @@ function MostrarDetalle(Detalles) {
             mensajeTabla.textContent = "";
         }
 
-       /* boton.type = "button";
-        boton.classList.add("btn", "btn-sm", "btn-danger");
-        boton.textContent = "Eliminar";
-       
-        boton?.addEventListener("click", () => {
-            DetalleEntrada.splice(indice, 1);
-
-            MostrarDetalle(DetalleEntrada);
-
-            if (Detalles.length == 0) {
-
-                mensajeTabla.textContent = "No hay productos agregadados a esta entrada";
-            }
-        });
-
-
-
-
-        celdaAcciones.appendChild(boton);
-        */
         BtnDetalles(Detalles, celdaAcciones,indice);
         
     })
@@ -268,7 +270,7 @@ async function Create(entrada) {
 }
 
 
-//UPDATE
+//OBTENER ENTRADA PARA EDITAR
 
 async function ObtenerEntrada(id) {
     try {
@@ -297,7 +299,6 @@ async function ObtenerEntrada(id) {
 
 
 //CARGAR DATOS AL EDITAR
-
 function CargarDatos(datos) {
     txtidEntrada.value = datos.id;
     txtFecha.value = datos.fecha.substring(0,10);
@@ -346,6 +347,7 @@ function BtnDetalles(Detalles, celdaAcciones,indice) {
 
     else {
 
+      
       //Creamos el boton Editar
         const botonEditar = document.createElement("button");
 
@@ -353,17 +355,20 @@ function BtnDetalles(Detalles, celdaAcciones,indice) {
         botonEditar.classList.add("btn", "btn-sm", "btn-primary");
         botonEditar.textContent = "Editar";
 
-
+        console.log("idde", detalle.productoId);
         //Le asignamos el su evento al boton Editar
         botonEditar.addEventListener("click", () => {
 
+            btnGuardarDetalle.textContent = "Guardar";
+
             txtId.value = detalle.id;
+            txtProductoId.value = detalle.productoId;
             txtProducto.value = detalle.producto;
             txtCantidad.value = detalle.cantidad;
             txtPrecioU.value = detalle.precioUnitario;
             txtUbicacion.value = detalle.ubicacionId;
 
-
+          
             const idEditar = detalle.id;
 
 
@@ -390,8 +395,14 @@ function BtnDetalles(Detalles, celdaAcciones,indice) {
 
             console.log("Arreglo eliminados", DetalleEliminados);
 
+
+            const indiceBuscado = Detalles.findIndex(d => d.id == idEliminar);
+
             //Borramos ese elemento del arreglo
-            Detalles.splice(detalle, 1);
+            Detalles.splice(indiceBuscado, 1);
+
+            console.log("indice", indice);
+            console.log("elimi", detalle);
 
             //Pintamos la tabla
             MostrarDetalle(DetalleEntrada);
@@ -409,3 +420,12 @@ function BtnDetalles(Detalles, celdaAcciones,indice) {
     }
 
 };
+
+function LimpiarDetallesForm() {
+    txtId.value = "";
+    txtProductoId.value = "";
+    txtProducto.value = "";
+    txtCantidad.value = "";
+    txtPrecioU.value = "";
+    txtUbicacion.value = "";
+}

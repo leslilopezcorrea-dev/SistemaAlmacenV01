@@ -4,6 +4,7 @@
     {
 
         public int Id { get; set; }
+        public int EntradaId { get; set; }
         public int ProductoId { get; set; }
         public string Producto { get; set; }
         public decimal Cantidad { get; set; }

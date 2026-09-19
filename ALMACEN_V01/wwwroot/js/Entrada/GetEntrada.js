@@ -39,7 +39,7 @@ function GetEntrada() {
                                 render: function (data) {
                                     return `
                                     <button class="btn btn-warning btn-sm btnEditar" data-id="${data}">Editar</button>
-                                     <button class="btn btn-warning btn-sm btnDetalle">Ver Entradas</button>
+                                     <button class="btn btn-warning btn-sm btnEliminar">Eliminar</button>
                                    
                                    
                                     `;
@@ -68,6 +68,47 @@ table?.addEventListener("click", (e) => {
         const id = e.target.dataset.id;
         window.location.href =`https://localhost:7242/Entrada/Create?id=${id}`
     }
+    const btnEliminar = e.target.closest(".btnEliminar");
+    if (btnEliminar) {
+        const id = e.target.dataset.id;
+        Delete(id)
+    }
 
 
 });
+
+
+async function Delete(id) {
+    try {
+
+        const respuesta = await fetch(`https://localhost:7242/Entrada/DeleteEntrada/${id}`,
+            {
+                method: 'POST',
+                headers:
+                {
+                    'Content-Type': 'application/json'
+                },
+
+                body: JSON.stringify(entrada)
+
+            })
+
+        if (!respuesta.ok) {
+            const mensaje = await respuesta.text();
+            throw new Error(mensaje || "Error al eliminar la entrada")
+        }
+
+        Swal.fire({
+            icon: 'success',
+            title: 'Eliminado',
+            text: 'La entrada se eliminó correctamente'
+        });
+    }
+    catch (error) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: error.message
+        });
+    }
+}

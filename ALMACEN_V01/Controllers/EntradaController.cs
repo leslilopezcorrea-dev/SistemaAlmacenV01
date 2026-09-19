@@ -41,31 +41,58 @@ namespace ALMACEN_V01.Controllers
         [HttpPost]
         public async Task<IActionResult> Save([FromBody]EntradaRequest entradaRequest)
         {
-            if (entradaRequest.Id==0 ) 
+
+            if(!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+
+            }
+
+           
+            if (entradaRequest.Id == 0)
             {
                 await _serviceEntrada.SaveEntrada(entradaRequest);
-
-
-
                 Console.WriteLine("CREATE");
+                return Ok();
             }
-            if( entradaRequest.Id!=0)
+            if(entradaRequest.Id!=0)
             {
-                if(!await _serviceEntrada.Update(entradaRequest))
+                if (!await _serviceEntrada.Update(entradaRequest))
                 {
-                    return BadRequest("Ocurrio un error al buscar la entrada");
+                    return BadRequest("Ocurrió un error al buscar la entrada");
                 }
-                
+
                 Console.WriteLine("UPDATE");
             }
-            if(entradaRequest.IdEliminados!=null)
+
+            if (entradaRequest.IdEliminados != null)
             {
+
+                if (!await _serviceEntrada.DeleteDetalle(entradaRequest))
+                {
+                    return BadRequest("Ocurrió un error al buscar la entrada");
+                }
                 Console.WriteLine("DELETE");
             }
 
-                return Ok();
+            return Ok();
         }
 
+        [HttpPost]
+        public async Task<IActionResult> DeleteEntrada(int id)
+        {
+            if (! await _serviceEntrada.DeleteE(id))
+            {
+                return BadRequest("Ocurrio un error al buscar la entrada a eliminar");
+            }
+            return Ok();
+        }
+
+
+
+
+
+     
 
 
         [HttpGet]

@@ -9,7 +9,7 @@
         <!-- DATOS GENERALES ENTRADA   -->
         <!-- ========================= -->
 
-        <div class="card shadow-sm mb-4">
+        <div id="Form1" class="card shadow-sm mb-4">
 
             <div class="card-header">
                 <h5 class="mb-0">Datos de la entrada</h5>
@@ -33,7 +33,7 @@
                                required>
 
                         <div class="invalid-feedback">
-                            Por favor ingresa una fecha.
+                            Fecha obligatoria.
                         </div>
                     </div>
 
@@ -51,7 +51,7 @@
 
 
                         <div class="invalid-feedback">
-                            Por favor ingresa un proveedor.
+                            Proveedor obligatorio.
                         </div>
                     </div>
 
@@ -68,7 +68,7 @@
                                required>
 
                         <div class="invalid-feedback">
-                            Por favor ingresa un número de factura.
+                            No. factura obligatoria.
                         </div>
                     </div>
 
@@ -95,7 +95,7 @@
         <!-- AGREGAR DETALLE            -->
         <!-- ========================= -->
 
-        <div class="card shadow-sm mb-4">
+        <div id="Form2" class="card shadow-sm mb-4">
 
             <div class="card-header">
                 <h5 class="mb-0">Agregar producto</h5>
@@ -103,12 +103,13 @@
 
             <div class="card-body">
 
-                <div class="row g-3 align-items-end">
+                <div class="row g-3">
 
                     <input type="hidden" id="txtidDetalleEntrada" />
                     <!-- Producto -->
-                    <div class="col-md-4">
+                    <div class="col-md-3">
 
+                        <input type="hidden" id="txtProductoId"/>
                         <label for="txtProducto" class="form-label">
                             Producto
                         </label>
@@ -119,7 +120,7 @@
                                    autocomplete="off" required>
                        
                         <div class="invalid-feedback">
-                            Por favor ingresa un producto.
+                            Producto obligatorio.
                         </div>
                         <ul id="listaProductos">
 
@@ -143,7 +144,7 @@
                                required>
 
                         <div class="invalid-feedback">
-                            Por favor ingresa una cantidad válida.
+                            Cantidad obligatoria.
                         </div>
 
                     </div>
@@ -164,7 +165,7 @@
                                required>
 
                         <div class="invalid-feedback">
-                            Por favor ingresa un precio válido.
+                           Precio obligatorio.
                         </div>
 
                     </div>
@@ -183,26 +184,38 @@
                                required></select>
 
                         <div class="invalid-feedback">
-                            Por favor ingresa una ubicación.
+                            Ubicación obligatoria.
                         </div>
 
                     </div>
 
 
                     <!-- Botón agregar -->
-                    <div class="col-md-2">
+                    <div class="col-12 col-md-3 d-flex gap-2 justify-content-center align-items-center">
+
+                       
+                        
 
                         <button type="button"
-                                class="btn btn-outline-primary w-100"
+                                class="btn btn-outline-primary text-nowrap"
                                 id="btnAgregarDetalle">
+
 
                             <i class="bi bi-plus-lg"></i>
                             Agregar
-
                         </button>
 
-                    </div>
 
+                        <button type="button"
+                                class="btn btn-outline-primary  text-nowrap"
+                                id="btnCancelarDetalle">
+
+                            <i class="bi bi-plus-lg"></i>
+                            Cancelar
+
+                        </button>
+                    </div>
+                   
                 </div>
 
             </div>
@@ -304,6 +317,7 @@
     <script src="~/js/Entrada/AccionesEntrada.js"></script>
     <script src="~/js/Entrada/BuscarProductos.js"></script>
     <script src="~/js/Utilidades/DropDown.js"></script>
+    <script src="~/js/Utilidades/ValidarFormMovimientos.js"></script>
 
 
 

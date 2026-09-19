@@ -28,30 +28,41 @@ async function ObtenerProductos() {
 //VARIABLES PARA ACCEDER A LA LISTA DE PRODUCTOS
 const lista = document.getElementById("listaProductos");
 const txtBuscar = document.getElementById("txtProducto");
+const txtIdProducto = document.getElementById("txtProductoId");
 
 //DELEGACION DE EVENTOS
-let idseleccionado;
+
+//Varible para guardar el id del producto seleccionado
+//let idseleccionado;
 lista.addEventListener("click", (e) => {
     const liSeleccionada = e.target.closest(".producto-item");
     if (liSeleccionada) {
+
+        //Obtenemos el texto del producto seleccionado de la lista
         const text = liSeleccionada.textContent;
-        idseleccionado = parseInt(liSeleccionada.dataset.id);
+        //Obtenemos el id del producto seleccionado de la lista
+        const idseleccionado = parseInt(liSeleccionada.dataset.id);
+        txtIdProducto.value = idseleccionado;
+
+        //Colocamos ese producto de la lista en el input
         txtBuscar.value = text;
+        //Vaciamos la lista
         lista.innerHTML = "";
+        //Ocultamos la lista
         lista.style.display = "none";
-        console.log("delegacion", text, idseleccionado)
+       
     }
 })
 
 
-
+//Le colocamos el evento input al (input donde buscaremos el producto)
 txtBuscar.addEventListener("input", (e) => {
 
     Buscar(e.target.value);
-    console.log("Evento inpit", ListProductos);
-    console.log("Evento e", e.target.value);
+   
 
 });
+
 
 function Buscar(texto) {
     const textLimpio = texto.toLowerCase().trim();
@@ -61,10 +72,13 @@ function Buscar(texto) {
         return;
     }
 
+
+    //Buscamos el producto
     const resultado = ListProductos.filter(p =>
         p.text.toLowerCase().includes(textLimpio)
     );
 
+    //Llamamos a la funcion,esta se encarga de colocar las coincidencias en la lista
     renderizarLista(resultado);
 }
 
@@ -74,14 +88,16 @@ function Buscar(texto) {
 function renderizarLista(productos) {
 
     lista.innerHTML = "";
-    console.log("longitud", productos.length);
+
+   
     if (productos.length === 0) {
-        const li = document.createElement("li");
+      /*  const li = document.createElement("li");
 
         li.textContent = "No se encontraron resultados";
         li.classList.add("sin-resultados");
 
         lista.appendChild(li);
+        */
         lista.style.display = "none";
         return;
     }

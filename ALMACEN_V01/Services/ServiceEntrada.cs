@@ -43,20 +43,22 @@ namespace ALMACEN_V01.Services
            };
             foreach (var e in entradaRequest.DetalleEntradas) 
             {
-                entrada.DetalleEntradas.Add(new DetalleEntrada
-                {
-                    EntradaId = entrada.Id,
-                    ProductoId = e.ProductoId,
-                    Cantidad = e.Cantidad,
-                    PrecioUnitario = e.PrecioUnitario,
-                    UbicacionId = e.UbicacionId,
-                    Usuario_creacion_id = 1,
-                    Fecha_creacion = DateTime.Now,
+               
+                    entrada.DetalleEntradas.Add(new DetalleEntrada
+                    {
+                        EntradaId = entrada.Id,
+                        ProductoId = e.ProductoId,
+                        Cantidad = e.Cantidad,
+                        PrecioUnitario = e.PrecioUnitario,
+                        UbicacionId = e.UbicacionId,
+                        Usuario_creacion_id = 1,
+                        Fecha_creacion = DateTime.Now,
 
 
 
-                });
+                    });
 
+                
                 
             }
 
@@ -69,6 +71,21 @@ namespace ALMACEN_V01.Services
            
           
         }
+
+        public async Task<bool> DeleteDetalle(EntradaRequest entradaRequest)
+        {
+            return await _repositoryEntrada.DeleteDetalle(entradaRequest);
+
+
+        }
+
+        public async Task<bool> DeleteE(int id)
+        {
+           
+           return await _repositoryEntrada.DeleteEntrada(id);
+
+        }
+
 
         public async Task<List<DropDownDto>> DropProveedor()
         {
