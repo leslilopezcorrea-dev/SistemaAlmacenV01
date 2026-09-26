@@ -1,7 +1,7 @@
 ﻿using ALMACEN_V01.Models.Dto.Request.Entrada;
 using ALMACEN_V01.Models.Dto.Response;
 using ALMACEN_V01.Models.Dto.Response.Entrada;
-using ALMACEN_V01.Models.Entities;
+using ALMACEN_V01.Models.Entities.Movimientos;
 using ALMACEN_V01.Repository;
 
 namespace ALMACEN_V01.Services

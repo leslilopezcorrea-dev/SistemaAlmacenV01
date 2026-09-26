@@ -1,6 +1,6 @@
 ﻿using ALMACEN_V01.Models.Entities.Catalogos;
 
-namespace ALMACEN_V01.Models.Entities
+namespace ALMACEN_V01.Models.Entities.Movimientos
 {
     public class DetalleEntrada
     {

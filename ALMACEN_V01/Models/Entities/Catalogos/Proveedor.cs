@@ -1,4 +1,6 @@
-﻿namespace ALMACEN_V01.Models.Entities.Catalogos
+﻿using ALMACEN_V01.Models.Entities.Movimientos;
+
+namespace ALMACEN_V01.Models.Entities.Catalogos
 {
     public class Proveedor
     {

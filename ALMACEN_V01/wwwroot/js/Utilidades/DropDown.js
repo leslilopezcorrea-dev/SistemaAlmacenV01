@@ -1,50 +1,48 @@
-﻿document.addEventListener("DOMContentLoaded", () => {
-    //
-
-
-
-});
+﻿
 
 //DROPDOWN
 async function LoadDropDown(url, SelectId, MessageError) {
-    fetch(url)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error(MessageError);
-            }
-            return response.json();
-        })
-        .then(data => {
+    try {
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error(MessageError);
+        }
 
-            console.log(data);
-
-            let select = document.getElementById(SelectId);
-
-            select.replaceChildren();
-
-            const optionInicial = document.createElement("option");
-            optionInicial.selected = true;
-            optionInicial.disabled = true;
-            optionInicial.value = "";
-            optionInicial.textContent = "Elige una opción...";
-
-            select.appendChild(optionInicial);
+        const data = await response.json();
+        const select = document.getElementById(SelectId);
 
 
-            data.forEach(item => {
+        select.replaceChildren();
 
-                const option = document.createElement("option");
-                option.value = item.value;
-                option.textContent = item.text;
+        const optionInicial = document.createElement("option");
+        optionInicial.selected = true;
+        optionInicial.disabled = true;
+        optionInicial.value = "";
+        optionInicial.textContent = "Elige una opción...";
 
-                select.appendChild(option);
-
-            });
+        select.appendChild(optionInicial);
 
 
+        data.forEach(item => {
 
-        })
-        .catch(error => {
-            console.log(error);
+            const option = document.createElement("option");
+            option.value = item.value;
+            option.textContent = item.text;
+
+            select.appendChild(option);
+
         });
+
+
+
+    } catch (error) {
+
+        console.error(error);
+
+    }
 }
+
+
+
+
+    

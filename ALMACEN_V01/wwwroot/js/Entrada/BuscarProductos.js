@@ -14,6 +14,7 @@ async function ObtenerProductos() {
         }
         const data = await respuesta.json();
         ListProductos = data;
+        console.log(ListProductos);
        
     } catch(error)
     {
@@ -25,10 +26,12 @@ async function ObtenerProductos() {
     }
 }
 
+
+
 //VARIABLES PARA ACCEDER A LA LISTA DE PRODUCTOS
 const lista = document.getElementById("listaProductos");
 const txtBuscar = document.getElementById("txtProducto");
-const txtIdProducto = document.getElementById("txtProductoId");
+const txtIdProducto = document.getElementById("txtProductoId"); 
 
 //DELEGACION DE EVENTOS
 

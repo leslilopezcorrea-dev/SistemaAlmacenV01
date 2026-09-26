@@ -1,4 +1,6 @@
-﻿namespace ALMACEN_V01.Models.Entities.Catalogos
+﻿using ALMACEN_V01.Models.Entities.Movimientos;
+
+namespace ALMACEN_V01.Models.Entities.Catalogos
 {
     public class Receptor
     {
@@ -12,5 +14,7 @@
         public int? Usuario_modificacion_id { get; set; }
         public DateTime? Fecha_modificacion { get; set; }
 
+
+        public virtual ICollection<Salida> salida { get; set; } = new List<Salida>();
     }
 }

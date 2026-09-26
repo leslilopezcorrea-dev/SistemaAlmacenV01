@@ -39,7 +39,7 @@ function GetEntrada() {
                                 render: function (data) {
                                     return `
                                     <button class="btn btn-warning btn-sm btnEditar" data-id="${data}">Editar</button>
-                                     <button class="btn btn-warning btn-sm btnEliminar">Eliminar</button>
+                                     <button class="btn btn-warning btn-sm btnEliminar" data-id="${data}">Eliminar</button>
                                    
                                    
                                     `;
@@ -71,7 +71,8 @@ table?.addEventListener("click", (e) => {
     const btnEliminar = e.target.closest(".btnEliminar");
     if (btnEliminar) {
         const id = e.target.dataset.id;
-        Delete(id)
+        ConfirmarEliminar('¿Eliminar entrada?', 'Esta acción no se podrá deshacer.', () => Delete(id));
+        return;
     }
 
 
@@ -89,7 +90,7 @@ async function Delete(id) {
                     'Content-Type': 'application/json'
                 },
 
-                body: JSON.stringify(entrada)
+              
 
             })
 

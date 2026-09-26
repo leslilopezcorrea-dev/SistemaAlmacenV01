@@ -52,9 +52,21 @@ const idEntrada = parametros.get("id");
 
 
 //VENTOS
+//
 document.addEventListener("DOMContentLoaded", async () => {
-   LoadDropDown("https://localhost:7242/Entrada/GetDropUbicacion", "txtUbicacion", "Ocurrio un error al mostrar la ubicación");
-   LoadDropDown("https://localhost:7242/Entrada/GetDropProveedor", "txtProveedor", "Ocurrio un error al mostrar los proveedores");
+    await Promise.all([
+        LoadDropDown(
+            "https://localhost:7242/Entrada/GetDropUbicacion",
+            "txtUbicacion",
+            "Ocurrió un error al mostrar la ubicación"
+        ),
+
+        LoadDropDown(
+            "https://localhost:7242/Entrada/GetDropProveedor",
+            "txtProveedor",
+            "Ocurrió un error al mostrar los proveedores"
+        )
+    ]);
 
     if (idEntrada) {
         const datos = await ObtenerEntrada(idEntrada);
@@ -197,7 +209,8 @@ function MostrarDetalle(Detalles) {
             mensajeTabla.textContent = "";
         }
 
-        BtnDetalles(Detalles, celdaAcciones,indice);
+        console.log(indice);
+        BtnDetalles(Detalles,celdaAcciones,indice);
         
     })
 
@@ -222,7 +235,7 @@ function Save() {
 
 
 
-       Create(entrada);
+    Create(entrada);
     
    
    
@@ -309,11 +322,13 @@ function CargarDatos(datos) {
 };
 
 //Creamos esta funcion para crear los botones dinamicamente de la tabla donde cargamos los detalles
-function BtnDetalles(Detalles, celdaAcciones,indice) {
+function BtnDetalles(Detalles,  celdaAcciones,indice) {
 
-    //Obtenemos el indice de caja fila
-    const detalle = Detalles[indice];
+    
+   // const detalle = Detalles[indice];
 
+    
+   
     //si no hay un id de entrada creamos el boton Eliminar ya que estaremos CREANDO un objeto
     if (!idEntrada ) {
 
@@ -326,7 +341,9 @@ function BtnDetalles(Detalles, celdaAcciones,indice) {
 
         //Creamos el evento del boton eliminar
         botonEliminar.addEventListener("click", () => {
-            Detalles.splice(detalle, 1);
+
+            
+            Detalles.splice(indice, 1);
 
             //Volvemos a pintar la tabla
             MostrarDetalle(DetalleEntrada);
@@ -355,8 +372,8 @@ function BtnDetalles(Detalles, celdaAcciones,indice) {
         botonEditar.classList.add("btn", "btn-sm", "btn-primary");
         botonEditar.textContent = "Editar";
 
-        console.log("idde", detalle.productoId);
-        //Le asignamos el su evento al boton Editar
+      //  console.log("idde", detalle.productoId);
+        //Le asignamos su evento al boton Editar
         botonEditar.addEventListener("click", () => {
 
             btnGuardarDetalle.textContent = "Guardar";
@@ -388,26 +405,26 @@ function BtnDetalles(Detalles, celdaAcciones,indice) {
 
         //Le asignamos el su evento al boton Eliminar
         botonEliminar.addEventListener("click", () => {
+            
             const idEliminar = detalle.id;
-
             //Agregamos el id que se elimina al arreglo DetalleEliminar
             DetalleEliminados.push(idEliminar);
 
-            console.log("Arreglo eliminados", DetalleEliminados);
+            
 
+        
 
             const indiceBuscado = Detalles.findIndex(d => d.id == idEliminar);
 
             //Borramos ese elemento del arreglo
             Detalles.splice(indiceBuscado, 1);
 
-            console.log("indice", indice);
-            console.log("elimi", detalle);
+            
 
             //Pintamos la tabla
             MostrarDetalle(DetalleEntrada);
 
-            console.log("ID Eliminar", idEliminar);
+            
 
             if (Detalles.length == 0) {
 

@@ -2,7 +2,7 @@
 using ALMACEN_V01.Models.Dto.Request.Entrada;
 using ALMACEN_V01.Models.Dto.Response;
 using ALMACEN_V01.Models.Dto.Response.Entrada;
-using ALMACEN_V01.Models.Entities;
+using ALMACEN_V01.Models.Entities.Movimientos;
 using Microsoft.EntityFrameworkCore;
 
 namespace ALMACEN_V01.Repository
@@ -173,7 +173,7 @@ namespace ALMACEN_V01.Repository
         public async Task<bool> DeleteEntrada(int id)
         {
 
-            var EliminarEntrada = _context.Entrada.FirstOrDefaultAsync(e => e.Id == id); 
+            var EliminarEntrada = await _context.Entrada.FirstOrDefaultAsync(e => e.Id == id); 
 
             if(EliminarEntrada == null)
             {

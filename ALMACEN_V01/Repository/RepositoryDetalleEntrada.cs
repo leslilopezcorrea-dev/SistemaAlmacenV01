@@ -1,5 +1,5 @@
 ﻿using ALMACEN_V01.Data;
-using ALMACEN_V01.Models.Entities;
+using ALMACEN_V01.Models.Entities.Movimientos;
 
 namespace ALMACEN_V01.Repository
 {
@@ -11,9 +11,9 @@ namespace ALMACEN_V01.Repository
         {
             _context = context;
         }
-        public async Task SaveDetalle(DetalleEntrada detalleEntrada)
+       /* public async Task SaveDetalle(DetalleEntrada detalleEntrada)
         {
             await _context.AddAsync(detalleEntrada);
-        }
+        }*/
     }
 }

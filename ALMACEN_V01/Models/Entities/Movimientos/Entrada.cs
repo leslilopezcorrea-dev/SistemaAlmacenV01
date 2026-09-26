@@ -1,6 +1,6 @@
 ﻿using ALMACEN_V01.Models.Entities.Catalogos;
 
-namespace ALMACEN_V01.Models.Entities
+namespace ALMACEN_V01.Models.Entities.Movimientos
 {
     public class Entrada
     {
@@ -20,5 +20,6 @@ namespace ALMACEN_V01.Models.Entities
         public DateTime? Fecha_modificacion { get; set; }
 
         public virtual ICollection<DetalleEntrada> DetalleEntradas { get; set; } = new List<DetalleEntrada>();
+        public virtual ICollection<DetalleSalida> DetalleSalidas { get; set; } = new List<DetalleSalida>();
     }
 }

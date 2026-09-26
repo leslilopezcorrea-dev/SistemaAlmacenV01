@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using ALMACEN_V01.Models.Entities.Movimientos;
+using System.Globalization;
 
 namespace ALMACEN_V01.Models.Entities.Catalogos
 {
@@ -17,5 +18,6 @@ namespace ALMACEN_V01.Models.Entities.Catalogos
         public DateTime? Fecha_modificacion { get; set; }
 
         public virtual ICollection<DetalleEntrada> DetalleEntradas { get; set; } = new List<DetalleEntrada>();
+        public virtual ICollection<DetalleSalida> DetalleSalidas { get; set; } = new List<DetalleSalida>();
     }
 }

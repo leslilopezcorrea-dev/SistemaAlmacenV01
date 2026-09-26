@@ -50,78 +50,6 @@
 </div>
 
 
-<div class="modal fade" id="modalDetalleMaquina">
-    <div class="modal-dialog modal-md">
-        <div class="modal-content">
-
-            <div class="modal-header">
-                <h5 id="tituloModal">Nuevo Centro</h5>
-                <button class="btn-close"
-                        data-bs-dismiss="modal">
-                </button>
-            </div>
-
-            <div class="modal-body">
-                <form class="needs-validation" id="formGeneralMaquina" novalidate>
-
-                    <input type="hidden" id="txtid" />
-
-
-                    <div class="mb-3">
-                        <label for="txtModelo" class="form-label">Modelo</label>
-                        <input type="text" class="form-control" id="txtModelo" required>
-                        <div class="invalid-feedback">
-                            Por favor ingresa un modelo
-                        </div>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="txtNoEconomico" class="form-label">No. Economico</label>
-                        <input type="text" class="form-control" id="txtNoEconomico" required>
-                        <div class="invalid-feedback">
-                            Por favor ingresa un no. económico
-                        </div>
-                    </div>
-
-
-                    <div class="mb-3">
-                        <label for="txtSerie" class="form-label">Serie</label>
-                        <input type="text" class="form-control" id="txtSerie">
-
-                    </div>
-
-
-                    <div class="form-check form-switch mt-4">
-
-
-                        <label class="form-check-label"
-                               for="chkActivo">
-                            Activa
-                        </label>
-                        <input class="form-check-input" type="checkbox" id="chkActivo">
-                    </div>
-
-
-
-
-                </form>
-
-
-
-                <div class="col-12 text-end">
-                    <button class="btn btn-primary" id="btnGuardar">
-                        Guardar
-                    </button>
-                </div>
-
-
-
-            </div>
-
-        </div>
-    </div>
-</div>
-
 
 
 
@@ -135,6 +63,8 @@
     
  
     <script src="~/js/Entrada/GetEntrada.js"></script>
+
+    <script src="~/js/Utilidades/Mensajes.js"></script>
    
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
