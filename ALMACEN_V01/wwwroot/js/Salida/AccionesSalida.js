@@ -15,7 +15,7 @@ const modalProveedor = document.getElementById("modalProveedor");
 const modalDisponible = document.getElementById("modalDisponible");
 const modalPrecio = document.getElementById("modalPrecio");
 const modalUbicacionId = document.getElementById("modalUbicacionId");
-const modalUbicacion = document.getElementById("modalUbicacionId");
+const modalUbicacion = document.getElementById("modalUbicacion");
 const modalMaquina = document.getElementById("modalMaquina");
 const modalCentro = document.getElementById("modalCentro");
 
@@ -34,6 +34,9 @@ const btnGuardarDetalle = document.getElementById("btnAgregarDetalleSalida");
 //ACCEDEMOS A LA TABLA ENTRADAS
 const tablaEntradas = document.getElementById("tbodyProductoEntradas");
 
+//ACCEDEMOS A LA TABLA DE VISUALIZACION DETALLES
+const tablaDetalles = document.getElementById("tbodyDetalles");
+
 //DROP ENTRADA
 const BtnEntrada = document.getElementById("btnEntrada");
 
@@ -46,7 +49,7 @@ let DetalleEliminados = [];
 const parametros = new URLSearchParams(window.location.search);
 const idSalida = parametros.get("id");
 
-/*document.addEventListener("DOMContentLoaded", async () => {
+document.addEventListener("DOMContentLoaded", async () => {
 
     await Promise.all([
         LoadDropDown(
@@ -57,24 +60,20 @@ const idSalida = parametros.get("id");
 
         LoadDropDown(
             "https://localhost:7242/Salida/DropDownCentro",
-            "txtCentro",
+            "modalCentro",
             "Ocurrió un error al mostrar los centros"
         ),
-        LoadDropDown(
-            "https://localhost:7242/Salida/DropDownUbicacion",
-            "txtUbicacion",
-            "Ocurrió un error al mostrar las ubicaciones"
-        ),
+       
         LoadDropDown(
             "https://localhost:7242/Salida/DropDownMaquina",
-            "txtMaquina",
+            "modalMaquina",
             "Ocurrió un error al mostrar las maquinas"
         )
     ]);
 
 
 });
-*/
+
 
 
 
@@ -110,33 +109,80 @@ tbodyProductoEntradas.addEventListener("click", (e) => {
 btnGuardarDetalle?.addEventListener("click", () => {
     let detalle =
     {
-        id: parseInt(txtIdDetalleS.value) || 0,
+        id: parseInt(modalEntradaId.value) || 0,
         productoId: parseInt(modalProductoId.value),
         producto: modalProducto.value,
-        entradaId: parseInt(modalEntradaId),
+        //entradaId: parseInt(modalEntradaId),
         //entrada: 
         cantidad: parseFloat(modalCantidad.value),
         precio: parseFloat(modalPrecio.value),
-       // ubicacionId:parseInt(txtUbicacion.value),
-       // ubicacion: txtUbicacion.options[txtUbicacion.selectedIndex].text,
+        //ubicacionId:parseInt(txtUbicacion.value),
+        ubicacion: modalUbicacion.value,
         maquinaId: parseInt(modalMaquina.value),
         maquina: modalMaquina.options[modalMaquina.selectedIndex].text,
         centroId: parseInt(modalCentro.value),
         centro: modalCentro.options[modalCentro.selectedIndex].text,
 
 
-
-
-
-
     }
 
-    console.log(detalle);
+    
+    console.log(DetalleSalida);
+    AgregarDetalle(detalle);
 });
+
+
+//Esta funcion agrega la entrada seleccionada a la tabla de salidas
+function AgregarDetalle(detalle) {
+    DetalleSalida.push(detalle);
+
+    MostrarDetalle(DetalleSalida);
+
+  /*  if (DetalleEntrada.length > 0) {
+
+        mensajeTabla.textContent = "";
+    }
+    */
+}
+
+
+function MostrarDetalle(salida) {
+
+    tablaDetalles.innerHTML = "";
+    salida.forEach(salida => {
+        let nuevaFila = tablaDetalles.insertRow();
+
+        let celdaProudcto = nuevaFila.insertCell(0);
+        celdaProudcto.textContent = salida.producto;
+
+        let celdaEntrada = nuevaFila.insertCell(1);
+        celdaEntrada.textContent = salida.id;
+
+        let celdaCantidad = nuevaFila.insertCell(2);
+        celdaCantidad.textContent = salida.cantidad;
+
+        let celdaPrecioU = nuevaFila.insertCell(3);
+        celdaPrecioU.textContent = salida.precio;
+
+        let celdaUbicacion = nuevaFila.insertCell(4);
+        celdaUbicacion.textContent = salida.ubicacion;
+
+        let celdaMaquina = nuevaFila.insertCell(5);
+        celdaMaquina.textContent = salida.maquina;
+
+        let celdaCentro = nuevaFila.insertCell(6);
+        celdaCentro.textContent = salida.centro;
+
+        //let celdaAcciones = nuevaFila.insertCell(7);
+    })
+
+}
+
 
 
 
 let entradaSeleccionada = null;
+let tabla;
 btnBuscarEntradas?.addEventListener("click",async  () => {
     console.log("clock");
 
@@ -148,7 +194,46 @@ btnBuscarEntradas?.addEventListener("click",async  () => {
     const entradas = await ObtenerProductoEntrada(parseInt(txtIdProducto.value))
     console.log(entradas);
 
-    tablaEntradas.innerHTML = "";
+    if (tabla) {
+        tabla.clear();
+        tabla.rows.add(data);
+        tabla.draw();
+        return;
+    }
+
+     tabla = new DataTable("#tablaEntradas", {
+        data: entradas,
+
+        pageLength: 10,
+
+        columns: [
+            { data: "id" },
+            { data: "producto" },
+            { data: "fecha" },
+            { data: "proveedor" },
+            { data: "ubicacion" },
+            { data: "precio" },
+            { data: "disponible" },
+            {
+                data: "id",
+                render: function (data) {
+                    return `
+                        <button
+                            class="btn btn-danger btn-sm btnAgregarSalida"
+                            data-id="${data}">
+                            Agregar salida
+                        </button>
+                    `;
+                }
+            }
+        ]
+    });
+
+
+
+
+
+   /* tablaEntradas.innerHTML = "";
     entradas.forEach(entradas => {
         let nuevaFila = tablaEntradas.insertRow();
 
@@ -189,9 +274,14 @@ btnBuscarEntradas?.addEventListener("click",async  () => {
 
         });
 
-        */
+       
 
-    });
+}); */
+
+
+
+
+
    // const dropdown = bootstrap.Dropdown.getOrCreateInstance(btnEntrada);
     //dropdown.show();
 });

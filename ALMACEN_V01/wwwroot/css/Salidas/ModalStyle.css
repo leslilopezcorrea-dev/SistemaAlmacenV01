@@ -1,0 +1,61 @@
+﻿#modalAgregarProducto .modal-dialog {
+    max-width: 1100px;
+    margin-top: 20px;
+}
+
+#modalAgregarProducto .modal-content {
+    max-height: 70vh;
+}
+
+
+/*Tabla de visualización salidas detalle estilo*/
+
+/* Inputs y selects dentro de la tabla */
+
+.table input:hover,
+.table select:hover {
+    background-color: rgba(13, 110, 253, 0.05);
+    border-radius: 4px;
+}
+
+.table input 
+{
+    border: none;
+    background-color: transparent;
+    outline: none;
+    width: 100%;
+    padding: 6px 4px;
+    font-size: 14px;
+    color: #212529;
+}
+  
+    /* Cuando se selecciona */
+    .table input:focus
+    {
+        outline: none;
+        box-shadow: none;
+        border-bottom: 2px solid #0d6efd;
+    }
+
+.table .form-select {
+    border: none;
+    background-color: transparent;
+    box-shadow: none;
+    outline: none;
+    padding: 6px 30px 6px 4px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+    .table .form-select:focus {
+        border: none;
+        box-shadow: none;
+        outline: none;
+        background-color: white;
+    }
+
+
+/* Input */
+.table input {
+    text-align: center;
+}

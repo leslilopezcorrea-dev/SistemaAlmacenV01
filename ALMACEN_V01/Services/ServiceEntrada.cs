@@ -22,12 +22,13 @@ namespace ALMACEN_V01.Services
             return await _repositoryEntrada.GetEntrada();
         }
 
+
         public async Task<DtoEntradaDetalles?>GetEntradaDetalle(int id)
         {
             return await _repositoryEntrada.GetEntradaDetalle(id);
         }
 
-
+        
         public async Task SaveEntrada(EntradaRequest entradaRequest)
         {
 
@@ -65,6 +66,7 @@ namespace ALMACEN_V01.Services
             await _repositoryEntrada.SaveEntrada(entrada);
         }
 
+
         public async Task<bool> Update(EntradaRequest entradaRequest)
         {
             return await _repositoryEntrada.UpdateEntrada(entradaRequest);
@@ -86,6 +88,10 @@ namespace ALMACEN_V01.Services
 
         }
 
+
+
+
+        //DROPS
 
         public async Task<List<DropDownDto>> DropProveedor()
         {

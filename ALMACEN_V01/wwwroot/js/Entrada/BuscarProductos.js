@@ -27,17 +27,23 @@ async function ObtenerProductos() {
 }
 
 
-
 //VARIABLES PARA ACCEDER A LA LISTA DE PRODUCTOS
 const lista = document.getElementById("listaProductos");
 const txtBuscar = document.getElementById("txtProducto");
 const txtIdProducto = document.getElementById("txtProductoId"); 
 
+
+
+
+
+
+
+
 //DELEGACION DE EVENTOS
 
 //Varible para guardar el id del producto seleccionado
 //let idseleccionado;
-lista.addEventListener("click", (e) => {
+lista?.addEventListener("click", (e) => {
     const liSeleccionada = e.target.closest(".producto-item");
     if (liSeleccionada) {
 
@@ -59,7 +65,7 @@ lista.addEventListener("click", (e) => {
 
 
 //Le colocamos el evento input al (input donde buscaremos el producto)
-txtBuscar.addEventListener("input", (e) => {
+txtBuscar?.addEventListener("input", (e) => {
 
     Buscar(e.target.value);
    

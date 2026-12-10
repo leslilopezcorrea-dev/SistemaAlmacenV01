@@ -1,4 +1,6 @@
-﻿using ALMACEN_V01.Services;
+﻿using ALMACEN_V01.Models;
+using ALMACEN_V01.Models.Dto.Request.Salida;
+using ALMACEN_V01.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ALMACEN_V01.Controllers
@@ -33,7 +35,7 @@ namespace ALMACEN_V01.Controllers
             return Json(await _serviceSalida.Get());
         }
 
-
+        //Obtenemos la salida completa y sus detalles para Editar
         [HttpGet("GetSalida/{id}")]
 
         public async Task<IActionResult> GetSalida(int id)
@@ -41,6 +43,8 @@ namespace ALMACEN_V01.Controllers
             return Json(await _serviceSalida.GetSalidaDetalle(id));
         }
 
+
+        //Obtenemos los detalles entradas dek producto seleccionado
         [HttpGet("Salida/GetEntrada/{id}")]
 
         public async Task<IActionResult> GetEntrada(int id)
@@ -50,6 +54,71 @@ namespace ALMACEN_V01.Controllers
 
 
 
+        [HttpPost]
+        public async Task<IActionResult> Save([FromBody] SalidaRequest salidaRequest)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(new OperacionResponse
+                {
+                    Exito = false,
+                    Mensaje = "Los datos enviados no son válidos."
+                });
+            }
+
+            OperacionResponse resultado;
+
+            // Nueva salida
+            if (salidaRequest.Id == 0)
+            {
+                resultado = await _serviceSalida.SaveSalida(salidaRequest);
+            }
+            // Editar salida
+            else
+            {
+                resultado = await _serviceSalida.Update(salidaRequest);
+            }
+
+            // Si la operación principal falló, devolvemos el mensaje
+            if (!resultado.Exito)
+            {
+                return BadRequest(resultado);
+            }
+
+            // Eliminar detalles seleccionados
+            if (salidaRequest.IdEliminados != null &&
+                salidaRequest.IdEliminados.Count > 0)
+            {
+                bool eliminado = await _serviceSalida.DeleteDetalle(salidaRequest);
+
+                if (!eliminado)
+                {
+                    return BadRequest(new OperacionResponse
+                    {
+                        Exito = false,
+                        Mensaje = "Ocurrió un error al eliminar el detalle de salida."
+                    });
+                }
+            }
+
+            return Ok(resultado);
+        }
+
+
+
+
+        //Eliminamos la Salida Completa
+
+        [HttpPost]
+        public async Task<IActionResult>DeleteSalida(int id)
+        {
+            if(!await _serviceSalida.DeleteSalida(id))
+            {
+                return BadRequest("Error al encontrar la salida a eliminar");
+            }
+
+            return Ok();
+        }
 
 
 
@@ -57,6 +126,7 @@ namespace ALMACEN_V01.Controllers
 
 
 
+        //DROPS
 
         [HttpGet]
         public async Task<IActionResult> DropDownReceptor()
@@ -68,11 +138,15 @@ namespace ALMACEN_V01.Controllers
         {
             return Json(await _serviceSalida.DropCentro());
         }
-        [HttpGet]
+
+
+      /*  [HttpGet]
         public async Task<IActionResult> DropDownUbicacion()
         {
             return Json(await _serviceSalida.DropUbicacion());
         }
+      */
+
 
         [HttpGet]
         public async Task<IActionResult> DropDownMaquina()

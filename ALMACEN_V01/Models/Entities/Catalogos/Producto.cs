@@ -1,4 +1,5 @@
 ﻿using ALMACEN_V01.Models.Entities.Movimientos;
+using ALMACEN_V01.Models.Entities.Inventario;
 
 namespace ALMACEN_V01.Models.Entities.Catalogos
 {
@@ -24,7 +25,7 @@ namespace ALMACEN_V01.Models.Entities.Catalogos
 
         public virtual ICollection<DetalleEntrada> DetalleEntradas { get; set; } = new List<DetalleEntrada>();
         public virtual ICollection<DetalleSalida> DetalleSalidas { get; set; } = new List<DetalleSalida>();
-
+        public virtual ICollection<InventarioStock> Inventarios { get; set; } = new List<InventarioStock>();
 
     }
 }

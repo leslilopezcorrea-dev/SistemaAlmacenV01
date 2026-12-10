@@ -1,0 +1,345 @@
+﻿
+:root {
+    --entrada-verde: #17613D;
+    --entrada-verde-oscuro: #104A2D;
+    --entrada-fondo: #F7F9F8;
+    --entrada-borde: #DEE5E1;
+    --entrada-texto: #26352D;
+}
+
+/* Fondo y contenedor */
+body {
+    background-color: var(--entrada-fondo);
+}
+
+.entrada-card {
+    border: 1px solid var(--entrada-borde);
+    border-radius: 10px;
+    overflow: visible;
+    box-shadow: 0 2px 8px rgba(20, 55, 35, 0.04);
+}
+
+/* Encabezados de sección */
+.entrada-card-header {
+    min-height: 44px;
+    padding: 12px 16px;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid var(--entrada-borde);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--entrada-verde-oscuro);
+}
+
+    .entrada-card-header i {
+        color: var(--entrada-verde);
+        font-size: 15px;
+    }
+
+    .entrada-card-header h6 {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: .2px;
+        color: var(--entrada-verde-oscuro);
+    }
+
+/* Formularios */
+.entrada-card .card-body {
+    padding: 16px;
+}
+
+.entrada-card .form-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #4D5B52;
+    margin-bottom: 5px;
+}
+
+.entrada-card .form-control,
+.entrada-card .form-select {
+    min-height: 37px;
+    font-size: 13px;
+    border-color: #CED8D1;
+    border-radius: 7px;
+}
+
+    .entrada-card .form-control:focus,
+    .entrada-card .form-select:focus {
+        border-color: var(--entrada-verde);
+        box-shadow: 0 0 0 3px rgba(23, 97, 61, .10);
+    }
+
+.entrada-card textarea.form-control {
+    min-height: 37px;
+}
+
+/* Botones */
+.btn-entrada-primary {
+    background-color: var(--entrada-verde);
+    border: 1px solid var(--entrada-verde);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 7px;
+    padding: 8px 14px;
+    white-space: nowrap;
+}
+
+    .btn-entrada-primary:hover {
+        background-color: var(--entrada-verde-oscuro);
+        border-color: var(--entrada-verde-oscuro);
+        color: #FFFFFF;
+    }
+
+.btn-entrada-light {
+    background-color: #FFFFFF;
+    color: #4D5B52;
+    border: 1px solid #CED8D1;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 7px;
+    padding: 8px 14px;
+    
+}
+
+    .btn-entrada-light:hover {
+        background-color: #F0F4F1;
+        color: var(--entrada-verde-oscuro);
+        border-color: #B8C9BE;
+    }
+
+
+    /* ==========================================
+   BOTONES DE ACCIONES
+========================================== */
+
+
+
+.btnEditar,
+.btnEliminar {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 11px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.btnEditar {
+    background: #FFF7E5;
+    color: #A87500;
+    border: 1px solid #F3D98C;
+}
+
+    .btnEditar:hover {
+        background: #F4D77C;
+        color: #624400;
+    }
+
+.btnEliminar {
+    background: #FFF0F0;
+    color: #C43D3D;
+    border: 1px solid #F2C4C4;
+}
+
+    .btnEliminar:hover {
+        background: #F6D0D0;
+        color: #982727;
+    }
+
+
+
+/* Contador */
+.entrada-badge {
+    background-color: #EEF5F0;
+    color: var(--entrada-verde-oscuro);
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 20px;
+    padding: 5px 9px;
+}
+
+/* Tabla */
+#tablaDetalles {
+    width: 100%;
+    font-size: 12px;
+}
+
+    #tablaDetalles thead th {
+        background-color: var(--entrada-verde-oscuro);
+        color: #FFFFFF;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 12px;
+        border: none;
+        white-space: nowrap;
+    }
+
+    #tablaDetalles tbody td {
+        padding: 12px;
+        color: var(--entrada-texto);
+        border-color: #E9EEEA;
+        vertical-align: middle;
+    }
+
+    #tablaDetalles tbody tr:hover {
+        background-color: #F5F9F6;
+    }
+
+/* Mensaje sin productos */
+.entrada-empty-state {
+    padding: 32px 15px;
+    text-align: center;
+    color: #68766D;
+}
+
+    .entrada-empty-state i {
+        display: block;
+        font-size: 27px;
+        color: #A8B9AE;
+        margin-bottom: 10px;
+    }
+
+    .entrada-empty-state p {
+        font-size: 12px;
+        margin-bottom: 3px;
+    }
+
+    .entrada-empty-state small {
+        font-size: 11px;
+        color: #929D95;
+    }
+
+/* Resumen inferior */
+.entrada-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 16px;
+    background-color: #FCFDFC;
+    border-top: 1px solid var(--entrada-borde);
+    color: #68766D;
+    font-size: 11px;
+}
+
+    .entrada-table-footer strong {
+        color: var(--entrada-verde-oscuro);
+        font-size: 12px;
+    }
+
+/* Responsive */
+@media (max-width: 767.98px) {
+
+    .entrada-card .card-body {
+        padding: 13px;
+    }
+
+    .entrada-card-header {
+        padding: 11px 13px;
+    }
+
+        .entrada-card-header small {
+            width: 100%;
+            margin-left: 0;
+            text-align: left;
+        }
+
+    .entrada-table-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+        .entrada-table-footer > div {
+            justify-content: space-between;
+            width: 100%;
+            gap: 12px;
+        }
+
+    #tablaDetalles {
+        min-width: 700px;
+    }
+
+    #Form2 .entrada-acciones {
+        padding-top: 0;
+    }
+}
+
+/* Encabezado */
+.entrada-card-header {
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+    .entrada-card-header small {
+        margin-left: auto;
+        text-align: right;
+    }
+
+/* Alineación de botones */
+#Form2 .form-label {
+    min-height: 18px;
+}
+
+#Form2 .btn-entrada-primary,
+#Form2 .btn-entrada-light {
+    min-height: 37px;
+}
+
+
+
+/* Distribución de los campos */
+.entrada-productos-row {
+    align-items: start !important;
+}
+
+    /* Mantener los campos alineados */
+    .entrada-productos-row .form-label {
+        display: block;
+        min-height: 18px;
+        margin-bottom: 5px;
+    }
+
+/* Contenedor de botones */
+.entrada-acciones {
+    padding-top: 22px;
+}
+
+.entrada-acciones-contenido {
+    display: flex;
+    align-items: center;
+   
+    gap: 8px;
+    width: 100%;
+}
+
+    .entrada-acciones-contenido .btn-entrada-primary {
+        flex: 1;
+        min-width: 0;
+        min-height: 37px;
+    }
+
+    .entrada-acciones-contenido .btn-entrada-light {
+        min-width: 38px;
+        min-height: 37px;
+        padding: 8px 10px;
+    }
+
+/* Pantallas pequeñas */
+@media (max-width: 767.98px) {
+    .entrada-acciones {
+        padding-top: 0;
+    }
+
+    .entrada-acciones-contenido {
+        justify-content: flex-start;
+    }
+
+        .entrada-acciones-contenido .btn-entrada-primary {
+            flex: 0 1 160px;
+        }
+}

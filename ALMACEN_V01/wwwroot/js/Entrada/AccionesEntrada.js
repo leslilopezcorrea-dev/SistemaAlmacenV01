@@ -194,11 +194,14 @@ function MostrarDetalle(Detalles) {
         let celdaPrecio = nuevaFila.insertCell(2);
         celdaPrecio.textContent = detalle.precioUnitario;
 
-        let celdaUbicacion = nuevaFila.insertCell(3);
+        let celdaImporte = nuevaFila.insertCell(3);
+        celdaImporte.textContent = "$";
+
+        let celdaUbicacion = nuevaFila.insertCell(4);
         celdaUbicacion.textContent = detalle.ubicacion;
 
        
-        let celdaAcciones = nuevaFila.insertCell(4);
+        let celdaAcciones = nuevaFila.insertCell(5);
         
 
         if (Detalles.length == 0) {
@@ -268,7 +271,7 @@ async function Create(entrada) {
         Swal.fire({
             icon: 'success',
             title: 'Guardado',
-            text: 'El centro se guardó correctamente'
+            text: 'La entrada se guardó correctamente'
         });
     }
     catch(error)
@@ -325,7 +328,7 @@ function CargarDatos(datos) {
 function BtnDetalles(Detalles,  celdaAcciones,indice) {
 
     
-   // const detalle = Detalles[indice];
+    const detalle = Detalles[indice];
 
     
    
@@ -336,7 +339,7 @@ function BtnDetalles(Detalles,  celdaAcciones,indice) {
         const botonEliminar = document.createElement("button");
         
         botonEliminar.type = "button";
-        botonEliminar.classList.add("btn", "btn-sm", "btn-danger");
+        botonEliminar.classList.add("btn", "btn-sm", "btnEliminar");
         botonEliminar.textContent = "Eliminar";
 
         //Creamos el evento del boton eliminar
@@ -369,7 +372,7 @@ function BtnDetalles(Detalles,  celdaAcciones,indice) {
         const botonEditar = document.createElement("button");
 
         botonEditar.type = "button";
-        botonEditar.classList.add("btn", "btn-sm", "btn-primary");
+        botonEditar.classList.add("btn", "btn-sm", "btnEditar");
         botonEditar.textContent = "Editar";
 
       //  console.log("idde", detalle.productoId);
@@ -399,14 +402,14 @@ function BtnDetalles(Detalles,  celdaAcciones,indice) {
         const botonEliminar = document.createElement("button");
 
         botonEliminar.type = "button";
-        botonEliminar.classList.add("btn", "btn-sm", "btn-danger");
+        botonEliminar.classList.add("btn", "btn-sm", "btnEliminar");
         botonEliminar.textContent = "Eliminar";
 
 
         //Le asignamos el su evento al boton Eliminar
         botonEliminar.addEventListener("click", () => {
             
-            const idEliminar = detalle.id;
+           const idEliminar = detalle.id;
             //Agregamos el id que se elimina al arreglo DetalleEliminar
             DetalleEliminados.push(idEliminar);
 

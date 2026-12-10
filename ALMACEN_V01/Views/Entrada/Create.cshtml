@@ -1,313 +1,199 @@
-﻿<link rel="stylesheet" href="~/css/Entradas/styleBuscador.css" />
+﻿
+<link rel="stylesheet" href="~/css/Entradas/styleBuscador.css" />
+<link rel="stylesheet" href="~/css/Entradas/EntradaCreate.css" />
 
-
-<div class="container">
+<div class="container-fluid px-3 px-lg-4">
 
     <form class="needs-validation" id="formEntrada" novalidate>
 
-        <!-- ========================= -->
-        <!-- DATOS GENERALES ENTRADA   -->
-        <!-- ========================= -->
+        <input type="hidden" id="txtidEntrada" />
 
-        <div id="Form1" class="card shadow-sm mb-4">
+        <!-- Datos generales -->
+        <div id="Form1" class="card entrada-card mb-3">
 
-            <div class="card-header">
-                <h5 class="mb-0">Datos de la entrada</h5>
+            <div class="card-header entrada-card-header">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-file-earmark-text"></i>
+                    <h6 class="mb-0">Datos de la entrada</h6>
+                </div>
             </div>
 
             <div class="card-body">
-
                 <div class="row g-3">
 
-
-                    <input type="hidden" id="txtidEntrada" />
-                    <!-- Fecha -->
-                    <div class="col-md-2">
-                        <label for="txtFecha" class="form-label">
-                            Fecha
-                        </label>
-
-                        <input type="date"
-                               class="form-control"
-                               id="txtFecha"
-                               required>
-
-                        <div class="invalid-feedback">
-                            Fecha obligatoria.
-                        </div>
+                    <div class="col-12 col-md-3">
+                        <label for="txtFecha" class="form-label">Fecha <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" id="txtFecha" required>
+                        <div class="invalid-feedback">Fecha obligatoria.</div>
                     </div>
 
-
-                    <!-- Proveedor -->
-                    <div class="col-md-4">
-                        <label for="txtProveedor" class="form-label">
-                            Proveedor
-                        </label>
-
-                        <select
-                               class="form-select"
-                               id="txtProveedor"
-                               required></select>
-
-
-                        <div class="invalid-feedback">
-                            Proveedor obligatorio.
-                        </div>
+                    <div class="col-12 col-md-3">
+                        <label for="txtProveedor" class="form-label">Proveedor <span class="text-danger">*</span></label>
+                        <select class="form-select" id="txtProveedor" required></select>
+                        <div class="invalid-feedback">Proveedor obligatorio.</div>
                     </div>
 
-
-                    <!-- Factura -->
-                    <div class="col-md-3">
-                        <label for="txtNoFactura" class="form-label">
-                            No. Factura
-                        </label>
-
-                        <input type="text"
-                               class="form-control"
-                               id="txtNoFactura"
-                               required>
-
-                        <div class="invalid-feedback">
-                            No. factura obligatoria.
-                        </div>
+                    <div class="col-12 col-md-3">
+                        <label for="txtNoFactura" class="form-label">No. Factura <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="txtNoFactura"
+                               placeholder="Ej. F-0042" required>
+                        <div class="invalid-feedback">No. factura obligatoria.</div>
                     </div>
 
-
-                    <!-- Notas -->
-                    <div class="col-md-3">
-                        <label for="txtNotas" class="form-label">
-                            Notas
-                        </label>
-
-                        <textarea class="form-control"
-                                  id="txtNotas"
-                                  rows="1"></textarea>
+                    <div class="col-12 col-md-3">
+                        <label for="txtNotas" class="form-label">Notas / Observaciones</label>
+                        <textarea class="form-control" id="txtNotas" rows="1"
+                                  placeholder="Detalles adicionales..."></textarea>
                     </div>
 
                 </div>
-
             </div>
         </div>
 
 
+        <!-- Agregar producto -->
+        <div id="Form2" class="card entrada-card mb-3">
 
-        <!-- ========================= -->
-        <!-- AGREGAR DETALLE            -->
-        <!-- ========================= -->
-
-        <div id="Form2" class="card shadow-sm mb-4">
-
-            <div class="card-header">
-                <h5 class="mb-0">Agregar producto</h5>
+            <div class="card-header entrada-card-header">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-plus-circle"></i>
+                    <h6 class="mb-0">Agregar producto</h6>
+                </div>
+                <small class="text-muted d-none d-md-block">
+                    Completa los datos y presiona Agregar para añadirlo a la lista.
+                </small>
             </div>
 
             <div class="card-body">
-
-                <div class="row g-3">
+                <div class="row g-3 align-items-start entrada-productos-row">
 
                     <input type="hidden" id="txtidDetalleEntrada" />
-                    <!-- Producto -->
-                    <div class="col-md-3">
+                    <input type="hidden" id="txtProductoId" />
 
-                        <input type="hidden" id="txtProductoId"/>
-                        <label for="txtProducto" class="form-label">
-                            Producto
-                        </label>
+                    <div class="col-12 col-md-3">
+                        <label for="txtProducto" class="form-label">Producto <span class="text-danger">*</span></label>
                         <div class="position-relative">
-                        <input type="text"
-                               class="form-control"
-                               id="txtProducto"
-                                   autocomplete="off" required>
-                       
-                        <div class="invalid-feedback">
-                            Producto obligatorio.
-                        </div>
-                        <ul id="listaProductos">
-
-                        </ul>
+                            <input type="text" class="form-control" id="txtProducto"
+                                   autocomplete="off" placeholder="Nombre o código del producto..." required>
+                            <div class="invalid-feedback">Producto obligatorio.</div>
+                            <ul id="listaProductos"></ul>
                         </div>
                     </div>
 
-
-                    <!-- Cantidad -->
-                    <div class="col-md-2">
-
-                        <label for="txtCantidad" class="form-label">
-                            Cantidad
-                        </label>
-
-                        <input type="number"
-                               class="form-control"
-                               id="txtCantidad"
-                               min="0.01"
-                               step="0.01"
-                               required>
-
-                        <div class="invalid-feedback">
-                            Cantidad obligatoria.
-                        </div>
-
+                    <div class="col-6 col-md-2">
+                        <label for="txtCantidad" class="form-label">Cantidad <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control" id="txtCantidad"
+                               min="0.01" step="0.01" placeholder="0" required>
+                        <div class="invalid-feedback">Cantidad obligatoria.</div>
                     </div>
 
+                    <div class="col-6 col-md-2">
+                        <label for="txtPrecioU" class="form-label">Precio unitario <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control" id="txtPrecioU"
+                               min="0" step="0.01" placeholder="$ 0.00" required>
+                        <div class="invalid-feedback">Precio obligatorio.</div>
+                    </div>
 
-                    <!-- Precio -->
-                    <div class="col-md-2">
+                    <div class="col-12 col-md-2">
+                        <label for="txtUbicacion" class="form-label">Ubicación <span class="text-danger">*</span></label>
+                        <select class="form-select" id="txtUbicacion" required></select>
+                        <div class="invalid-feedback">Ubicación obligatoria.</div>
+                    </div>
 
-                        <label for="txtPrecioU" class="form-label">
-                            Precio unitario
-                        </label>
+                    <div class="col-12 col-md-3 entrada-acciones">
 
-                        <input type="number"
-                               class="form-control"
-                               id="txtPrecioU"
-                               min="0"
-                               step="0.01"
-                               required>
+                        <div class="entrada-acciones-contenido">
+                            <button type="button"
+                                    class="btn btn-entrada-primary flex-grow-1"
+                                    id="btnAgregarDetalle">
+                                <i class="bi bi-plus-lg"></i> Agregar
+                            </button>
 
-                        <div class="invalid-feedback">
-                           Precio obligatorio.
+                            <button type="button"
+                                    class="btn btn-entrada-light"
+                                    id="btnCancelarDetalle"
+                                    title="Cancelar">
+                                <i class="bi bi-x-lg"></i>Cancelar
+                            </button>
                         </div>
 
                     </div>
 
-
-                    <!-- Ubicación -->
-                    <div class="col-md-2">
-
-                        <label for="txtUbicacion" class="form-label">
-                            Ubicación
-                        </label>
-
-                        <select
-                               class="form-select"
-                               id="txtUbicacion"
-                               required></select>
-
-                        <div class="invalid-feedback">
-                            Ubicación obligatoria.
-                        </div>
-
-                    </div>
-
-
-                    <!-- Botón agregar -->
-                    <div class="col-12 col-md-3 d-flex gap-2 justify-content-center align-items-center">
-
-                       
-                        
-
-                        <button type="button"
-                                class="btn btn-outline-primary text-nowrap"
-                                id="btnAgregarDetalle">
-
-
-                            <i class="bi bi-plus-lg"></i>
-                            Agregar
-                        </button>
-
-
-                        <button type="button"
-                                class="btn btn-outline-primary  text-nowrap"
-                                id="btnCancelarDetalle">
-
-                            <i class="bi bi-plus-lg"></i>
-                            Cancelar
-
-                        </button>
-                    </div>
-                   
                 </div>
-
             </div>
         </div>
 
 
+        <!-- Detalles de la entrada -->
+        <div class="card entrada-card mb-3">
 
-        <!-- ========================= -->
-        <!-- TABLA DE DETALLES          -->
-        <!-- ========================= -->
+            <div class="card-header entrada-card-header">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-list-ul"></i>
+                    <h6 class="mb-0">Detalles de la entrada</h6>
+                </div>
 
-        <div class="card shadow-sm mb-4">
-
-            <div class="card-header">
-                <h5 class="mb-0">Detalles de la entrada</h5>
+                <span class="badge entrada-badge" id="contadorProductos">0 productos</span>
             </div>
 
-            <div class="card-body">
+            <div class="card-body p-0">
 
                 <div class="table-responsive">
-
-                    <table class="table table-hover align-middle mb-0"
-                           id="tablaDetalles">
+                    <table class="table table-hover align-middle mb-0" id="tablaDetalles">
 
                         <thead>
                             <tr>
-                               
-                                <th>Producto</th>
-                                <th>Cantidad</th>
-                                <th>Precio unitario</th>
-                                <th>Ubicación</th>
+                                <th class="text-center">Producto</th>
+                                <th class="text-center">Cantidad</th>
+                                <th class="text-center">Precio unitario</th>
+                                <th class="text-center">Importe</th>
+                                <th class="text-center">Ubicación</th>
                                 <th class="text-center">Acción</th>
-                                 
                             </tr>
                         </thead>
 
-                        <tbody id="tbodyDetalles">
-
-                            <!--
-                            Aquí JavaScript irá agregando
-                            los detalles
-                            -->
-
+                        <tbody id="tbodyDetalles" class="text-center">
                         </tbody>
 
                     </table>
-
                 </div>
 
-                <!-- Mensaje cuando no hay detalles -->
-                <div id="mensajeSinDetalles"
-                     class="text-center text-muted py-4">
-
-                    No hay productos agregados a esta entrada.
-
+                <div id="mensajeSinDetalles" class="entrada-empty-state">
+                    <i class="bi bi-box-seam"></i>
+                    <p class="mb-1">No hay productos agregados a esta entrada.</p>
+                    <small>Usa el formulario superior para añadir partidas.</small>
                 </div>
 
             </div>
+
+            <div class="entrada-table-footer">
+                <span>Verifica las cantidades y ubicaciones antes de guardar.</span>
+
+                <div class="d-flex gap-4">
+                    <span>Total unidades: <strong id="totalUnidades">0</strong></span>
+                    <span>Total entrada: <strong id="totalEntrada">$0.00</strong></span>
+                </div>
+            </div>
+
         </div>
 
 
-
-        <!-- ========================= -->
-        <!-- BOTONES FINALES             -->
-        <!-- ========================= -->
-
+        <!-- Botones finales -->
         <div class="d-flex justify-content-end gap-2 mb-4">
 
-            <button type="button"
-                    class="btn btn-secondary"
-                    id="btnCancelar">
-
+            <button type="button" class="btn btn-entrada-light" id="btnCancelar">
                 Cancelar
-
             </button>
 
-            <button type="button"
-                    class="btn btn-primary"
-                    id="btnGuardar">
-
+            <button type="button" class="btn btn-entrada-primary" id="btnGuardar">
+                <i class="bi bi-check-circle me-1"></i>
                 Guardar entrada
-
             </button>
 
         </div>
 
     </form>
-
 </div>
-
-
-
 
 
 @section Scripts
@@ -318,10 +204,5 @@
     <script src="~/js/Entrada/BuscarProductos.js"></script>
     <script src="~/js/Utilidades/DropDown.js"></script>
     <script src="~/js/Utilidades/ValidarFormMovimientos.js"></script>
-
-
-
-
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
 }

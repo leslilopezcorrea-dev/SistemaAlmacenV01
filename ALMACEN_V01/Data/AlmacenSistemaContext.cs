@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using ALMACEN_V01.Models.Entities.Catalogos;
+using ALMACEN_V01.Models.Entities.Inventario;
 using ALMACEN_V01.Models.Entities.Movimientos;
 using Microsoft.EntityFrameworkCore;
 
@@ -32,6 +33,7 @@ public partial class AlmacenSistemaContext : DbContext
     public virtual DbSet<DetalleEntrada> DetalleEntrada { get; set; }
     public virtual DbSet<Salida> Salida { get; set; }
     public virtual DbSet<DetalleSalida> DetalleSalida { get; set; }
+    public virtual DbSet<InventarioStock> Inventario { get; set; }
 
 
 

@@ -1,16 +1,19 @@
 ﻿<link rel="stylesheet"
+      href="https://cdn.datatables.net/2.3.2/css/dataTables.bootstrap5.min.css" />
+
+<link rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="~/css/Entradas/styleBuscador.css" />
-
+<link rel="stylesheet" href="~/css/Salidas/ModalStyle.css" />
 <div class="container">
 
-    <form class="needs-validation" id="formEntrada" novalidate>
+    <form class="needs-validation FormSalida" id="formEntrada" novalidate>
 
         <!-- ========================= -->
         <!-- DATOS GENERALES SALIDA   -->
         <!-- ========================= -->
 
-        <div id="Form1" class="card shadow-sm mb-4">
+        <div  class="card shadow-sm mb-4">
 
             <div class="card-header">
                 <h5 class="mb-0">Datos de la salida</h5>
@@ -75,11 +78,438 @@
         </div>
 
 
+
+
+        <!-- ========================= -->
+        <!-- DETALLES DE LA SALIDA -->
+        <!-- ========================= -->
+
+        <div  class="card shadow-sm mb-4">
+
+            <div class="card-header d-flex justify-content-between align-items-center">
+
+                <h5 class="mb-0">
+                    Detalles de la salida
+                </h5>
+
+                <button type="button"
+                        class="btn btn-outline-primary"
+                        id="btnNuevoDetalle">
+
+                    <i class="bi bi-plus-lg"></i>
+                    Agregar producto
+
+                </button>
+
+            </div>
+
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0"
+                           id="tablaDetalles">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Producto</th>
+
+                                <th>Entrada</th>
+
+                                <th>Precio</th>
+
+                                <th>Ubicación</th>
+                                <th style="width: 120px;">
+                                    Cantidad
+                                </th>
+                                <th style="width: 160px;">
+                                    Máquina
+                                </th>
+
+                                <th style="width: 160px;">
+                                    Centro
+                                </th>
+
+                                <th style="width: 80px;">
+                                    Acción
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="tbodyDetalles">
+
+                            <!--    <tr id="filaSinDetalles">
+
+                                <td colspan="8"
+                                    class="text-center text-muted py-4">
+
+                                    No hay productos agregados a la salida.
+
+                                </td>
+
+                            </tr>-->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- BOTONES -->
+        <!-- ========================= -->
+
+        <div class="d-flex justify-content-end gap-2 mb-4">
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    id="btnCancelar">
+
+                Cancelar
+
+            </button>
+
+
+            <button type="button"
+                    class="btn btn-success"
+                    id="btnGuardar">
+
+                Guardar salida
+
+            </button>
+
+        </div>
+
+
+
+
+
+
+
+
+        <!-- ================================= -->
+        <!-- MODAL AGREGAR PRODUCTO -->
+        <!-- ================================= -->
+
+        <div class="modal fade"
+             id="modalAgregarProducto"
+             tabindex="-1"
+             aria-hidden="true">
+
+            <div class="modal-dialog modal-xl modal-dialog-scrollable">
+
+                <div class="modal-content">
+
+
+                    <!-- HEADER -->
+
+                    <div class="modal-header">
+
+                        <h5 class="modal-title">
+                            Agregar producto a la salida
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal">
+                        </button>
+
+                    </div>
+
+
+                    <!-- BODY -->
+
+                    <div class="modal-body">
+
+
+                        <!-- PRODUCTO -->
+
+                        <div class="row g-3 mb-3">
+
+                            <div class="col-md-3">
+
+                                <label for="modalProducto"
+                                       class="form-label">
+
+                                    Producto
+
+                                </label>
+
+                                <div class="position-relative">
+
+                                    <input type="hidden"
+                                           id="txtProductoId">
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="txtProducto"
+                                           autocomplete="off"
+                                           placeholder="Buscar producto...">
+
+                                    <ul id="listaProductos"></ul>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-1 mb-0 d-flex align-items-end ">
+
+                                <button type="button"
+                                        class="btn btn-outline-primary "
+                                        id="btnBuscarEntradas">
+
+                                    <i class="bi bi-search"></i>
+
+                                    
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ========================= -->
+                        <!-- ENTRADAS DISPONIBLES -->
+                        <!-- ========================= -->
+
+                        <div class="table-responsive">
+
+                            <table class="table table-hover align-middle"
+                                   id="tablaEntradasModal">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Entrada</th>
+                                        <th>Producto</th>
+
+                                        <th>Fecha</th>
+
+                                        <th>Proveedor</th>
+
+                                        <th>Factura</th>
+
+                                        <th>Precio</th>
+
+                                        <th>Disponible</th>
+
+                                        <th>Acción</th>
+
+                                    </tr>
+
+                                </thead>
+
+
+                                <tbody id="tbodyProductoEntradas">
+
+                                    <tr>
+
+                                        <td colspan="7"
+                                            class="text-center text-muted">
+
+                                            Busque un producto para mostrar
+                                            sus entradas disponibles.
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+
+                        <!-- ================================= -->
+                        <!-- DATOS DE LA ENTRADA SELECCIONADA -->
+                        <!-- ================================= -->
+
+                        <div id="datosEntradaSeleccionada"
+                             class="mt-4 p-3 border rounded bg-light"
+                             style="display:none;">
+
+                            <div class="row g-3">
+
+
+                                <!-- PRODUCTO -->
+
+                                <div class="col-md-4">
+
+                                    <label class="form-label">
+                                        Producto
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="modalProductoSeleccionado"
+                                           readonly>
+
+                                </div>
+
+
+                                <!-- ENTRADA -->
+
+                                <div class="col-md-2">
+
+                                    <label class="form-label">
+                                        Entrada
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="modalEntradaSeleccionada"
+                                           readonly>
+
+                                </div>
+
+
+                                <!-- PRECIO -->
+
+                                <div class="col-md-2">
+
+                                    <label class="form-label">
+                                        Precio
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="modalPrecio"
+                                           readonly>
+
+                                </div>
+
+
+                                <!-- DISPONIBLE -->
+
+                                <div class="col-md-2">
+
+                                    <label class="form-label">
+                                        Disponible
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="modalDisponible"
+                                           readonly>
+
+                                </div>
+
+
+                                <!-- UBICACIÓN -->
+
+                                <div class="col-md-2">
+
+                                    <label class="form-label">
+                                        Ubicación
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="modalUbicacion"
+                                           readonly>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FOOTER -->
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+
+                            Cancelar
+
+                        </button>
+
+
+                        <button type="button"
+                                class="btn btn-primary"
+                                id="btnAgregarDetalleSalida"
+                                disabled>
+
+                            Agregar a la salida
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+       
+
+
         <!-- ========================= -->
         <!-- SELECCIONAR PRODUCTO      -->
         <!-- ========================= -->
 
-        <div id="Form2" class="card shadow-sm mb-4">
+       @*  <div id="Form2" class="card shadow-sm mb-4">
 
             <div class="card-header">
                 <h5 class="mb-0">Seleccionar producto</h5>
@@ -159,16 +589,11 @@
 
 
                 <!-- Mensaje inicial -->
-                <div id="mensajeSinEntradas"
-                     class="text-center text-muted py-4">
-
-                    Selecciona un producto para consultar sus entradas.
-
-                </div>
+              
 
             </div>
 
-        </div>
+        </div> *@
        @*  <!-- ========================= -->
         <!-- AGREGAR DETALLE            -->
         <!-- ========================= -->
@@ -401,7 +826,7 @@
         <!-- TABLA DE DETALLES          -->
         <!-- ========================= -->
 
-        <div class="card shadow-sm mb-4">
+       @*  <div class="card shadow-sm mb-4">
 
             <div class="card-header">
                 <h5 class="mb-0">Detalles de la salida</h5>
@@ -477,12 +902,12 @@
 
             </button>
 
-        </div>
+        </div> *@
 
     </form>
 
 
-    <!-- ========================= -->
+   @*  <!-- ========================= -->
     <!-- MODAL AGREGAR PRODUCTO    -->
     <!-- ========================= -->
 
@@ -747,13 +1172,15 @@
 
     </div>
 
+ *@
 </div>
-
 
 @section Scripts
 {
-   
-    <script src="~/js/Salida/AccionesSalida.js"></script>
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.bootstrap5.min.js"></script>
+  
+    <script src="~/js/Salida/AccionesSalidas.js"></script>
     <script src="~/js/Entrada/BuscarProductos.js"></script>
     <script src="~/js/Utilidades/DropDown.js"></script>
     <script src="~/js/Utilidades/Modal.js"></script>

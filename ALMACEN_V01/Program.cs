@@ -63,7 +63,8 @@ namespace ALMACEN_V01
             builder.Services.AddScoped<RepositorySalida>();
             builder.Services.AddScoped<ServiceSalida>();
 
-
+            builder.Services.AddScoped<RepositoryInventario>();
+            builder.Services.AddScoped<ServiceInventario>();
 
 
 

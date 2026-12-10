@@ -23,13 +23,14 @@ namespace ALMACEN_V01.Controllers
             return View();
         }
 
+
         [HttpGet]
         public async Task<IActionResult>Get()
         {
             return Json(await _serviceEntrada.Get());   
         }
 
-
+        //Obtenemos la entrada completa y sus detalles para Editar
         [HttpGet("GetEntrada/{id}")]
 
         public async Task<IActionResult> GetEntrada(int id)
@@ -38,6 +39,8 @@ namespace ALMACEN_V01.Controllers
         }
 
 
+        
+        //METODO SAVE
         [HttpPost]
         public async Task<IActionResult> Save([FromBody]EntradaRequest entradaRequest)
         {
@@ -49,12 +52,14 @@ namespace ALMACEN_V01.Controllers
             }
 
            
+            //Si viene una entrada con Id 0 entonces es un nuevo registro
             if (entradaRequest.Id == 0)
             {
                 await _serviceEntrada.SaveEntrada(entradaRequest);
                 Console.WriteLine("CREATE");
                 return Ok();
             }
+            //Si la entrada trae un Id, entonces ya existe ese registro, se va a editar
             if(entradaRequest.Id!=0)
             {
                 if (!await _serviceEntrada.Update(entradaRequest))
@@ -65,7 +70,8 @@ namespace ALMACEN_V01.Controllers
                 Console.WriteLine("UPDATE");
             }
 
-            if (entradaRequest.IdEliminados != null)
+            //Si la lista de IdEliminados no es null y trae algun Id Eliminamos
+            if (entradaRequest.IdEliminados != null && entradaRequest.IdEliminados.Count>0)
             {
 
                 if (!await _serviceEntrada.DeleteDetalle(entradaRequest))
@@ -78,6 +84,8 @@ namespace ALMACEN_V01.Controllers
             return Ok();
         }
 
+
+        //Eliminamos la Entrada Completa
         [HttpPost]
         public async Task<IActionResult> DeleteEntrada(int id)
         {
@@ -93,7 +101,7 @@ namespace ALMACEN_V01.Controllers
 
 
      
-
+        //DROPS
 
         [HttpGet]
         public async Task<IActionResult>GetDropProveedor()
