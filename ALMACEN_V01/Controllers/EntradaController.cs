@@ -25,10 +25,14 @@ namespace ALMACEN_V01.Controllers
 
 
         [HttpGet]
-        public async Task<IActionResult>Get()
+        public async Task<IActionResult>Get(DateTime? fechaInicial,DateTime? fechaFinal,int? proveedorId)
         {
-            return Json(await _serviceEntrada.Get());   
+            return Json(await _serviceEntrada.Get(fechaInicial,fechaFinal, proveedorId));   
         }
+
+
+
+
 
         //Obtenemos la entrada completa y sus detalles para Editar
         [HttpGet("GetEntrada/{id}")]

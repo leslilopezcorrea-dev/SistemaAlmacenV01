@@ -24,22 +24,49 @@ namespace ALMACEN_V01.Repository
         }
 
         //METODO GET 
-        public async Task<List<DtoSalida>> GetSalida()
+        // Obtenemos las salidas con filtros
+        public async Task<List<DtoSalida>> GetSalida(DateTime? fechaInicial,DateTime? fechaFinal,int? receptorId)
         {
-            return await _context.Salida.Select(salida => new DtoSalida
+            var query = _context.Salida.AsQueryable();
+
+            // Si no se proporciona un rango, mostrar el mes actual
+            if (!fechaInicial.HasValue && !fechaFinal.HasValue)
             {
-                Id= salida.Id,
-                Fecha= salida.Fecha,
-                ReceptorId= salida.ReceptorId,
-                Receptor=salida.Receptor.Nombre,
-                Descripcion= salida.Descripcion,
+                var hoy = DateTime.Today;
+                var primerDiaMes = new DateTime(hoy.Year, hoy.Month, 1);
+                var primerDiaMesSiguiente = primerDiaMes.AddMonths(1);
 
+                query = query.Where(s =>
+                    s.Fecha >= primerDiaMes &&
+                    s.Fecha < primerDiaMesSiguiente);
+            }
+            else if (fechaInicial.HasValue && fechaFinal.HasValue)
+            {
+                // Aplicar rango de fechas completo
+                var fechaLimite = fechaFinal.Value.Date.AddDays(1);
 
+                query = query.Where(s =>
+                    s.Fecha >= fechaInicial.Value.Date &&
+                    s.Fecha < fechaLimite);
+            }
 
+            // Filtrar por receptor
+            if (receptorId.HasValue)
+            {
+                query = query.Where(s => s.ReceptorId == receptorId.Value);
+            }
 
-
-            }).ToListAsync();
-
+            return await query
+                .OrderByDescending(s => s.Fecha)
+                .Select(s => new DtoSalida
+                {
+                    Id = s.Id,
+                    Fecha = s.Fecha,
+                    ReceptorId = s.ReceptorId,
+                    Receptor = s.Receptor.Nombre,
+                    Descripcion = s.Descripcion
+                })
+                .ToListAsync();
         }
 
         //Metodo para llevar la entrada y sus detalles al darle click al boton editar

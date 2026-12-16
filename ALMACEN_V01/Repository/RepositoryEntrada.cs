@@ -23,19 +23,50 @@ namespace ALMACEN_V01.Repository
 
 
         //Obtenemos las entradad
-        public async Task<List<DtoEntrada>> GetEntrada()
+        public async Task<List<DtoEntrada>> GetEntrada(DateTime? fechaInicial, DateTime? fechaFinal,int? proveedorId)
         {
-            return await _context.Entrada.Select(e => new DtoEntrada
+            var query = _context.Entrada.AsQueryable();
+
+            // Si no se proporciona un rango, mostrar el mes actual
+            if (!fechaInicial.HasValue && !fechaFinal.HasValue)
             {
-                Id = e.Id,
-                Fecha = e.Fecha,
-                ProveedorId = e.ProveedorId,
-                Proveedor = e.Proveedor.Nombre,
-                NoFactura = e.NoFactura,
-                Notas = e.Notas,
+                var hoy = DateTime.Today;
+                var primerDiaMes = new DateTime(hoy.Year, hoy.Month, 1);
+                var primerDiaMesSiguiente = primerDiaMes.AddMonths(1);
 
+                query = query.Where(e =>
+                    e.Fecha >= primerDiaMes &&
+                    e.Fecha < primerDiaMesSiguiente);
+            }
+            else if (fechaInicial.HasValue && fechaFinal.HasValue)
+            {
+                // Aplicar rango de fechas completo
+                var fechaLimite = fechaFinal.Value.Date.AddDays(1);
 
-            }).ToListAsync();
+                query = query.Where(e =>
+                    e.Fecha >= fechaInicial.Value.Date &&
+                    e.Fecha < fechaLimite);
+            }
+
+            // Filtrar por proveedor si se seleccionó uno
+            // Si es null, se consultan todos
+            if (proveedorId.HasValue)
+            {
+                query = query.Where(e => e.ProveedorId == proveedorId.Value);
+            }
+
+            return await query
+                .OrderByDescending(e => e.Fecha)
+                .Select(e => new DtoEntrada
+                {
+                    Id = e.Id,
+                    Fecha = e.Fecha,
+                    ProveedorId = e.ProveedorId,
+                    Proveedor = e.Proveedor.Nombre,
+                    NoFactura = e.NoFactura,
+                    Notas = e.Notas
+                })
+                .ToListAsync();
         }
 
 

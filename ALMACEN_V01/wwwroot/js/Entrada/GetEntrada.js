@@ -1,10 +1,61 @@
-﻿document.addEventListener("DOMContentLoaded", () => {
-    GetEntrada();
+﻿document.addEventListener("DOMContentLoaded",async () => {
+  
+
+    await
+        FilterLoadDropDown(
+            "https://localhost:7242/Entrada/GetDropProveedor",
+            "filtroProveedor",
+            "Ocurrió un error al mostrar los proveedores"
+        );
+
+   await  GetEntrada();
 });
+
+const BtnFiltrar = document.getElementById("btnFiltrar");
+const BtnLimpiar = document.getElementById("btnLimpiar");
+
+//VARIABLES
+
+const txtFechaInicial = document.getElementById("fechaInicio");
+const txtFechaFinal = document.getElementById("fechaFin");
+const txtProveedor = document.getElementById("filtroProveedor");
+
+BtnFiltrar.addEventListener("click", async() => {
+
+  await  GetEntrada();
+
+});
+
+BtnLimpiar.addEventListener("click",async () => {
+
+    txtFechaInicial.value = "";
+    txtFechaFinal.value= "";
+    txtProveedor.value = "";
+
+    await GetEntrada();
+});
+
+
+
+
+
 let tabla;
 
-function GetEntrada() {
-    fetch("https://localhost:7242/Entrada/Get")
+async function GetEntrada() {
+
+ 
+
+    console.log("provee", txtProveedor);
+    console.log("Convertido:", Number(txtProveedor));
+
+    const parametros = new URLSearchParams({
+        fechaInicial: txtFechaInicial.value,
+        fechaFinal: txtFechaFinal.value,
+        proveedorId: txtProveedor.value
+    });
+
+
+    await fetch(`https://localhost:7242/Entrada/Get?${parametros.toString()}`)
         .then(response => {
             if (!response.ok) {
                 throw new Error("Error al obtener las entradas");

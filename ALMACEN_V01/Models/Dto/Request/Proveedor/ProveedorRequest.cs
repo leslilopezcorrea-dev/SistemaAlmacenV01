@@ -11,6 +11,7 @@ namespace ALMACEN_V01.Models.Dto.Request.Proveedor
         [Required(ErrorMessage = "El teléfono es obligatorio")]
         [StringLength(10, ErrorMessage = "El teléfono no puede superar los 10 caracteres")]
         public string Telefono { get; set; }
+
         public string? Direccion { get; set; }
         public bool Activo { get; set; }
     }

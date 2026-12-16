@@ -65,6 +65,11 @@ document.addEventListener("DOMContentLoaded", async () => {
             "https://localhost:7242/Entrada/GetDropProveedor",
             "txtProveedor",
             "Ocurrió un error al mostrar los proveedores"
+        ),
+        FilterLoadDropDown(
+            "https://localhost:7242/Entrada/GetDropProveedor",
+            "filtroProveedor",
+            "Ocurrió un error al mostrar los proveedores"
         )
     ]);
 

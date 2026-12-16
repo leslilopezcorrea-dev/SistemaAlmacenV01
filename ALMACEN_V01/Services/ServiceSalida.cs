@@ -18,9 +18,9 @@ namespace ALMACEN_V01.Services
         }
 
 
-        public async Task<List<DtoSalida>> Get()
+        public async Task<List<DtoSalida>> GetSalida(DateTime? fechaInicial, DateTime? fechaFinal, int? receptorId)
         {
-            return await _repositorySalida.GetSalida();
+            return await _repositorySalida.GetSalida(fechaInicial,fechaFinal,receptorId);
         }
 
         public async Task<DtoSalidasDetalles?>GetSalidaDetalle(int id)

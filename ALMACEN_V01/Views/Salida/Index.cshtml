@@ -1,27 +1,209 @@
 ﻿<link rel="stylesheet"
       href="https://cdn.datatables.net/2.3.2/css/dataTables.bootstrap5.min.css" />
-<link rel="stylesheet"
-      href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+@* <link rel="stylesheet"
+      href="~/lib/bootstrap/dist/css/bootstrap.min.css" /> *@
 
 <link rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
+<link rel="stylesheet"
+      href="~/css/Salidas/SalidaIndex.css" />
 
-
-<a asp-controller="Salida"
+@* <a asp-controller="Salida"
    asp-action="Create"
    class="nav-link sidebar-link text-black ">
 
     Agregar
 
-</a>
+</a> *@
+
+
+<div class="container-fluid salidas-container">
+
+    <!-- BREADCRUMB -->
+    <div class="barra-superior">
+
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-salida mb-0">
+
+                <li class="breadcrumb-item">
+                    <i class="bi bi-house-door"></i>
+                </li>
+
+                <li class="breadcrumb-item">
+                    Movimientos
+                </li>
+
+                <li class="breadcrumb-item active">
+                    Salidas
+                </li>
+
+            </ol>
+        </nav>
+
+        <div class="informacion-almacen">
+            <span>Almacén General</span>
+            <span class="separador">•</span>
+            <strong>@DateTime.Now.ToString("dd MMM yyyy")</strong>
+        </div>
+
+    </div>
 
 
 
 
-<div class="card-body">
-    <div class="table-responsive">
-        <table id="table">
+
+    <!-- CONTENIDO -->
+    <div class="contenido-salidas">
+
+        <!-- ENCABEZADO -->
+        <div class="encabezado-modulo">
+
+            <div class="encabezado-info">
+
+                <div class="icono-encabezado">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+
+                <div>
+                    <h2>Salidas</h2>
+                    <p>Registro y consulta de salidas de almacén</p>
+                </div>
+
+            </div>
+
+            <a asp-controller="Salida"
+               asp-action="Create"
+               class="btn-agregar">
+
+                <i class="bi bi-plus-lg"></i>
+                Agregar Salida
+
+            </a>
+
+        </div>
+
+
+
+
+   
+
+
+
+
+
+    <!-- FILTROS -->
+    <div class="card-filtros">
+
+        <div class="row g-3 align-items-end">
+
+            <!-- FECHA INICIAL -->
+            <div class="col-12 col-md-6 col-xl-2">
+
+                <label for="fechaInicio">
+                    <i class="bi bi-calendar3"></i>
+                    Fecha inicial
+                </label>
+
+                <input type="date"
+                       id="fechaInicio"
+                       class="form-control" />
+
+            </div>
+
+
+            <!-- FECHA FINAL -->
+            <div class="col-12 col-md-6 col-xl-2">
+
+                <label for="fechaFin">
+                    <i class="bi bi-calendar3"></i>
+                    Fecha final
+                </label>
+
+                <input type="date"
+                       id="fechaFin"
+                       class="form-control" />
+
+            </div>
+
+
+            <!-- PROVEEDOR -->
+            <div class="col-12 col-md-6 col-xl-3">
+
+                <label for="filtroReceptor">
+                    <i class="bi bi-person"></i>
+                    Receptor
+                </label>
+
+                    <select id="filtroReceptor"
+                        class="form-select">
+
+                  @*   <option value="">
+                        Todos los receptores
+                    </option>
+ *@
+                </select>
+
+            </div>
+
+
+            <!-- BOTONES -->
+            <div class="col-12 col-md-6 col-xl-5">
+
+                <div class="acciones-filtros">
+
+                    <button type="button"
+                            id="btnFiltrar"
+                            class="btn-filtrar">
+
+                        <i class="bi bi-funnel"></i>
+                        Filtrar
+
+                    </button>
+
+                    <button type="button"
+                            id="btnLimpiar"
+                            class="btn-limpiar">
+
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        Limpiar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+        </div>
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <div class="card-tabla">
+            <div class="table-responsive">
+             <table id="table" class="table tabla-salidas w-100">
             <thead>
                 <tr>
 
@@ -29,7 +211,7 @@
                     <th>Fecha</th>
                     <th>Receptor</th>
                     <th>Descripción</th>
-                   
+                    <th class="text-center">Acciones</th>
 
 
                 </tr>
@@ -41,29 +223,28 @@
 
 
 
-    </div>
+            </div>
 
 
 
 
+
+        </div>
+
+        </div>
 
 </div>
-
-
-
-
-
 
 
 @section Scripts
 {
     <script src="https://cdn.datatables.net/2.3.2/js/dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/2.3.2/js/dataTables.bootstrap5.min.js"></script>
-
+    <script src="~/js/Utilidades/DropDown.js"></script>
+    <script src="~/js/Salida/GetSalida.js"></script>
 
 
      <script src="~/js/Utilidades/Mensajes.js"></script>
-    <script src="~/js/Salida/GetSalida.js"></script>
 
 
 

@@ -28,11 +28,11 @@ namespace ALMACEN_V01.Controllers
             return View();
         }
 
-
         [HttpGet]
-        public async Task<IActionResult> Get()
-        {
-            return Json(await _serviceSalida.Get());
+        public async Task<IActionResult> Get(DateTime? fechaInicial,DateTime? fechaFinal,int? receptorId)
+        
+            {
+            return Json(await _serviceSalida.GetSalida(fechaInicial,fechaFinal,receptorId));
         }
 
         //Obtenemos la salida completa y sus detalles para Editar

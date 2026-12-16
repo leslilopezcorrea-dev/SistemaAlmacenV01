@@ -1,0 +1,419 @@
+﻿
+/* =====================================================
+   CATÁLOGO DE PRODUCTOS
+   Diseño institucional - Almacén
+===================================================== */
+
+:root {
+    --catalogo-verde: #17613D;
+    --catalogo-verde-oscuro: #104A2D;
+    --catalogo-fondo: #F7F9F8;
+    --catalogo-borde: #DEE5E1;
+    --catalogo-texto: #26352D;
+    --catalogo-texto-secundario: #78847D;
+}
+
+/* =====================================================
+   CONTENEDOR Y ENCABEZADO
+===================================================== */
+
+.catalogo-container {
+    padding: 20px;
+    color: var(--catalogo-texto);
+}
+
+.catalogo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.catalogo-titulo {
+    color: var(--catalogo-texto);
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+
+/* =====================================================
+   BOTONES PRINCIPALES
+===================================================== */
+
+.btn-catalogo-primary {
+    background: var(--catalogo-verde);
+    color: #fff;
+    border: 1px solid var(--catalogo-verde);
+    border-radius: 7px;
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+    .btn-catalogo-primary:hover {
+        background: var(--catalogo-verde-oscuro);
+        border-color: var(--catalogo-verde-oscuro);
+        color: #fff;
+    }
+
+.btn-catalogo-light {
+    background: #F3F5F4;
+    color: #4B5951;
+    border: 1px solid var(--catalogo-borde);
+    border-radius: 7px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+    .btn-catalogo-light:hover {
+        background: #E8ECE9;
+        color: var(--catalogo-texto);
+    }
+
+/* =====================================================
+   TARJETA DE LA TABLA
+===================================================== */
+
+.catalogo-card {
+    background: #fff;
+    border: 1px solid var(--catalogo-borde);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.catalogo-card-header {
+    margin-bottom: 18px;
+}
+
+.catalogo-card-titulo {
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--catalogo-texto);
+}
+
+.catalogo-card-header small {
+    color: var(--catalogo-texto-secundario);
+    font-size: 12px;
+}
+
+/* =====================================================
+   DATATABLE
+===================================================== */
+
+#table {
+    border-collapse: separate !important;
+    border-spacing: 0;
+    width: 100% !important;
+    font-size: 12px;
+}
+
+    /* Encabezado */
+
+    #table thead th {
+        background: var(--catalogo-verde) !important;
+        color: #fff !important;
+        font-weight: 600;
+        font-size: 11px;
+        padding: 15px 12px !important;
+        border: none !important;
+        white-space: nowrap;
+    }
+
+        #table thead th:first-child {
+            border-radius: 7px 0 0 0;
+        }
+
+        #table thead th:last-child {
+            border-radius: 0 7px 0 0;
+        }
+
+    /* Cuerpo */
+
+    #table tbody td {
+        padding: 14px 12px !important;
+        border-bottom: 1px solid #E9EEEB !important;
+        color: #35443B;
+        vertical-align: middle;
+    }
+
+    #table tbody tr:nth-child(even) {
+        background-color: #F8FAF9;
+    }
+
+    #table tbody tr:hover {
+        background-color: #EDF5F0 !important;
+    }
+
+    /* Botón editar */
+
+    #table .btn-warning {
+        background: #FFF3D6 !important;
+        color: #95600D !important;
+        border: 1px solid #EBCB7C !important;
+        border-radius: 6px;
+        padding: 6px 13px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+        #table .btn-warning:hover {
+            background: #FBE6B3 !important;
+            color: #80500A !important;
+        }
+
+    /* Estados */
+
+    #table .badge.bg-success {
+        background: #E3F2E9 !important;
+        color: #17613D !important;
+        padding: 5px 9px;
+        font-size: 10px;
+        border-radius: 20px;
+    }
+
+    #table .badge.bg-danger {
+        background: #FCE9E9 !important;
+        color: #B53D3D !important;
+        padding: 5px 9px;
+        font-size: 10px;
+        border-radius: 20px;
+    }
+
+/* =====================================================
+   CONTROLES DATATABLE
+===================================================== */
+
+.dt-container {
+    color: #536158;
+    font-size: 12px;
+}
+
+    .dt-container .dt-length select,
+    .dt-container .dt-search input {
+        border: 1px solid var(--catalogo-borde) !important;
+        border-radius: 6px !important;
+        padding: 7px 21px !important;
+        font-size: 12px;
+        outline: none;
+    }
+
+        .dt-container .dt-search input:focus,
+        .dt-container .dt-length select:focus {
+            border-color: var(--catalogo-verde) !important;
+            box-shadow: 0 0 0 3px rgba(23, 97, 61, .10);
+        }
+
+    .dt-container .dt-info {
+        color: var(--catalogo-texto-secundario);
+        font-size: 12px;
+    }
+
+    /* Paginación */
+
+    .dt-container .dt-paging .page-link {
+        color: var(--catalogo-verde) !important;
+        border-color: var(--catalogo-borde) !important;
+        font-size: 12px;
+    }
+
+    .dt-container .dt-paging .page-item.active .page-link {
+        background: var(--catalogo-verde) !important;
+        border-color: var(--catalogo-verde) !important;
+        color: #fff !important;
+    }
+
+    .dt-container .dt-paging .page-link:hover {
+        background: #EAF2ED !important;
+        color: var(--catalogo-verde-oscuro) !important;
+    }
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.catalogo-modal {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Encabezado verde */
+
+.catalogo-modal-header {
+    padding: 20px 24px;
+    border-bottom: none;
+}
+
+.catalogo-modal-header-verde {
+    background: #17613D;
+    color: #fff;
+}
+
+.catalogo-modal-header .modal-title {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.catalogo-modal-header-verde .modal-title {
+    color: #fff;
+}
+
+.catalogo-modal-header small {
+    color: #DDECE3;
+    font-size: 12px;
+}
+
+.catalogo-modal-header-verde .btn-close {
+    filter: brightness(0) invert(1);
+    opacity: .85;
+}
+
+    .catalogo-modal-header-verde .btn-close:hover {
+        opacity: 1;
+    }
+
+/* Cuerpo */
+
+.catalogo-modal-body {
+    padding: 24px;
+    background: white;
+}
+
+
+
+
+/* Etiquetas */
+
+.catalogo-modal .form-label {
+    color: #48564D;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+    .catalogo-modal .form-label span {
+        color: #C44C4C;
+    }
+
+/* Inputs y selects */
+
+.catalogo-modal .form-control,
+.catalogo-modal .form-select {
+   
+    border-radius: 10px;
+    background-color: #fafbfc;
+    padding: 9px 11px;
+    font-size: 13px;
+    color: var(--catalogo-texto);
+   
+}
+
+    .catalogo-modal .form-control:focus,
+    .catalogo-modal .form-select:focus {
+        border-color: var(--catalogo-verde);
+        box-shadow: 0 0 0 3px rgba(23, 97, 61, .10);
+    }
+
+/* Validaciones */
+
+.catalogo-modal .invalid-feedback {
+    font-size: 11px;
+}
+
+/* Estado del producto (Activo por defecto - Verde) */
+.catalogo-estado {
+    background: rgba(236, 253, 245, 0.86);
+    border: 1px solid #A9E8DB;
+    border-radius: 8px;
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.2s ease; /* Suaviza el cambio de color */
+}
+
+    /* Estado del producto cuando el switch está DESACTIVADO (Rojo) */
+    .catalogo-estado:has(.form-check-input:not(:checked)) {
+        background: rgba(255, 241, 242, 0.86);
+        border-color: #FECDD3;
+    }
+
+    .catalogo-estado small {
+        display: block;
+        color: var(--catalogo-texto-secundario);
+        font-size: 11px;
+    }
+
+/* Switch */
+.catalogo-modal .form-check-input {
+    cursor: pointer;
+}
+
+/* Switch desactivado */
+.catalogo-modal .form-switch .form-check-input:not(:checked) {
+    border-color: #E11D48; /* Opcional: borde rojizo sutil en lugar de negro puro */
+}
+
+/* Switch activado */
+.catalogo-modal .form-switch .form-check-input:checked {
+    background-color: var(--catalogo-verde) !important;
+    border-color: var(--catalogo-verde) !important;
+}
+
+/* Foco */
+.catalogo-modal .form-switch .form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(23, 97, 61, .12);
+}
+
+
+
+
+
+
+
+/* Pie del modal */
+
+.catalogo-modal-footer {
+    padding: 15px 24px;
+    border-top: 1px solid var(--catalogo-borde);
+    background: #fff;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 576px) {
+
+    .catalogo-container {
+        padding: 12px;
+    }
+
+    .catalogo-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+        .catalogo-header .btn {
+            width: 100%;
+        }
+
+    .catalogo-card {
+        padding: 13px;
+    }
+
+    .catalogo-modal-body {
+        padding: 18px;
+    }
+
+    .catalogo-modal-header {
+        padding: 17px;
+    }
+
+    .catalogo-modal-footer {
+        padding: 13px 17px;
+    }
+}

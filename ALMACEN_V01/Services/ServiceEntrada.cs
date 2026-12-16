@@ -17,9 +17,9 @@ namespace ALMACEN_V01.Services
             _repositoryDetalleEntrada = repositoryDetalleEntrada;
         }
 
-        public async Task<List<DtoEntrada>>Get()
+        public async Task<List<DtoEntrada>>Get(DateTime? fechaInicial,DateTime? fechaFinal,int? proveedorId)
         {
-            return await _repositoryEntrada.GetEntrada();
+            return await _repositoryEntrada.GetEntrada(fechaInicial, fechaFinal, proveedorId);
         }
 
 

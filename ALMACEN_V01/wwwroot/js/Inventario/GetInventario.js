@@ -1,5 +1,9 @@
 ﻿document.addEventListener("DOMContentLoaded", () => {
     GetInventario();
+
+
+
+
 });
 
 
@@ -32,7 +36,7 @@ function GetInventario() {
                         [
                             { data: "id", visible: false },
                             { data: "producto" },
-                            { data: "cantidad"},
+                            { data: "cantidad" },
                             {
                                 data: "importe",
                                 render: function (data) {
@@ -41,14 +45,14 @@ function GetInventario() {
                                         currency: 'MXN'
                                     }).format(data);
                                 }
-                            } , 
-                            
-                            
+                            },
+
+
                             {
                                 data: null, title: "Acciones",
                                 render: function () {
                                     return `
-                                    <button class="btn btn-warning btn-sm btnDetalles">Ver detalles</button>
+                                    <button class="btn btn-sm btnDetalles">Ver detalles</button>
                                    
                                    
                                     `;
@@ -58,9 +62,28 @@ function GetInventario() {
                             }
 
 
-                        ]
+                        ],
 
-                })
+                    columnDefs: [
+                        {
+                            targets: "_all",
+                            className: "text-center"
+                        },
+                        
+                    ],
+
+                    order: [[1, "desc"]],
+
+                    autoWidth: false,
+
+                    pageLength: 10,
+
+                    lengthMenu: [10, 25, 50, 100]
+
+
+
+
+                });
         })
         .catch(error => {
             console.log(error);

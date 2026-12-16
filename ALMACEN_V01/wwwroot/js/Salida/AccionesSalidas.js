@@ -395,12 +395,40 @@ btnBuscarEntradas?.addEventListener("click", async () => {
     tabla = new DataTable("#tablaEntradasModal", {
         data: entradas,
 
+        language: {
+            url: "https://cdn.datatables.net/plug-ins/2.3.2/i18n/es-MX.json",
+            info: "Mostrando _START_ a _END_ de _TOTAL_ entradas",
+        },
         pageLength: 10,
 
         columns: [
-            { data: "id" },
+            {
+                data: "id",
+                orderable: false,
+                searchable: false,
+},
             { data: "producto" },
-            { data: "fecha" },
+            {
+                data: "fecha",
+
+                render: function (data, type) {
+
+                    if (!data) return "";
+
+                    const fecha = data.split("T")[0];
+                    const [anio, mes, dia] = fecha.split("-");
+
+                    // Para mostrar la fecha
+                    if (type === "display") {
+                        return `${dia}/${mes}/${anio}`;
+                    }
+
+                    // Para ordenar y buscar se conserva el valor original
+                    return fecha;
+                }
+
+
+            },
             { data: "proveedor" },
             { data: "ubicacion" },
             { data: "precioUnitario" },
@@ -419,7 +447,25 @@ btnBuscarEntradas?.addEventListener("click", async () => {
                     `;
                 }
             }
-        ]
+        ],
+        columnDefs: [
+            {
+                targets: "_all",
+                className: "text-start"
+            },
+            {
+                targets: 7,
+                className: "text-center"
+            }
+        ],
+
+        order: [[1, "desc"]],
+
+        autoWidth: false,
+
+        pageLength: 10,
+
+        lengthMenu: [10, 25, 50, 100]
     });
 
 });
