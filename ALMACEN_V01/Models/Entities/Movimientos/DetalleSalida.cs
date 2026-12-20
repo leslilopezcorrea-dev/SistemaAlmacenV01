@@ -9,8 +9,11 @@ namespace ALMACEN_V01.Models.Entities.Movimientos
         public Producto Producto    { get; set; }
 
         public int SalidaId { get; set; }
+        public Salida Salida { get; set; }
 
         public int DetalleEntradaId { get; set; }
+        public DetalleEntrada DetalleEntrada { get; set; }
+
 
         public int EntradaId { get; set; }
         public Entrada Entrada { get; set; }

@@ -42,6 +42,7 @@ BtnAgregar?.addEventListener("click", () => {
     TituloModal.textContent = 'Crear Usuario'
     ModalGeneral.classList.add('ModalCrear'); 
     MostrarModal("modalDetalle");
+    LimpiarInputs();
 
   
 });
@@ -61,7 +62,7 @@ BtnSavePassword.addEventListener("click", () => {
     if (PasswordValidada) {
         ChangePasword(Password1.value, Password2.value);
     }
-   
+    LimpiarInputsPassword();
 });
 
 
@@ -80,19 +81,33 @@ function ValidarContraseña() {
     const valor = Password1.value.trim();
     const valor2 = Password2.value.trim();
 
+    // Si ambos campos están vacíos, limpiar las validaciones
+    if (valor === "" && valor2 === "") {
+        ["longitud", "mayuscula", "minuscula", "numero", "especial", "coinciden"]
+            .forEach(id => actualizarRegla(id, null));
+
+        PasswordValidada = false;
+        return;
+    }
+
     const longitud = valor.length >= 8;
     const mayuscula = /[A-Z]/.test(valor);
     const minuscula = /[a-z]/.test(valor);
     const numero = /\d/.test(valor);
     const especial = /[^A-Za-z\d]/.test(valor);
-    const coinciden = ValidarCoincidencia(valor, valor2);
 
-    actualizarRegla("longitud", longitud);
-    actualizarRegla("mayuscula", mayuscula);
-    actualizarRegla("minuscula", minuscula);
-    actualizarRegla("numero", numero);
-    actualizarRegla("especial", especial);
+    actualizarRegla("longitud", valor === "" ? null : longitud);
+    actualizarRegla("mayuscula", valor === "" ? null : mayuscula);
+    actualizarRegla("minuscula", valor === "" ? null : minuscula);
+    actualizarRegla("numero", valor === "" ? null : numero);
+    actualizarRegla("especial", valor === "" ? null : especial);
 
+    const coinciden = valor === valor2 && valor !== "" && valor2 !== "";
+
+    actualizarRegla(
+        "coinciden",
+        valor2 === "" ? null : coinciden
+    );
 
     PasswordValidada =
         longitud &&
@@ -104,30 +119,27 @@ function ValidarContraseña() {
 }
 
 
-
-function ValidarCoincidencia(password1, password2) {
-    const coinciden =
-        password1 === password2 &&
-        password1 !== "" &&
-        password2 !== "";
-
-    actualizarRegla("coinciden", coinciden);
-    return coinciden;
-}
 function actualizarRegla(id, cumple) {
     const elemento = document.getElementById(id);
     const icon = elemento.querySelector(".span_icon");
 
-    elemento.classList.toggle("Valido", cumple);
-    
-   
-    icon.textContent = cumple ? "✓" : "X";
-    icon.classList.toggle("Valido", cumple);
-    icon.classList.toggle("Invalido", !cumple);
-    
+    elemento.classList.remove("Valido", "Invalido");
+    icon.classList.remove("Valido", "Invalido");
+
+    // Estado neutral
+    if (cumple === null) {
+        icon.textContent = "";
+        return;
+    }
+
+    elemento.classList.add(cumple ? "Valido" : "Invalido");
+    icon.classList.add(cumple ? "Valido" : "Invalido");
+
+    icon.textContent = cumple ? "✓" : "×";
+
     return cumple;
-    
 }
+
 function MostrarPassword(id, boton) {
     const input = document.getElementById(id);
     const icono = boton.querySelector("i");
@@ -172,6 +184,7 @@ table.addEventListener("click", (e) => {
         ModalGeneral.classList.add('ModalEditar');
         MostrarModal("modalDetalle");
         CargarInputs(usuario);
+      
 
         
     }
@@ -180,6 +193,8 @@ table.addEventListener("click", (e) => {
         const fila = btnPassword.closest("tr");
         usuario = tabla.row(fila).data();
         MostrarModal("modalPassword");
+        LimpiarInputsPassword();
+        ValidarContraseña();
     }
 });
 
@@ -326,7 +341,7 @@ async function ChangePasword(Password1, Password2) {
         Password1: Password1,
         Password2: Password2
     }
-    console.log("contraseñas", UsuarioPassword);
+   
     try {
         const response = await fetch(`https://localhost:7242/Usuario/UpdatePassword`,
             {
@@ -373,7 +388,7 @@ function MostrarModal(modalId) {
 
     modal.show();
 
-    LimpiarInputs(usuario);
+    
 }
 
 
@@ -388,9 +403,14 @@ function CargarInputs(usuario) {
     CheckActivo.checked=usuario.activo
 };
 
-function LimpiarInputs(usuario) {
-    TxtId.value ="",
-        TxtNombre.value ="",
-        SelectRol.value = "",
-        CheckActivo.checked = ""
+function LimpiarInputs() {
+    TxtId.value = "";
+    TxtNombre.value = "";
+    SelectRol.value = "";
+    CheckActivo.checked = "";
+};
+
+function LimpiarInputsPassword() {
+    Password1.value = "";
+    Password2.value = "";
 };

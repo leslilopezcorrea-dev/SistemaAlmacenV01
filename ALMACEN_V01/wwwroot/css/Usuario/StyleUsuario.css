@@ -1,45 +1,566 @@
 ﻿
+/* =====================================================
+   ADMINISTRADOR DE USUARIOS
+   Diseño independiente
+===================================================== */
 
 /* ===========================
-   Cambiar contraseña color de iconos
+   1. VARIABLES
 =========================== */
 
-.Invalido {
-    color: red;
+:root {
+    --usuario-verde: #17613D;
+    --usuario-verde-oscuro: #104A2D;
+    --usuario-verde-claro: #EAF3ED;
+    --usuario-fondo: #F7F9F8;
+    --usuario-blanco: #FFFFFF;
+    --usuario-borde: #DEE5E1;
+    --usuario-texto: #26352D;
+    --usuario-texto-secundario: #78847D;
+    --usuario-rojo: #DC3545;
+    --usuario-rojo-claro: #FCEBEC;
+    --usuario-dorado: #D6A84F;
+    --usuario-radio: 10px;
 }
 
-.Valido span {
-    color: green;
+/* ===========================
+   2. CONTENEDOR PRINCIPAL
+=========================== */
+
+.usuario-container {
+    padding: 24px;
+    background: var(--usuario-fondo);
+    min-height: 100%;
 }
 
+/* ===========================
+   3. ENCABEZADO
+=========================== */
 
-/*Efecto del boton de ver password*/
-.btn-eye {
-    border: 1px solid #dee2e6 !important;
-    background: white;
-    color: #6c757d;
+.usuario-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
 }
 
-    .btn-eye:hover,
-    .btn-eye:focus,
-    .btn-eye:active {
-        background: white !important;
-        color: #212529;
-        box-shadow: none !important;
+.usuario-titulo {
+    color: var(--usuario-texto);
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.usuario-header p {
+    font-size: 13px;
+    margin-top: 5px;
+    color: var(--usuario-texto-secundario);
+}
+
+/* ===========================
+   4. BOTONES
+=========================== */
+
+.btn-usuario-primary {
+    background: var(--usuario-verde);
+    color: white;
+    border: 1px solid var(--usuario-verde);
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all .2s ease;
+}
+
+    .btn-usuario-primary:hover,
+    .btn-usuario-primary:focus {
+        background: var(--usuario-verde-oscuro);
+        border-color: var(--usuario-verde-oscuro);
+        color: white;
     }
 
-.form-label {
-    color: black;
-    font-size: 17px;
+.btn-usuario-light {
+    background: white;
+    color: var(--usuario-texto);
+    border: 1px solid var(--usuario-borde);
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 500;
 }
 
+    .btn-usuario-light:hover {
+        background: #F1F4F2;
+        border-color: #C9D3CC;
+        color: var(--usuario-texto);
+    }
 
+/* ===========================
+   5. TARJETA DE TABLA
+=========================== */
 
-/*Tabla para que los botones entren bien*/
+.usuario-card {
+    background: var(--usuario-blanco);
+    border: 1px solid var(--usuario-borde);
+    border-radius: var(--usuario-radio);
+    overflow: hidden;
+}
+
+.usuario-card-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--usuario-borde);
+}
+
+.usuario-card-titulo {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--usuario-texto);
+    margin: 0;
+}
+
+.usuario-card-body {
+    padding: 18px;
+}
+
+/* ===========================
+   6. DATATABLE
+=========================== */
+
 .table-responsive {
     overflow-x: auto;
 }
 
 #table {
+    width: 100% !important;
     min-width: 800px;
+    border-collapse: collapse;
+    font-size: 13px;
+    color: var(--usuario-texto);
+}
+
+    #table thead th {
+        background: var(--usuario-verde);
+        color: white;
+        font-weight: 600;
+        font-size: 12px;
+        padding: 13px 12px;
+        border: none;
+        white-space: nowrap;
+    }
+
+    #table tbody td {
+        padding: 12px;
+        vertical-align: middle;
+        border-bottom: 1px solid #E9EEEB;
+    }
+
+    #table tbody tr:nth-child(even) {
+        background: #FAFCFB;
+    }
+
+    #table tbody tr:hover {
+        background: #F0F6F2;
+    }
+
+    /* Botones de acciones de la tabla */
+
+    #table .btn {
+        font-size: 12px;
+        padding: 5px 9px;
+        border-radius: 6px;
+    }
+
+    #table .btn-warning {
+        background: #F5E7C9;
+        border-color: #F5E7C9;
+        color: #795A19;
+    }
+
+        #table .btn-warning:hover {
+            background: #EBD6A7;
+            border-color: #EBD6A7;
+        }
+
+    #table .btn-danger {
+        background: var(--usuario-rojo-claro);
+        border-color: var(--usuario-rojo-claro);
+        color: var(--usuario-rojo);
+    }
+
+        #table .btn-danger:hover {
+            background: #F8D7DA;
+            border-color: #F8D7DA;
+        }
+
+/* ===========================
+   7. CONTROLES DATATABLE
+=========================== */
+
+.dt-container {
+    font-size: 13px;
+    color: var(--usuario-texto-secundario);
+}
+
+    .dt-container .dt-search input,
+    .dt-container .dt-length select {
+        border: 1px solid var(--usuario-borde);
+        border-radius: 7px;
+        padding: 6px 9px;
+        font-size: 13px;
+        background: white;
+    }
+
+        .dt-container .dt-search input:focus,
+        .dt-container .dt-length select:focus {
+            border-color: var(--usuario-verde);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(23, 97, 61, .10);
+        }
+
+    .dt-container .dt-paging .dt-paging-button {
+        border-radius: 6px !important;
+        font-size: 12px;
+    }
+
+        .dt-container .dt-paging .dt-paging-button.current {
+            background: var(--usuario-verde) !important;
+            border-color: var(--usuario-verde) !important;
+            color: white !important;
+        }
+
+
+    /* Paginación */
+
+    .dt-container .dt-paging .page-link {
+        color: var(--usuario-verde) !important;
+        border-color: #DEE5E1 !important;
+        font-size: 12px;
+    }
+
+    .dt-container .dt-paging .page-item.active .page-link {
+        background: var(--usuario-verde) !important;
+        border-color: var(--usuario-verde) !important;
+        color: #fff !important;
+    }
+
+    .dt-container .dt-paging .page-link:hover {
+        background: #EAF2ED !important;
+        color: #104A2D !important;
+    }
+
+/* ===========================
+   8. MODALES
+=========================== */
+
+.usuario-modal {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .12);
+}
+
+.usuario-modal-header-verde {
+    background: var(--usuario-verde);
+    color: white;
+    padding: 17px 20px;
+    border-bottom: none;
+}
+
+    .usuario-modal-header .modal-title {
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .usuario-modal-header .btn-close {
+        filter: brightness(0) invert(1);
+        opacity: .85;
+    }
+
+        .usuario-modal-header .btn-close:hover {
+            opacity: 1;
+        }
+
+.usuario-modal-body {
+    background: white;
+    padding: 22px;
+}
+
+.usuario-modal-footer {
+    background: white;
+    border-top: 1px solid var(--usuario-borde);
+    padding: 14px 20px;
+}
+
+/* ===========================
+   9. FORMULARIOS
+=========================== */
+
+.usuario-modal .form-label {
+    color: var(--usuario-texto);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.usuario-modal .form-control,
+.usuario-modal .form-select {
+    background: #FAFBFC;
+    border: 1px solid var(--usuario-borde);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 13px;
+    color: var(--usuario-texto);
+}
+
+    .usuario-modal .form-control:focus,
+    .usuario-modal .form-select:focus {
+        background: white;
+        border-color: var(--usuario-verde);
+        box-shadow: 0 0 0 3px rgba(23, 97, 61, .10);
+    }
+
+    .usuario-modal .form-control::placeholder {
+        color: #A5AEA8;
+        font-size: 12px;
+    }
+
+/* Validaciones */
+
+.usuario-modal .invalid-feedback {
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.usuario-modal .form-control.is-invalid,
+.usuario-modal .form-select.is-invalid {
+    border-color: var(--usuario-rojo);
+}
+
+/* ===========================
+   10. ESTADO ACTIVO
+=========================== */
+
+.usuario-estado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--usuario-verde-claro);
+    border: 1px solid #D6E8DC;
+    border-radius: 9px;
+    padding: 12px 14px;
+}
+
+    .usuario-estado .form-check-label {
+        color: var(--usuario-texto);
+        font-size: 13px;
+    }
+
+    .usuario-estado small {
+        font-size: 11px;
+    }
+
+    .usuario-estado:has(.form-check-input:not(:checked)) {
+        background: var(--usuario-rojo-claro);
+        border-color: #F3D2D6;
+    }
+
+/* Switch */
+
+.usuario-modal .form-switch .form-check-input {
+    width: 2.4em;
+    height: 1.25em;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+    .usuario-modal .form-switch .form-check-input:not(:checked) {
+        background-color: var(--usuario-rojo);
+        border-color: var(--usuario-rojo);
+    }
+
+    .usuario-modal .form-switch .form-check-input:checked {
+        background-color: var(--usuario-verde);
+        border-color: var(--usuario-verde);
+    }
+
+    .usuario-modal .form-switch .form-check-input:focus {
+        box-shadow: 0 0 0 3px rgba(23, 97, 61, .12);
+    }
+
+/* ===========================
+   11. CAMBIO DE CONTRASEÑA
+=========================== */
+
+/* Grupo de contraseña */
+
+.password-input-group .form-control {
+    border-radius: 8px 0 0 8px !important;
+}
+
+.password-input-group .btn-eye {
+    background: #FAFBFC;
+    border: 1px solid var(--usuario-borde) !important;
+    border-left: none !important;
+    color: var(--usuario-texto-secundario);
+    border-radius: 0 8px 8px 0;
+    padding: 8px 13px;
+}
+
+    .password-input-group .btn-eye:hover,
+    .password-input-group .btn-eye:focus,
+    .password-input-group .btn-eye:active {
+        background: #F0F4F1 !important;
+        color: var(--usuario-verde);
+        box-shadow: none !important;
+    }
+
+/* Reglas de seguridad */
+
+.password-rules {
+    background: #F7F9F8;
+    border: 1px solid var(--usuario-borde);
+    border-radius: 9px;
+    padding: 13px 15px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--usuario-texto-secundario);
+}
+
+.password-rules-title {
+    color: var(--usuario-texto);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.password-rules > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+}
+
+    .password-rules > div:last-child {
+        margin-bottom: 0;
+    }
+
+/* Indicadores */
+
+
+.span_icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    margin-right: 8px;
+}
+
+    .span_icon.Invalido {
+        color: #DC3545;
+    }
+
+    .span_icon.Valido {
+        color: #198754;
+    }
+
+
+/* Estado válido */
+
+.Valido {
+    color: var(--usuario-verde);
+}
+
+    .Valido .span_icon {
+        background: var(--usuario-verde);
+        border-color: var(--usuario-verde);
+    }
+
+        .Valido .span_icon::after {
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: 1px;
+            width: 4px;
+            height: 8px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+/* Confirmación de contraseña */
+
+.password-match {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--usuario-texto-secundario);
+}
+
+    .password-match.Valido {
+        color: var(--usuario-verde);
+    }
+
+    .password-match.Invalido {
+        color: var(--usuario-rojo);
+    }
+
+/* ===========================
+   12. RESPONSIVE
+=========================== */
+
+@media (max-width: 768px) {
+
+    .usuario-container {
+        padding: 16px;
+    }
+
+    .usuario-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+        .usuario-header .btn {
+            width: 100%;
+        }
+
+    .usuario-titulo {
+        font-size: 20px;
+    }
+
+    .usuario-card-body {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .usuario-container {
+        padding: 12px;
+    }
+
+    .usuario-modal-body {
+        padding: 17px;
+    }
+
+    .usuario-modal-footer {
+        padding: 12px 15px;
+    }
+
+        .usuario-modal-footer .btn {
+            flex: 1;
+        }
+
+    .password-rules {
+        padding: 11px;
+    }
 }

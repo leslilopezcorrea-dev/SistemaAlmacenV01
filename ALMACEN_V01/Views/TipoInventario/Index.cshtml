@@ -1,129 +1,119 @@
-﻿<link rel="stylesheet"
-      href="https://cdn.datatables.net/2.3.2/css/dataTables.bootstrap5.min.css" />
-<link rel="stylesheet"
-      href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+﻿
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.bootstrap5.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+<link rel="stylesheet" href="~/css/Catalogos/CatalogosStyles.css" />
 
-<link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<div class="catalogo-container">
 
+    <div class="catalogo-header">
+        <div>
+            <h4 class="catalogo-titulo">Catálogo de Tipos de Inventario</h4>
+            
+        </div>
 
-
-
-<div><button class="btn btn-primary" id="btnAgregar">Agregar</button></div>
-<div class="card-body">
-    <div class="table-responsive">
-        <table id="table">
-            <thead>
-                <tr>
-
-                    <th>Id</th>
-                    <th>Nombre</th>
-                    <th>Descripción</th>
-                    <th>Activo</th>
-                    <th>Acciones</th>
-
-
-                </tr>
-
-            </thead>
-            <tbody id="tbTipoInventario"></tbody>
-        </table>
-
-
-
-
+        <button class="btn btn-catalogo-primary" id="btnAgregar">
+            <i class="bi bi-plus-lg"></i> Agregar Tipo
+        </button>
     </div>
 
+    <div class="catalogo-card">
+        <div class="catalogo-card-header">
+            <h6 class="catalogo-card-titulo">Listado de tipos de inventario</h6>
+            <small>Consulta y administra la información.</small>
+        </div>
 
-
-
+      
+            <div class="table-responsive">
+                <table id="table" class="table w-100">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Activo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbTipoInventario"></tbody>
+                </table>
+            </div>
+        
+    </div>
 
 </div>
 
+<div class="modal fade" id="modalDetalleTipoInventario" tabindex="-1">
+    <div class="modal-dialog modal-md modal-dialog-centered">
+        <div class="modal-content catalogo-modal">
 
-<div class="modal fade" id="modalDetalleTipoInventario">
-    <div class="modal-dialog modal-md">
-        <div class="modal-content">
-
-            <div class="modal-header">
-                <h5 id="tituloModal">Nueva Ubicación</h5>
-                <button class="btn-close"
-                        data-bs-dismiss="modal">
-                </button>
+            <div class="modal-header catalogo-modal-header-verde">
+                <h5 class="modal-title" id="tituloModal">Nuevo Tipo de Inventario</h5>
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
             </div>
 
-            <div class="modal-body">
+            <div class="modal-body catalogo-modal-body">
+
                 <form class="needs-validation" id="formGeneralInventario" novalidate>
 
                     <input type="hidden" id="txtid" />
-
 
                     <div class="mb-3">
                         <label for="txtNombre" class="form-label">Nombre</label>
                         <input type="text" class="form-control" id="txtNombre" required>
                         <div class="invalid-feedback">
-                            Por favor ingresa el nombre
+                            Por favor ingresa el nombre.
                         </div>
                     </div>
-
-                   
-
 
                     <div class="mb-3">
                         <label for="txtDescripcion" class="form-label">Descripción</label>
                         <input type="text" class="form-control" id="txtDescripcion">
-
                     </div>
 
+                    <div class="catalogo-estado mt-3">
+                        <div>
+                            <label class="form-check-label fw-semibold" for="chkActivo">
+                                Activo
+                            </label>
+                            <small class="d-block text-muted">
+                                Habilitar o deshabilitar este tipo de inventario.
+                            </small>
+                        </div>
 
-                    <div class="form-check form-switch mt-4">
-
-
-                        <label class="form-check-label"
-                               for="chkActivo">
-                            Activa
-                        </label>
-                        <input class="form-check-input" type="checkbox" id="chkActivo">
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" id="chkActivo">
+                        </div>
                     </div>
-
-
-
 
                 </form>
 
+            </div>
 
+            <div class="modal-footer catalogo-modal-footer">
+                <button type="button" class="btn btn-catalogo-light"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
 
-                <div class="col-12 text-end">
-                    <button class="btn btn-primary" id="btnGuardar">
-                        Guardar
-                    </button>
-                </div>
-
-
-
+                <button type="button" class="btn btn-catalogo-primary" id="btnGuardar">
+                    <i class="bi bi-check-lg"></i> Guardar Tipo
+                </button>
             </div>
 
         </div>
     </div>
 </div>
 
-
-
-
-
-
 @section Scripts
 {
     <script src="https://cdn.datatables.net/2.3.2/js/dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/2.3.2/js/dataTables.bootstrap5.min.js"></script>
+
     <script src="~/js/TipoInventario/GetTipoInventario.js"></script>
     <script src="~/js/TipoInventario/AccionesTipoInventario.js"></script>
     <script src="~/js/Utilidades/ValidarModal.js"></script>
-    
-
-
-
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
 }

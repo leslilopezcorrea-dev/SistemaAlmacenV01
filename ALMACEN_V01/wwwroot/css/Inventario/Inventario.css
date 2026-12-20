@@ -253,7 +253,7 @@ body {
 
 /* Resumen del producto */
 .inventario-producto-info {
-    padding: 18px;
+    padding: 14px;
     background: #F5F9F6;
     border: 1px solid var(--inventario-borde);
     border-radius: 9px;
@@ -546,6 +546,83 @@ body {
         font-size: 11px;
     }
 
+
+ /*INPUTS FILTROS*/
+
+
+/* Contenedor de filtros */
+.inventario-filtros {
+    background: #F7F9F8;
+    border: 1px solid #DEE5E1;
+    border-radius: 10px;
+    padding-bottom: 9px;
+    padding-top: 1px;
+}
+
+    /* Etiquetas */
+    .inventario-filtros .form-label {
+        color: #26352D;
+        font-size: 0.78rem;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+
+    /* Selects */
+    .inventario-filtros .form-select {
+        border: 1px solid #DEE5E1;
+        border-radius: 7px;
+        color: #26352D;
+        background-color: #FFFFFF;
+        font-size: 0.82rem;
+        min-height: 34px;
+    }
+
+        .inventario-filtros .form-select:focus {
+            border-color: #17613D;
+            box-shadow: 0 0 0 0.15rem rgba(23, 97, 61, 0.12);
+        }
+
+/* Botón filtrar */
+.btn-filtrar-inventario {
+    background: #17613D;
+    border: 1px solid #17613D;
+    color: #FFFFFF;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    padding: 7px 13px;
+}
+
+    .btn-filtrar-inventario:hover {
+        background: #104A2D;
+        border-color: #104A2D;
+        color: #FFFFFF;
+    }
+
+/* Botón limpiar */
+.btn-limpiar-inventario {
+    background: #FFFFFF;
+    border: 1px solid #DEE5E1;
+    color: #526158;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    padding: 7px 13px;
+}
+
+    .btn-limpiar-inventario:hover {
+        background: #EEF3F0;
+        border-color: #BFCFC5;
+        color: #17613D;
+    }
+
+
+
+
+
+
+
+
+
+
 /* RESPONSIVE */
 @media (max-width: 767.98px) { 
     .inventario-container {
@@ -568,4 +645,131 @@ body {
     .kpi-contenido {
         min-height: 100px;
     }
+}
+
+
+
+
+/* Modal detalle de entradas */
+.modal-entradas {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+  
+}
+
+.modal-entradas-header {
+    background-color: white;
+    color: #17613D;
+    border-bottom: 1px solid  #17613D;
+    padding: 10px 20px;
+}
+
+    .modal-entradas-header .modal-title {
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+.modal-entradas .modal-body {
+    padding: 20px;
+}
+
+.producto-nombre {
+    color: #17613D;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.ubicacion-detalle {
+    background-color: #E5F3E8;
+    color: #17613D;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Tabla */
+.tabla-entradas {
+    font-size: 0.8rem;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+    .tabla-entradas thead th {
+        background-color: #17613D;
+        color: #FFFFFF;
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 11px 10px;
+        border: none;
+    }
+
+    .tabla-entradas tbody td {
+        padding: 11px 10px;
+        color: #26352D;
+        border-bottom: 1px solid #DEE5E1;
+    }
+
+    .tabla-entradas tbody tr:hover {
+        background-color: #F7F9F8;
+    }
+
+/* Resumen inferior */
+.resumen-entradas {
+    background-color: #E5F3E8;
+    border-radius: 9px;
+    padding: 12px 16px;
+}
+
+    .resumen-entradas small {
+        color: #54705D;
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+    .resumen-entradas h5 {
+        color: #17613D;
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin: 4px 0 0;
+    }
+
+.modal-entradas .modal-footer {
+    padding: 12px 20px;
+    border-top: 1px solid #DEE5E1;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .modal-entradas .modal-body {
+        padding: 14px;
+    }
+
+    .resumen-entradas {
+        padding: 12px 8px;
+    }
+
+        .resumen-entradas h5 {
+            font-size: 0.95rem;
+        }
+}
+
+
+
+
+/* Permite colocar una capa sobre el primer modal */
+#modalDetalleInventario .modal-content {
+    position: relative;
+}
+
+/* Capa que oscurece el primer modal */
+#modalDetalleInventario.modal-inactivo .modal-content::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: inherit;
+    z-index: 20;
+    pointer-events: all;
 }

@@ -43,7 +43,7 @@
 
         <!-- Valor del inventario -->
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="inventario-kpi kpi-activo" data-filter="todos">
+            <div class="inventario-kpi kpi-activo" >
                 <div class="kpi-contenido">
                     <div>
                         <span class="kpi-titulo">Valor del inventario</span>
@@ -55,8 +55,8 @@
                     </div>
                 </div>
                 <div class="kpi-footer">
-                    <span>Ver todo el inventario</span>
-                    <span>Ver todo <i class="bi bi-arrow-right"></i></span>
+                    <span>Importe total del inventario</span>
+                  
                 </div>
             </div>
         </div>
@@ -88,14 +88,14 @@
                     <div>
                         <span class="kpi-titulo">Pocas piezas</span>
                         <h3 id="kpiBajo" class="kpi-numero-amarillo">0</h3>
-                        <p>Productos con stock mínimo</p>
+                        <p>Productos con 5 piezas o menos</p>
                     </div>
                     <div class="kpi-icono kpi-icono-amarillo">
                         <i class="bi bi-exclamation-triangle"></i>
                     </div>
                 </div>
                 <div class="kpi-footer">
-                    <span>Menor o igual al stock mínimo</span>
+                    <span>Existencia entre 1 y 5 piezas</span>
                     <span>Filtrar <i class="bi bi-arrow-right"></i></span>
                 </div>
             </div>
@@ -103,7 +103,7 @@
 
         <!-- Agotados -->
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="inventario-kpi" data-filter="agotado">
+            <div class="inventario-kpi" data-filter="agotados">
                 <div class="kpi-contenido">
                     <div>
                         <span class="kpi-titulo">Agotados</span>
@@ -144,6 +144,7 @@
                     <thead>
                         <tr>
                            <th>Codigo</th>
+                            <th>ProductoId</th>
                             <th>Producto</th>
                             <th>Cantidad</th>
                             <th>Importe total</th>
@@ -160,6 +161,7 @@
 
 
 
+
     <!-- Modal detalle de inventario -->
     <div class="modal fade" id="modalDetalleInventario"
          tabindex="-1" aria-hidden="true">
@@ -168,6 +170,7 @@
 
             <div class="modal-content inventario-modal">
 
+                <!-- Encabezado -->
                 <div class="modal-header">
                     <div>
                         <h5 class="modal-title">
@@ -187,6 +190,7 @@
 
                     <!-- Información del producto -->
                     <div class="inventario-producto-info mb-4">
+
                         <div>
                             <h5 id="detalleNombreProducto">BALERO</h5>
                             <small id="detalleCodigoProducto">
@@ -205,38 +209,150 @@
                                 <strong id="detalleImporte">$0.00</strong>
                             </div>
                         </div>
+
                     </div>
 
                     <!-- Existencias por ubicación -->
                     <section class="mb-4">
+
                         <h6 class="inventario-section-title">
                             <i class="bi bi-geo-alt me-2"></i>
                             Existencias por ubicación
                         </h6>
 
+                        <!-- Filtro de ubicación -->
+                        <div class="row g-2 align-items-end mb-3 inventario-filtros">
+
+                            <div class="col-12 col-sm-5 col-md-4">
+                                <label for="filtroUbicacionExistencia"
+                                       class="form-label">
+                                    Ubicación
+                                </label>
+
+                                <select class="form-select form-select-sm"
+                                        id="filtroUbicacionExistencia">
+                                    <option value="">
+                                        Todas las ubicaciones
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="col-auto">
+                                <button type="button"
+                                        class="btn btn-success btn-sm"
+                                        id="btnFiltrarUbicaciones">
+                                    <i class="bi bi-funnel me-1"></i>
+                                    Filtrar
+                                </button>
+
+                                <button type="button"
+                                        class="btn btn-outline-secondary btn-sm"
+                                        id="btnLimpiarUbicaciones">
+                                    <i class="bi bi-arrow-counterclockwise me-1"></i>
+                                    Limpiar
+                                </button>
+                            </div>
+
+                        </div>
+
+                        <!-- Tabla de ubicaciones -->
                         <div class="table-responsive">
                             <table class="table table-hover"
                                    id="tablaUbicaciones">
                                 <thead>
                                     <tr>
+                                       @*  <th>ProductoId</th>
+                                        <th>UbicacionId</th> *@
                                         <th>Ubicación</th>
                                         <th>Entradas</th>
                                         <th class="text-end">Cantidad</th>
                                         <th class="text-end">Importe</th>
+                                        <th class="text-center">Acciones</th>
                                     </tr>
                                 </thead>
+
                                 <tbody id="tbodyUbicaciones"></tbody>
                             </table>
                         </div>
+
                     </section>
 
                     <!-- Kardex -->
                     <section>
+
                         <h6 class="inventario-section-title">
                             <i class="bi bi-arrow-left-right me-2"></i>
                             Kardex de movimientos
                         </h6>
 
+                        <!-- Filtros Kardex -->
+                        <div class="row g-2 align-items-end mb-3 inventario-filtros">
+
+                            <div class="col-12 col-sm-4 col-md-2">
+                                <label for="filtroMes" class="form-label">
+                                    Mes
+                                </label>
+
+                                <select class="form-select form-select-sm"
+                                        id="filtroMes">
+                                    <option value="1">Enero</option>
+                                    <option value="2">Febrero</option>
+                                    <option value="3">Marzo</option>
+                                    <option value="4">Abril</option>
+                                    <option value="5">Mayo</option>
+                                    <option value="6">Junio</option>
+                                    <option value="7">Julio</option>
+                                    <option value="8">Agosto</option>
+                                    <option value="9">Septiembre</option>
+                                    <option value="10">Octubre</option>
+                                    <option value="11">Noviembre</option>
+                                    <option value="12">Diciembre</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-sm-4 col-md-2">
+                                <label for="filtroAnio" class="form-label">
+                                    Año
+                                </label>
+
+                                <select class="form-select form-select-sm"
+                                        id="filtroAnio">
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-sm-4 col-md-3">
+                                <label for="filtroUbicacionKardex"
+                                       class="form-label">
+                                    Ubicación
+                                </label>
+
+                                <select class="form-select form-select-sm"
+                                        id="filtroUbicacionKardex">
+                                    <option value="">
+                                        Todas las ubicaciones
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="col-auto">
+                                <button type="button"
+                                        class="btn btn-success btn-sm"
+                                        id="btnFiltrarKardex">
+                                    <i class="bi bi-funnel me-1"></i>
+                                    Filtrar
+                                </button>
+
+                                <button type="button"
+                                        class="btn btn-outline-secondary btn-sm"
+                                        id="btnLimpiarKardex">
+                                    <i class="bi bi-arrow-counterclockwise me-1"></i>
+                                    Limpiar
+                                </button>
+                            </div>
+
+                        </div>
+
+                        <!-- Tabla Kardex -->
                         <div class="table-responsive">
                             <table class="table table-hover"
                                    id="tablaKardex">
@@ -251,13 +367,16 @@
                                         <th class="text-end">Existencia</th>
                                     </tr>
                                 </thead>
+
                                 <tbody id="tbodyKardex"></tbody>
                             </table>
                         </div>
+
                     </section>
 
                 </div>
 
+                <!-- Pie -->
                 <div class="modal-footer">
                     <button type="button"
                             class="btn btn-entrada-light"
@@ -265,6 +384,109 @@
                         Cerrar
                     </button>
                 </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+    <div class="modal fade" id="modalDetalleEntradas" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content modal-entradas">
+
+                <!-- Encabezado -->
+                <div class="modal-header modal-entradas-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-box-seam me-2"></i>
+                        Detalle de entradas
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar">
+                    </button>
+                </div>
+
+                <!-- Cuerpo -->
+                <div class="modal-body">
+
+                    <!-- Información del producto y ubicación -->
+                    <div class="d-flex justify-content-between
+                            align-items-center mb-3">
+
+                        <div>
+                            <h5 class="producto-nombre mb-1"
+                                id="detalleEntradaProducto">
+                                BALERO
+                            </h5>
+
+                           
+                        </div>
+
+                        <div class="ubicacion-detalle">
+                            <i class="bi bi-geo-alt me-2"></i>
+                            <span id="detalleEntradaUbicacion">1-A</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Tabla de entradas -->
+                    <div class="table-responsive">
+
+                        <table class="table tabla-entradas mb-0">
+
+                            <thead>
+                                <tr>
+                                    <th>FACTURA</th>
+                                    <th>FECHA</th>
+                                    <th class="text-center">CANTIDAD</th>
+                                    <th class="text-center">DISPONIBLE</th>
+                                    <th class="text-center">PRECIO UNIT.</th>
+                                    <th class="text-center">IMPORTE</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tbodyDetalleEntradas">
+                                <!-- Registros dinámicos -->
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- Totales -->
+                    <div class="resumen-entradas mt-3">
+
+                        <div class="row align-items-center g-2">
+
+                            <div class="col-4">
+                                <small>Total cantidad</small>
+                                <h5 id="totalCantidadEntradas">0</h5>
+                            </div>
+
+                            <div class="col-4">
+                                <small>Total disponible</small>
+                                <h5 id="totalDisponibleEntradas">0</h5>
+                            </div>
+
+                            <div class="col-4">
+                                <small>Importe disponible</small>
+                                <h5 id="totalImporteEntradas">$0.00</h5>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                
 
             </div>
         </div>
@@ -280,6 +502,9 @@
     <script src="https://cdn.datatables.net/2.3.2/js/dataTables.bootstrap5.min.js"></script>
 
     <script src="~/js/Inventario/GetInventario.js"></script>
+    <script src="~/js/Utilidades/DropDown.js"></script>
+    <script src="~/js/Utilidades/Modal.js"></script>
+    <script src="~/js/Inventario/AccionesInventario.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 }
