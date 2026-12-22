@@ -583,7 +583,7 @@ body {
         }
 
 /* Botón filtrar */
-.btn-filtrar-inventario {
+.btn-filtrar-inventario,.btnEntradas {
     background: #17613D;
     border: 1px solid #17613D;
     color: #FFFFFF;

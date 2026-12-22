@@ -22,7 +22,7 @@ table.addEventListener("click", async(e) => {
 
     if (btnVerDetalles) {
         const fila = btnVerDetalles.closest("tr");
-
+        const data = tabla.row(fila).data();
         idProductoDetalles = btnVerDetalles.dataset.id;
         await FilterLoadDropDown(
             "https://localhost:7242/Inventario/GetDropUbicacion",
@@ -34,7 +34,19 @@ table.addEventListener("click", async(e) => {
                "https://localhost:7242/Inventario/GetDropUbicacion",
                "filtroUbicacionKardex",
                "Ocurrió un error al mostrar la ubicación"
-        ),
+            ),
+
+            document.getElementById("detalleNombreProducto").textContent =
+            data.producto.toLocaleString("es-MX");
+
+            document.getElementById("detalleExistencia").textContent =
+            data.cantidad.toLocaleString("es-MX");
+
+       
+        document.getElementById("detalleImporte").textContent =
+            formatoMoneda(data.importe);
+
+
   
             await GetDetalles(idProductoDetalles);
 
@@ -58,7 +70,11 @@ tableubicaciones.addEventListener("click",async (e) => {
         const fila = btnVerEntradas.closest("tr");
         const data = tablaDeta.row(fila).data();
         console.log("maquu", data);
-       
+
+
+      
+
+
        // const id = btnVerEntradas.dataset.id;
         modalPrincipal.classList.add("modal-inactivo");
        
@@ -102,6 +118,14 @@ document.getElementById("btnFiltrarKardex").addEventListener("click", () => {
 
 });
 
+//BOTON LIMPIAR CARDEX
+document.getElementById("btnLimpiarKardex").addEventListener("click", () => {
+
+   
+
+    GetKardex(idProductoDetalles);
+
+});
 
 
 
@@ -151,7 +175,7 @@ async function GetDetalles(id) {
                     data: null, title: "Acciones",
                     render: function () {
                         return `
-                                    <button class="btn btn-warning btn-sm btnEntradas">Ver Entradas</button> `;
+                                    <button class="btn btn-sm btnEntradas">Ver Entradas</button> `;
 
                     }
 
@@ -290,39 +314,6 @@ function ConstruirTablaKardex(data) {
         ]
     });
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

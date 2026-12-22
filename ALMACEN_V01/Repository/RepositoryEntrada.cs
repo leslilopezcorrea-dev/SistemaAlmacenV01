@@ -1,4 +1,5 @@
 ﻿using ALMACEN_V01.Data;
+using ALMACEN_V01.Models;
 using ALMACEN_V01.Models.Dto.Request.Entrada;
 using ALMACEN_V01.Models.Dto.Response;
 using ALMACEN_V01.Models.Dto.Response.Entrada;
@@ -106,7 +107,7 @@ namespace ALMACEN_V01.Repository
 
 
         //Guardamos la transaccion SaveEntrada
-        public async Task SaveEntrada(Entrada entrada)
+        public async Task<OperacionResponse> SaveEntrada(Entrada entrada)
         {
             //Iniciamos transaccion
             using var transaction = await _context.Database.BeginTransactionAsync();
@@ -128,184 +129,323 @@ namespace ALMACEN_V01.Repository
                 await _context.SaveChangesAsync();
                 //Confirmar la transacción
                 await transaction.CommitAsync();
+                return new OperacionResponse
+                {
+                    Exito = true,
+                    Mensaje = "La entrada se registró correctamente."
+                };
             }
-            catch
+            catch(Exception ex)
             {
                 await transaction.RollbackAsync();
-                throw;
+                return new OperacionResponse
+                {
+                    Exito = false,
+                    Mensaje = ex.Message
+                };
             }
         }
 
+        //METODO UPDATE
 
-        //METOD UPDATE
-
-        public async Task<bool> UpdateEntrada(EntradaRequest entradaRequest)
+        public async Task<OperacionResponse> UpdateEntrada(EntradaRequest entradaRequest)
         {
             await using var transaction =
-          await _context.Database.BeginTransactionAsync();
+                await _context.Database.BeginTransactionAsync();
 
-
-            //Buscamos la entrada y sus detalles que sean igual al id de EntradaRequest
-            var IdActualizar = await _context.Entrada
-         .Include(e => e.DetalleEntradas)
-         .FirstOrDefaultAsync(e => e.Id == entradaRequest.Id);
-
-
-
-
-            //Si es null
-            if (IdActualizar == null)
+            try
             {
-                return false;
-            }
-            //VALIDAR QUE EL PRODUCTO DE ESA ENTRADA NO SE CAMBIE
+               
+                // BUSCAR ENTRADA Y SUS DETALLES
+               
 
+                var IdActualizar = await _context.Entrada
+                    .Include(e => e.DetalleEntradas)
+                    .FirstOrDefaultAsync(e => e.Id == entradaRequest.Id);
 
-            //if (salidaExistente)
-            //{
-            //    foreach (var DetalleDb in IdActualizar.DetalleEntradas)
-            //    {
-            //        foreach (var DetalleRequest in entradaRequest.DetalleEntradas)
-            //        {
-            //            if (DetalleDb.ProductoId != DetalleRequest.ProductoId)
-            //            {
-            //                return false;
-            //            }
-            //        }
-            //    }
-            //}
-
-            //editamos la entrada con las nuevas propiedades
-            IdActualizar.Fecha = entradaRequest.Fecha;
-            IdActualizar.ProveedorId = entradaRequest.ProveedorId;
-            IdActualizar.NoFactura = entradaRequest.NoFactura;
-            IdActualizar.Notas = entradaRequest.Notas;
-            IdActualizar.Usuario_modificacion_id = 1;
-            IdActualizar.Fecha_modificacion = DateTime.Now;
-
-
-            //NUEVA ENTRADA
-            foreach (var detalle in entradaRequest.DetalleEntradas)
-            {
-                //Si hay algun detalle que no tenga Id, entonces es un detalle nuevo
-
-                if (detalle.Id == 0)
+                if (IdActualizar == null)
                 {
-                    // Validar cantidad
-                    if (detalle.Cantidad <= 0)
-                        return false;
+                    await transaction.RollbackAsync();
 
-                    var detalleNuevo = new DetalleEntrada
+                    return new OperacionResponse
                     {
-                        ProductoId = detalle.ProductoId,
-                        Cantidad = detalle.Cantidad,
-                        PrecioUnitario = detalle.PrecioUnitario,
-                        UbicacionId = detalle.UbicacionId,
-                        Usuario_creacion_id = 1,
-                        Fecha_creacion = DateTime.Now
+                        Exito = false,
+                        Mensaje = "No se encontró la entrada que deseas actualizar."
                     };
-
-                    // Agregar el detalle
-                    IdActualizar.DetalleEntradas.Add(detalleNuevo);
-
-                    // Sumar al inventario
-                    bool actualizado2 = await AjustarInventarioEntrada(
-                        detalle.ProductoId,
-                        detalle.Cantidad,
-                        detalle.Cantidad * detalle.PrecioUnitario
-                    );
-
-                    if (!actualizado2)
-                        return false;
-                    //saltamos a la siguiente iteracion
-                    continue;
                 }
 
+                if (entradaRequest.DetalleEntradas == null)
+                {
+                    await transaction.RollbackAsync();
 
+                    return new OperacionResponse
+                    {
+                        Exito = false,
+                        Mensaje = "No se recibieron los detalles de la entrada."
+                    };
+                }
 
+                
+                //  DETECTAR CAMBIOS EN LA CABECERA
+               
 
-                //EDITAMOS DETALLE ENTRADA EXISTENTE
-                //Si este detalle si tiene Id
-                //Buscamos el detalle 
+                bool cambiosEntrada =
+                    IdActualizar.Fecha != entradaRequest.Fecha ||
+                    IdActualizar.ProveedorId != entradaRequest.ProveedorId ||
+                    IdActualizar.NoFactura != entradaRequest.NoFactura ||
+                    IdActualizar.Notas != entradaRequest.Notas;
 
-                var detalleBD = IdActualizar.DetalleEntradas
-                    .FirstOrDefault(d => d.Id == detalle.Id);
+                if (cambiosEntrada)
+                {
+                    IdActualizar.Fecha = entradaRequest.Fecha;
+                    IdActualizar.ProveedorId = entradaRequest.ProveedorId;
+                    IdActualizar.NoFactura = entradaRequest.NoFactura;
+                    IdActualizar.Notas = entradaRequest.Notas;
 
-                if (detalleBD == null)
-                    return false;
+                    IdActualizar.Usuario_modificacion_id = 1;
+                    IdActualizar.Fecha_modificacion = DateTime.Now;
+                }
 
-                // No permitimos cambiar el producto de un detalle existente
-                if (detalleBD.ProductoId != detalle.ProductoId)
-                    return false;
+               
+                // RECORRER LOS DETALLES RECIBIDOS
+                
 
-                if (detalle.Cantidad <= 0)
-                    return false;
+                foreach (var detalle in entradaRequest.DetalleEntradas)
+                {
+                    
+                    // AGREGAR UN DETALLE NUEVO
+                  
 
+                    if (detalle.Id == 0)
+                    {
+                        if (detalle.Cantidad <= 0)
+                        {
+                            await transaction.RollbackAsync();
 
-                // Consultamos cuánto se ha despachado de este detalle
-                decimal cantidadDespachada = await _context.Salida
-                    .SelectMany(s => s.DetalleSalidas)
-                    .Where(ds => ds.DetalleEntradaId == detalleBD.Id)
-                    .SumAsync(ds => (decimal?)ds.Cantidad) ?? 0;
+                            return new OperacionResponse
+                            {
+                                Exito = false,
+                                Mensaje = "La cantidad del nuevo detalle debe ser mayor que cero."
+                            };
+                        }
 
-                // Validamos que la nueva cantidad no sea menor
-                // a la cantidad que ya salió
-                if (detalle.Cantidad < cantidadDespachada)
-                    return false;
+                        if (detalle.PrecioUnitario < 0)
+                        {
+                            await transaction.RollbackAsync();
 
+                            return new OperacionResponse
+                            {
+                                Exito = false,
+                                Mensaje = "El precio unitario no puede ser negativo."
+                            };
+                        }
 
+                        var detalleNuevo = new DetalleEntrada
+                        {
+                            ProductoId = detalle.ProductoId,
+                            Cantidad = detalle.Cantidad,
+                            PrecioUnitario = detalle.PrecioUnitario,
+                            UbicacionId = detalle.UbicacionId,
 
+                            Usuario_creacion_id = 1,
+                            Fecha_creacion = DateTime.Now
+                        };
 
+                        // Agregar detalle a la entrada
+                        IdActualizar.DetalleEntradas.Add(detalleNuevo);
 
+                        // Actualizar inventario
+                        bool actualizado = await AjustarInventarioEntrada(
+                            detalle.ProductoId,
+                            detalle.Cantidad,
+                            detalle.Cantidad * detalle.PrecioUnitario
+                        );
 
+                        if (!actualizado)
+                        {
+                            await transaction.RollbackAsync();
 
-                // Guardamos los valores anteriores antes de modificarlos
-                decimal cantidadAnterior = detalleBD.Cantidad;
+                            return new OperacionResponse
+                            {
+                                Exito = false,
+                                Mensaje = "No se pudo actualizar el inventario del nuevo detalle."
+                            };
+                        }
 
-                decimal importeAnterior =
-                    detalleBD.Cantidad * detalleBD.PrecioUnitario;
+                        continue;
+                    }
 
-                // Calculamos las diferencias
-                decimal diferenciaCantidad =
-                    detalle.Cantidad - cantidadAnterior;
+                    
+                    //  BUSCAR DETALLE EXISTENTE
+                   
 
-                decimal importeNuevo =
-                    detalle.Cantidad * detalle.PrecioUnitario;
+                    var detalleBD = IdActualizar.DetalleEntradas
+                        .FirstOrDefault(d => d.Id == detalle.Id);
 
-                decimal diferenciaImporte =
-                    importeNuevo - importeAnterior;
+                    if (detalleBD == null)
+                    {
+                        await transaction.RollbackAsync();
 
-                // Actualizamos el inventario
-                bool actualizado = await AjustarInventarioEntrada(
-                    detalleBD.ProductoId,
-                    diferenciaCantidad,
-                    diferenciaImporte
-                );
+                        return new OperacionResponse
+                        {
+                            Exito = false,
+                            Mensaje = "No se encontró uno de los detalles que deseas actualizar."
+                        };
+                    }
 
-                if (!actualizado)
-                    return false;
+                    // No permitir cambiar el producto
+                    if (detalleBD.ProductoId != detalle.ProductoId)
+                    {
+                        await transaction.RollbackAsync();
 
-                // Actualizamos el detalle
-                detalleBD.Cantidad = detalle.Cantidad;
-                detalleBD.PrecioUnitario = detalle.PrecioUnitario;
-                detalleBD.UbicacionId = detalle.UbicacionId;
+                        return new OperacionResponse
+                        {
+                            Exito = false,
+                            Mensaje = "No puedes cambiar el producto de un detalle de entrada existente."
+                        };
+                    }
 
-                detalleBD.Usuario_modificacion_id = 1;
-                detalleBD.Fecha_modificacion = DateTime.Now;
+                    if (detalle.Cantidad <= 0)
+                    {
+                        await transaction.RollbackAsync();
 
+                        return new OperacionResponse
+                        {
+                            Exito = false,
+                            Mensaje = "La cantidad debe ser mayor que cero."
+                        };
+                    }
+
+                    if (detalle.PrecioUnitario < 0)
+                    {
+                        await transaction.RollbackAsync();
+
+                        return new OperacionResponse
+                        {
+                            Exito = false,
+                            Mensaje = "El precio unitario no puede ser negativo."
+                        };
+                    }
+
+                  
+                    //  DETECTAR CAMBIOS EN EL DETALLE
+                    
+
+                    bool cambiosDetalle =
+                        detalleBD.Cantidad != detalle.Cantidad ||
+                        detalleBD.PrecioUnitario != detalle.PrecioUnitario ||
+                        detalleBD.UbicacionId != detalle.UbicacionId;
+
+                    if (!cambiosDetalle)
+                        continue;
+
+                   
+                    //  CONSULTAR CANTIDAD DESPACHADA
+                   
+
+                    decimal cantidadDespachada = await _context.DetalleSalida
+                        .Where(ds => ds.DetalleEntradaId == detalleBD.Id)
+                        .SumAsync(ds => (decimal?)ds.Cantidad) ?? 0;
+
+                    // No permitir reducir la entrada por debajo
+                    // de la cantidad que ya fue despachada
+                    if (detalle.Cantidad < cantidadDespachada)
+                    {
+                        await transaction.RollbackAsync();
+
+                        return new OperacionResponse
+                        {
+                            Exito = false,
+                            Mensaje = $"No puedes establecer una cantidad menor a {cantidadDespachada}, porque esa cantidad ya fue despachada."
+                        };
+                    }
+
+                    
+                    // CALCULAR EXISTENCIAS DISPONIBLES
+                   
+
+                    decimal cantidadDisponibleAnterior =
+                        detalleBD.Cantidad - cantidadDespachada;
+
+                    decimal cantidadDisponibleNueva =
+                        detalle.Cantidad - cantidadDespachada;
+
+                    
+                    //CALCULAR DIFERENCIAS DE INVENTARIO
+                   
+
+                    decimal diferenciaCantidad =
+                        detalle.Cantidad - detalleBD.Cantidad;
+
+                    decimal importeAnterior =
+                        cantidadDisponibleAnterior * detalleBD.PrecioUnitario;
+
+                    decimal importeNuevo =
+                        cantidadDisponibleNueva * detalle.PrecioUnitario;
+
+                    decimal diferenciaImporte =
+                        importeNuevo - importeAnterior;
+
+                   
+                    // ACTUALIZAR INVENTARIO
+                   
+
+                    bool actualizadoDetalle = await AjustarInventarioEntrada(
+                        detalleBD.ProductoId,
+                        diferenciaCantidad,
+                        diferenciaImporte
+                    );
+
+                    if (!actualizadoDetalle)
+                    {
+                        await transaction.RollbackAsync();
+
+                        return new OperacionResponse
+                        {
+                            Exito = false,
+                            Mensaje = "No se pudo actualizar el inventario del detalle modificado."
+                        };
+                    }
+
+                    
+                    //ACTUALIZAR DATOS DEL DETALLE
+                  
+
+                    detalleBD.Cantidad = detalle.Cantidad;
+                    detalleBD.PrecioUnitario = detalle.PrecioUnitario;
+                    detalleBD.UbicacionId = detalle.UbicacionId;
+
+                    detalleBD.Usuario_modificacion_id = 1;
+                    detalleBD.Fecha_modificacion = DateTime.Now;
+                }
+
+                
+                // GUARDAR CAMBIOS
+                
+
+                await _context.SaveChangesAsync();
+
+                await transaction.CommitAsync();
+
+                return new OperacionResponse
+                {
+                    Exito = true,
+                    Mensaje = "La entrada se actualizó correctamente."
+                };
             }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync();
 
-
-
-
-
-            //Guardamos
-            await _context.SaveChangesAsync();
-
-            await transaction.CommitAsync();
-
-            return true;
+                return new OperacionResponse
+                {
+                    Exito = false,
+                    Mensaje = "Ocurrió un error al actualizar la entrada: " + ex.Message
+                };
+            }
         }
+
+
 
 
         //METODO DELETE DETALLES ENTRADA

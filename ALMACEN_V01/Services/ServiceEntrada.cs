@@ -1,4 +1,5 @@
-﻿using ALMACEN_V01.Models.Dto.Request.Entrada;
+﻿using ALMACEN_V01.Models;
+using ALMACEN_V01.Models.Dto.Request.Entrada;
 using ALMACEN_V01.Models.Dto.Response;
 using ALMACEN_V01.Models.Dto.Response.Entrada;
 using ALMACEN_V01.Models.Entities.Movimientos;
@@ -29,7 +30,7 @@ namespace ALMACEN_V01.Services
         }
 
         
-        public async Task SaveEntrada(EntradaRequest entradaRequest)
+        public async Task<OperacionResponse> SaveEntrada(EntradaRequest entradaRequest)
         {
 
            Entrada entrada= new Entrada()
@@ -63,11 +64,11 @@ namespace ALMACEN_V01.Services
                 
             }
 
-            await _repositoryEntrada.SaveEntrada(entrada);
+          return  await _repositoryEntrada.SaveEntrada(entrada);
         }
 
 
-        public async Task<bool> Update(EntradaRequest entradaRequest)
+        public async Task<OperacionResponse> Update(EntradaRequest entradaRequest)
         {
             return await _repositoryEntrada.UpdateEntrada(entradaRequest);
            

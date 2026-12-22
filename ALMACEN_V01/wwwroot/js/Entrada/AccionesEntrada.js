@@ -65,12 +65,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             "https://localhost:7242/Entrada/GetDropProveedor",
             "txtProveedor",
             "Ocurrió un error al mostrar los proveedores"
-        ),
-        FilterLoadDropDown(
-            "https://localhost:7242/Entrada/GetDropProveedor",
-            "filtroProveedor",
-            "Ocurrió un error al mostrar los proveedores"
         )
+        
     ]);
 
     if (idEntrada) {
@@ -253,35 +249,33 @@ function Save() {
 
 
 //CREATE
+
 async function Create(entrada) {
     try {
 
-        const respuesta = await fetch("https://localhost:7242/Entrada/Save",
-            {
-                method: 'POST',
-                headers:
-                {
-                        'Content-Type':'application/json'
-                },
+        const respuesta = await fetch("https://localhost:7242/Entrada/Save", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(entrada)
+        });
 
-                body: JSON.stringify(entrada)
-
-            })
+        const resultado = await respuesta.json();
 
         if (!respuesta.ok) {
-            const mensaje = await respuesta.text();
-            throw new Error(mensaje|| "Error al crear la entrada")
+            throw new Error(resultado.mensaje || "Ocurrió un error al guardar la entrada.");
         }
 
         Swal.fire({
             icon: 'success',
-            title: 'Guardado',
-            text: 'La entrada se guardó correctamente'
+            title: '¡Éxito!',
+            text: resultado.mensaje
         });
-    }
-    catch(error)
 
-    {
+    }
+    catch (error) {
+
         Swal.fire({
             icon: 'error',
             title: 'Error',

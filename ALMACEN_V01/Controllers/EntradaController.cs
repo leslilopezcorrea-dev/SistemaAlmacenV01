@@ -1,4 +1,5 @@
-﻿using ALMACEN_V01.Models.Dto.Request.Entrada;
+﻿using ALMACEN_V01.Models;
+using ALMACEN_V01.Models.Dto.Request.Entrada;
 using ALMACEN_V01.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -51,41 +52,55 @@ namespace ALMACEN_V01.Controllers
 
             if(!ModelState.IsValid)
             {
-                return BadRequest(ModelState);
+                return BadRequest(new OperacionResponse
+                {
+                    Exito = false,
+                    Mensaje = "Los datos enviados no son válidos."
+                });
 
             }
+            OperacionResponse resultado;
 
-           
+
             //Si viene una entrada con Id 0 entonces es un nuevo registro
             if (entradaRequest.Id == 0)
             {
-                await _serviceEntrada.SaveEntrada(entradaRequest);
-                Console.WriteLine("CREATE");
-                return Ok();
+                resultado= await _serviceEntrada.SaveEntrada(entradaRequest);
+                
             }
             //Si la entrada trae un Id, entonces ya existe ese registro, se va a editar
-            if(entradaRequest.Id!=0)
+            else
             {
-                if (!await _serviceEntrada.Update(entradaRequest))
-                {
-                    return BadRequest("Ocurrió un error al buscar la entrada");
-                }
+                resultado = await _serviceEntrada.Update(entradaRequest);
+            }
 
-                Console.WriteLine("UPDATE");
+
+            // Si la operación principal falló, devolvemos el mensaje
+            if (!resultado.Exito)
+            {
+                return BadRequest(resultado);
             }
 
             //Si la lista de IdEliminados no es null y trae algun Id Eliminamos
             if (entradaRequest.IdEliminados != null && entradaRequest.IdEliminados.Count>0)
             {
+                bool eliminado = await _serviceEntrada.DeleteDetalle(entradaRequest);
 
-                if (!await _serviceEntrada.DeleteDetalle(entradaRequest))
+
+
+                    if (!eliminado)
                 {
-                    return BadRequest("Ocurrió un error al buscar la entrada");
+                    return BadRequest(new OperacionResponse
+                    {
+                        Exito = false,
+                        Mensaje = "Ocurrió un error al eliminar el detalle de entrada."
+                    });
                 }
-                Console.WriteLine("DELETE");
+
+
             }
 
-            return Ok();
+            return Ok(resultado);
         }
 
 
