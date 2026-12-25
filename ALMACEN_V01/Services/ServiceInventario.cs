@@ -15,7 +15,7 @@ namespace ALMACEN_V01.Services
 
 
 
-
+        //llamamos a los metodos que estan en el repositorio
         public async Task<List<DtoInventario>>Get()
         {
             return await _repositoryInventario.GetInventario();

@@ -18,11 +18,14 @@ namespace ALMACEN_V01.Controllers
             return View();
         }
 
+        //Get
         [HttpGet]
         public async Task<IActionResult> Get()
         {
             return Json(await _serviceReceptor.Get());
         }
+
+        //Create
         [HttpPost]
         public async Task<IActionResult>Save([FromBody]ReceptorRequest receptor)
         {
@@ -34,6 +37,7 @@ namespace ALMACEN_V01.Controllers
             return Ok();
         }
 
+        //Update
         [HttpPost]
         public async Task<IActionResult> Update([FromBody] ReceptorRequest receptorRequest)
         {

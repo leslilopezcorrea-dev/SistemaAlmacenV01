@@ -361,3 +361,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+
+# Configuración local de desarrollo
+/ALMACEN_V01/appsettings.Development.json

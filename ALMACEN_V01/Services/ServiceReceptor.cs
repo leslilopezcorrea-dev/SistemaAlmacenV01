@@ -14,11 +14,13 @@ namespace ALMACEN_V01.Services
             _repositoryReceptor = repositoryReceptor;
         }
 
+        //llamamos al metodo que esta en el repositorio
        public async Task<List<DtoReceptor>> Get()
         {
             return await _repositoryReceptor.GetReceptor();
         }
 
+        //Creamos el objeto
         public async Task Save(ReceptorRequest receptorRequest)
         {
             Receptor receptor = new Receptor()
@@ -31,6 +33,8 @@ namespace ALMACEN_V01.Services
             };
             await _repositoryReceptor.SaveReceptor(receptor);
         }
+
+        //llamamos al metodo
 
         public async Task<bool> Update(ReceptorRequest receptorRequest)
         {

@@ -26,6 +26,7 @@ btnAgregar?.addEventListener("click", () => {
     MostrarModal("modalDetalleMaquina");
 });
 
+//BOTON GUARDAR
 btnGuardar?.addEventListener("click", () => {
 
     Save();
@@ -69,7 +70,7 @@ function Save() {
 }
 
 
-
+//METODO CREATE
 async function Create(maquina) {
     const form = document.querySelector('.ModalCrear');
 
@@ -94,12 +95,15 @@ async function Create(maquina) {
             const mensaje = await respuesta.text();
             throw new Error(mensaje || "Error al dar de alta la máquina");
         }
-        console.log(respuesta);
+       
         Swal.fire({
             icon: 'success',
             title: 'Guardado',
-            text: 'El centro se guardó correctamente'
+            text: 'La máquina se guardó correctamente'
         });
+
+        GetMaquina();
+
     } catch (error){
         Swal.fire({
             icon: 'error',
@@ -108,6 +112,8 @@ async function Create(maquina) {
         });
     }
 }
+
+//METODO UPDATE
 
 async function Update(maquina) {
 
@@ -134,12 +140,15 @@ async function Update(maquina) {
             const mensaje = await respuesta.text();
             throw new Error(mensaje || "Error al modificar");
         }
-        console.log(respuesta);
+      
         Swal.fire({
             icon: 'success',
             title: 'Guardado',
             text: 'Se modifico exitosamente'
         });
+
+        GetMaquina();
+
     } catch (error) {
         Swal.fire({
             icon: 'error',
@@ -148,24 +157,6 @@ async function Update(maquina) {
         });
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

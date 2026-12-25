@@ -17,6 +17,8 @@ namespace ALMACEN_V01.Controllers
             return View();
         }
 
+
+        //GET
         [HttpGet]
         public async Task<IActionResult>Get()
         {
@@ -24,21 +26,21 @@ namespace ALMACEN_V01.Controllers
         }
 
 
-
+        //GET KPIS
         [HttpGet]
         public async Task<IActionResult> GetKpis()
         {
             return Json(await _serviceInventario.GetKpis());
         }
 
-
+        //GET DETALLE PRODUCTO
         [HttpGet]
         public async Task<IActionResult> GetDetalleProducto(int ProductoId, int? UbicacionId)
         {
             return Json(await _serviceInventario.GetDetallesProducto(ProductoId, UbicacionId));
         }
 
-
+        //GET KARDEX
         [HttpGet]
         public async Task<IActionResult> GetKardex(int ProductoId, int? Mes, int? Anio, int? UbicacionId)
         {
@@ -54,6 +56,7 @@ namespace ALMACEN_V01.Controllers
             return Ok(anio);
         }
 
+        //GET ENTRADAS
         [HttpGet]
         public async Task<IActionResult> GetEntradas(int ProductoId, int UbicacionId)
         {
@@ -61,7 +64,7 @@ namespace ALMACEN_V01.Controllers
         }
 
 
-
+        //DROP
         [HttpGet]
         public async Task<IActionResult> GetDropUbicacion()
         {

@@ -17,6 +17,7 @@ namespace ALMACEN_V01.Repository
         }
 
 
+        //traemos los datos de la base
         public async Task<List<DtoUsuario>> GetUsuarios() 
         {
 
@@ -36,7 +37,7 @@ namespace ALMACEN_V01.Repository
 
         }
 
-
+        //guardamos usuario
         public  async Task SaveUsuario(Usuario usuario) 
         {
         
@@ -48,12 +49,8 @@ namespace ALMACEN_V01.Repository
 
 
 
-       
 
-
-
-
-
+        //Actualizamos usuario
         public async Task<bool> UpdateUsuario(int Id, UsuarioRequest usuarioRequest)
         {
 
@@ -79,6 +76,7 @@ namespace ALMACEN_V01.Repository
 
         }
 
+        //Cambiamos 
         public async Task< bool> Password(NuevaContraseñaRequest nuevaContraseñaRequest)
         {
 

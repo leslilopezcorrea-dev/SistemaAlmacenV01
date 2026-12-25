@@ -14,7 +14,7 @@ namespace ALMACEN_V01.Repository
             _context = context;
         }
 
-
+        //Traemos los datos de la base
         public async Task<List<DtoUbicacion>>GetUbicacion()
         {
             return await _context.Ubicacion.Select(u => new DtoUbicacion
@@ -28,6 +28,7 @@ namespace ALMACEN_V01.Repository
             }).ToListAsync();
         }
 
+        //Guardamos
         public async Task SaveUbicacion(Ubicacion ubicacion)
         {
             _context.Add(ubicacion);
@@ -35,7 +36,7 @@ namespace ALMACEN_V01.Repository
 
         }
 
-
+        //Guardamos cambios
         public async Task<bool> UpdateUbicacion(UbicacionRequest ubicacionRequest)
         {
             var UbicacionId= await _context.Ubicacion.FirstOrDefaultAsync(u=> u.Id== ubicacionRequest.Id);

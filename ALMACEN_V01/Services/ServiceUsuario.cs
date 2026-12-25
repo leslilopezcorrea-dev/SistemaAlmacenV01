@@ -18,12 +18,14 @@ namespace ALMACEN_V01.Services
             _repositoryrol = repositoryRol;
         }
 
-
+        //traemos los datos de la base de datos
         public async Task<List<DtoUsuario>> Get()
         {
           return await  _repositoryUsuario.GetUsuarios();
         }
 
+
+        //creamos el objeto
         public async Task<bool> Save(UsuarioRequest usuarioRequest)
         {
 
@@ -47,22 +49,14 @@ namespace ALMACEN_V01.Services
            await _repositoryUsuario.SaveUsuario(usuario);
             return true;
         }
-        
-
-        public async Task <List<DropDownDto>>GetDrownRol()
-        {
-            return await _repositoryrol.GetDropRol();    
-           
-        }
-
+  
+        //llamamos al metodo
         public async Task<bool> Update(int Id, UsuarioRequest usuarioRequest)
         {
-
-
-
           return  await  _repositoryUsuario.UpdateUsuario(Id, usuarioRequest);
         }
 
+        //llamamos al metodo
         public async Task<bool> UpdatePassword(NuevaContraseñaRequest nuevaContraseñaRequest)
         {
             if( nuevaContraseñaRequest.Password1 != nuevaContraseñaRequest.Password2)
@@ -74,5 +68,13 @@ namespace ALMACEN_V01.Services
             return true;    
         }
 
+
+
+        //Drops
+        public async Task<List<DropDownDto>> GetDrownRol()
+        {
+            return await _repositoryrol.GetDropRol();
+
+        }
     }
 }

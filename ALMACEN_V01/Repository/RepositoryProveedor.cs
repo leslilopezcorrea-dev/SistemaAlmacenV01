@@ -17,7 +17,7 @@ namespace ALMACEN_V01.Repository
         }
 
 
-
+        //Traemos los datos de la base de datos
         public async Task<List<DtoProveedor>> GetProveedor()
         {
            return await _context.Proveedor.Select(p => new DtoProveedor
@@ -32,13 +32,15 @@ namespace ALMACEN_V01.Repository
             }).ToListAsync();
         }
 
-
+        //Guardamos
         public async Task SaveProveedor(Proveedor proveedor)
         {
             _context.Proveedor.Add(proveedor);
             await _context.SaveChangesAsync();
 
         }
+
+        //Guardamos cambios
         public async Task<bool> UpdateProveedor(ProveedorRequest proveedorRequest)
         {
             var ProveedorId = await _context.Proveedor.FirstOrDefaultAsync(p=> p.Id == proveedorRequest.Id);

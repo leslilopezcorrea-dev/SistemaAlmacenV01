@@ -18,13 +18,14 @@ namespace ALMACEN_V01.Controllers
             return View();
         }
 
-
+        //GET 
         [HttpGet]
         public async Task<IActionResult> Get()
         {
             return Json(await _serviceCentroC.Get());   
         }
 
+        //UPDATE
         [HttpPost]
         public async Task<IActionResult> Update([FromBody] CentroCRequest centroCRequest)
         {
@@ -34,7 +35,7 @@ namespace ALMACEN_V01.Controllers
                 return BadRequest(ModelState);
             }
 
-
+            //si todo salio bien llamamos al metodo si no, ejecutamos el mensaje
             if(!await _serviceCentroC.Update(centroCRequest))
             {
                 return BadRequest("Ocurrio un error al editar el centro");
@@ -43,6 +44,7 @@ namespace ALMACEN_V01.Controllers
             
         }
 
+        //CREATE
         [HttpPost]
         public async Task<IActionResult> Save([FromBody] CentroCRequest centroCRequest)
         {

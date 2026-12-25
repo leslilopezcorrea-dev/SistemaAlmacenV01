@@ -139,9 +139,10 @@ namespace ALMACEN_V01.Repository
         }
 
 
-
+        //Metodo guardar salida
         public async Task<OperacionResponse> SaveSalida(Salida salida)
         {
+            //iniciamos transaccion
             await using var transaction =
                 await _context.Database.BeginTransactionAsync();
 
@@ -213,7 +214,7 @@ namespace ALMACEN_V01.Repository
 
             try
             {
-                // BUSCAR SALIDA Y SUS DETALLES
+                // Buscar salidas y sus detalles
                 var IdActualizar = await _context.Salida
                     .Include(s => s.DetalleSalidas)
                     .FirstOrDefaultAsync(s => s.Id == salidaRequest.Id);
@@ -229,7 +230,7 @@ namespace ALMACEN_V01.Repository
                     };
                 }
 
-                // DETECTAR CAMBIOS EN LA CABECERA
+                // Detectar cambios en la cabecera
                 bool cambiosSalida =
                     IdActualizar.Fecha != salidaRequest.Fecha ||
                     IdActualizar.ReceptorId != salidaRequest.ReceptorId ||
@@ -245,12 +246,12 @@ namespace ALMACEN_V01.Repository
                     IdActualizar.Fecha_modificacion = DateTime.Now;
                 }
 
-                // RECORRER LOS DETALLES RECIBIDOS
+                // Recorrer detalles recibidos
                 foreach (var detalle in salidaRequest.DetalleSalida)
                 {
-                    // ==========================================
-                    // 1. AGREGAR UN DETALLE NUEVO
-                    // ==========================================
+                  
+                    // Agregar un detalle nuevo
+                  
 
                     if (detalle.Id == 0)
                     {
@@ -356,9 +357,9 @@ namespace ALMACEN_V01.Repository
                         continue;
                     }
 
-                    // ==========================================
-                    // 2. EDITAR UN DETALLE EXISTENTE
-                    // ==========================================
+                 
+                    //  EDITAR UN DETALLE EXISTENTE
+                
 
                     var detalleBD = IdActualizar.DetalleSalidas
                         .FirstOrDefault(d => d.Id == detalle.Id);
@@ -399,9 +400,9 @@ namespace ALMACEN_V01.Repository
                         };
                     }
 
-                    // ==========================================
-                    // 3. SI AUMENTA LA CANTIDAD
-                    // ==========================================
+             
+                    // SI AUMENTA LA CANTIDAD
+              
 
                     if (detalle.Cantidad > detalleBD.Cantidad)
                     {
@@ -474,9 +475,9 @@ namespace ALMACEN_V01.Repository
                         inventario.UsuarioActualizacionId = 1;
                     }
 
-                    // ==========================================
-                    // 4. SI DISMINUYE LA CANTIDAD
-                    // ==========================================
+                  
+                    // SI DISMINUYE LA CANTIDAD
+                 
 
                     if (detalle.Cantidad < detalleBD.Cantidad)
                     {
@@ -508,9 +509,9 @@ namespace ALMACEN_V01.Repository
                         inventario.UsuarioActualizacionId = 1;
                     }
 
-                    // ==========================================
-                    // 5. ACTUALIZAR DATOS DEL DETALLE
-                    // ==========================================
+                   
+                    // ACTUALIZAR DATOS DEL DETALLE
+                    
 
                     detalleBD.Cantidad = detalle.Cantidad;
                     detalleBD.UbicacionId = detalle.UbicacionId;
@@ -521,10 +522,10 @@ namespace ALMACEN_V01.Repository
                     detalleBD.Fecha_modificacion = DateTime.Now;
                 }
 
-                // GUARDAR CAMBIOS
+                // guardar cambios
                 await _context.SaveChangesAsync();
 
-                // CONFIRMAR TRANSACCIÓN
+                // Confirmar transaccion
                 await transaction.CommitAsync();
 
                 return new OperacionResponse
@@ -547,14 +548,16 @@ namespace ALMACEN_V01.Repository
 
         //METODO DELETE DETALLES
 
-        // ELIMINAR DETALLES DE UNA SALIDA
-        public async Task<bool> DeleteDetalle(SalidaRequest salidaRequest)
+        //Eliminar detalles de una salida
+
+        public async Task<OperacionResponse> DeleteDetalle(SalidaRequest salidaRequest)
         {
             await using var transaction =
                 await _context.Database.BeginTransactionAsync();
 
             try
             {
+                // BUuscar salidas y sus detalles
                 var salida = await _context.Salida
                     .Include(s => s.DetalleSalidas)
                     .FirstOrDefaultAsync(s => s.Id == salidaRequest.Id);
@@ -562,10 +565,27 @@ namespace ALMACEN_V01.Repository
                 if (salida == null)
                 {
                     await transaction.RollbackAsync();
-                    return false;
+
+                    return new OperacionResponse
+                    {
+                        Exito = false,
+                        Mensaje = "No se encontró la salida relacionada con los detalles."
+                    };
                 }
 
-                // Evitamos procesar dos veces un mismo ID
+                if (salidaRequest.IdEliminados == null ||
+                    !salidaRequest.IdEliminados.Any())
+                {
+                    await transaction.RollbackAsync();
+
+                    return new OperacionResponse
+                    {
+                        Exito = false,
+                        Mensaje = "No se recibieron detalles para eliminar."
+                    };
+                }
+
+                // Recorrer detalles eliminados
                 foreach (var idDetalle in salidaRequest.IdEliminados.Distinct())
                 {
                     var detalleBD = salida.DetalleSalidas
@@ -574,10 +594,15 @@ namespace ALMACEN_V01.Repository
                     if (detalleBD == null)
                     {
                         await transaction.RollbackAsync();
-                        return false;
+
+                        return new OperacionResponse
+                        {
+                            Exito = false,
+                            Mensaje = "No se encontró uno de los detalles que deseas eliminar."
+                        };
                     }
 
-                    // Buscamos el inventario del producto
+                    // Buscar inventario
                     var inventario = await _context.Inventario
                         .FirstOrDefaultAsync(i =>
                             i.ProductoId == detalleBD.ProductoId);
@@ -585,10 +610,15 @@ namespace ALMACEN_V01.Repository
                     if (inventario == null)
                     {
                         await transaction.RollbackAsync();
-                        return false;
+
+                        return new OperacionResponse
+                        {
+                            Exito = false,
+                            Mensaje = "No se encontró el inventario del producto relacionado."
+                        };
                     }
 
-                    // Devolvemos cantidad e importe
+                    // devolver cantidad e importe
                     inventario.Cantidad += detalleBD.Cantidad;
 
                     inventario.Importe +=
@@ -597,34 +627,45 @@ namespace ALMACEN_V01.Repository
                     inventario.FechaActualizacion = DateTime.Now;
                     inventario.UsuarioActualizacionId = 1;
 
-                    // Eliminamos el detalle
+                    // Eliminar detalles
                     _context.DetalleSalida.Remove(detalleBD);
                 }
 
                 await _context.SaveChangesAsync();
+
                 await transaction.CommitAsync();
 
-                return true;
+                return new OperacionResponse
+                {
+                    Exito = true,
+                    Mensaje = "Los detalles de salida se eliminaron correctamente."
+                };
             }
-            catch
+            catch (Exception ex)
             {
                 await transaction.RollbackAsync();
-                throw;
+
+                return new OperacionResponse
+                {
+                    Exito = false,
+                    Mensaje = "Ocurrió un error al eliminar los detalles de salida: " + ex.Message
+                };
             }
         }
 
 
-
         //METODO DELETE ENTRADA Y SUS DETALLES
 
-        // ELIMINAR SALIDA COMPLETA
-        public async Task<bool> DeleteSalida(int id)
+        // ELIMINAR SALIDA COMPLETA Y SUS DETALLES
+
+        public async Task<OperacionResponse> DeleteSalida(int id)
         {
             await using var transaction =
                 await _context.Database.BeginTransactionAsync();
 
             try
             {
+                // Buscar salida y sus detalles
                 var salida = await _context.Salida
                     .Include(s => s.DetalleSalidas)
                     .FirstOrDefaultAsync(s => s.Id == id);
@@ -632,10 +673,15 @@ namespace ALMACEN_V01.Repository
                 if (salida == null)
                 {
                     await transaction.RollbackAsync();
-                    return false;
+
+                    return new OperacionResponse
+                    {
+                        Exito = false,
+                        Mensaje = "No se encontró la salida que deseas eliminar."
+                    };
                 }
 
-                // Recorremos todos los detalles de la salida
+                // Recorrer detalles
                 foreach (var detalle in salida.DetalleSalidas)
                 {
                     var inventario = await _context.Inventario
@@ -645,10 +691,15 @@ namespace ALMACEN_V01.Repository
                     if (inventario == null)
                     {
                         await transaction.RollbackAsync();
-                        return false;
+
+                        return new OperacionResponse
+                        {
+                            Exito = false,
+                            Mensaje = $"No se encontró el inventario del producto con ID {detalle.ProductoId}."
+                        };
                     }
 
-                    // Devolvemos cantidad e importe
+                    //Devolver cantidad e importe
                     inventario.Cantidad += detalle.Cantidad;
 
                     inventario.Importe +=
@@ -658,33 +709,38 @@ namespace ALMACEN_V01.Repository
                     inventario.UsuarioActualizacionId = 1;
                 }
 
-                // Eliminamos la salida y sus detalles
-                // (si la relación no tiene eliminación en cascada,
-                // elimina explícitamente sus detalles).
+                // Eliminar salidas y sus detalles
                 _context.Salida.Remove(salida);
 
                 await _context.SaveChangesAsync();
+
                 await transaction.CommitAsync();
 
-                return true;
+                return new OperacionResponse
+                {
+                    Exito = true,
+                    Mensaje = "La salida se eliminó correctamente."
+                };
             }
-            catch
+            catch (Exception ex)
             {
                 await transaction.RollbackAsync();
-                throw;
+
+                return new OperacionResponse
+                {
+                    Exito = false,
+                    Mensaje = "Ocurrió un error al eliminar la salida: " + ex.Message
+                };
             }
         }
 
 
 
-
-
-
-
+        //Drops
 
         public async Task<List<DropDownDto>>GetDropReceptor()
         {
-            return await _context.Receptor.Select(p => new DropDownDto
+            return await _context.Receptor.Where(a=>a.Activo!=false).Select(p => new DropDownDto
             {
                
                 Text=p.Nombre,
@@ -695,7 +751,7 @@ namespace ALMACEN_V01.Repository
 
         public async Task<List<DropDownDto>> GetDropMaquina()
         {
-            return await _context.Maquina.Select(m => new DropDownDto
+            return await _context.Maquina.Where(a=>a.Activa!=false).Select(m => new DropDownDto
             {
 
                 Text =$"{m.Modelo}-{m.NoEconomico}" ,
@@ -706,7 +762,7 @@ namespace ALMACEN_V01.Repository
 
         public async Task<List<DropDownDto>> GetDropCentro()
         {
-            return await _context.CentroDeCosto.Select(c => new DropDownDto
+            return await _context.CentroDeCosto.Where(a=>a.Activo!=false).Select(c => new DropDownDto
             {
 
                 Text =c.Nombre,
@@ -715,22 +771,12 @@ namespace ALMACEN_V01.Repository
             }).ToListAsync();
         }
 
-        /*public async Task<List<DropDownDto>> GetDropUbicacion()
-        {
-            return await _context.Ubicacion.Select(u => new DropDownDto
-            {
-
-                Text = $"{u.Nivel}-{u.Estante}",
-                Value = u.Id.ToString(),
-
-            }).ToListAsync();
-        }*/
-
+   
 
 
         public async Task<List<DropDownDto>> GetDropProducto()
         {
-            return await _context.Producto.Select(p => new DropDownDto
+            return await _context.Producto.Where(a=>a.Activo!=false).Select(p => new DropDownDto
             {
 
                 Text = p.Nombre,

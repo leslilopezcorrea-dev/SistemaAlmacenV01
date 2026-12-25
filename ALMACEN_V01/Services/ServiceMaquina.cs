@@ -14,11 +14,13 @@ namespace ALMACEN_V01.Services
             _repositoryMaquina = repositoryMaquina;
         }
 
+        //llamamos al metodo que esta en el repositorio
         public async Task<List<DtoMaquina>>Get()
         {
             return await _repositoryMaquina.GetMaquina();
         }
 
+        //creamos el objeto
         public async Task Save(MaquinaRequest maquinaRequest)
         {
             Maquina maquina = new Maquina()
@@ -34,6 +36,7 @@ namespace ALMACEN_V01.Services
             await _repositoryMaquina.SaveMaquina(maquina);  
         }
 
+        //llamamos al metodo update
         public async Task<bool> Update(MaquinaRequest maquinaRequest)
         {
             return await _repositoryMaquina.UpdateMaquina(maquinaRequest);

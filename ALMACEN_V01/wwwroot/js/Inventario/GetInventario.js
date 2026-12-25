@@ -50,7 +50,8 @@ async function GetInventario() {
         tabla = new DataTable("#table", {
             data: data,
             language: {
-                url: "https://cdn.datatables.net/plug-ins/2.3.2/i18n/es-MX.json"
+                url: "https://cdn.datatables.net/plug-ins/2.3.2/i18n/es-MX.json",
+                info: "Mostrando _START_ a _END_ de _TOTAL_ productos",
             },
             columns: [
                 { data: "id", visible: false },
@@ -77,6 +78,10 @@ async function GetInventario() {
             columnDefs: [
                 {
                     targets: "_all",
+                    className: "text-start"
+                },
+                {
+                    targets: 5,
                     className: "text-center"
                 }
             ],
@@ -134,7 +139,7 @@ document.addEventListener("click", function (e) {
 });
 
 
-//ACTUALIZAMOS DATATBALE
+//ACTUALIZAMOS DATATBALE DEPENDIENDO DE LA KPI QUE SELECCIONEMOS
 function FiltrarInventario(tipo) {
 
     let datosFiltrados = inventarioOriginal;

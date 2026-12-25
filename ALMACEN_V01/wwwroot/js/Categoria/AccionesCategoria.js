@@ -31,7 +31,7 @@ table.addEventListener("click", (e) => {
         const fila = btnEditar.closest("tr");
 
         categoria = tabla.row(fila).data();
-
+        //Lo usamos para cambiar el texto del encabezado del modal, dependiendo de que botón se selecciono Crear o Editar
         modalCategoria.classList.remove('was-validated');
         modalCategoria.classList.remove('ModalCrear');
         tituloModal.textContent = '';
@@ -52,12 +52,6 @@ table.addEventListener("click", (e) => {
 
 
 
-
-
-
-
-
-
 //EVENTOS
 
 BtnAgregar?.addEventListener("click", () => {
@@ -72,7 +66,7 @@ BtnAgregar?.addEventListener("click", () => {
 
 BtnGuardar?.addEventListener("click", () => {
     SaveCategoria();
-    console.log("Entramos");
+    
 });
 
 
@@ -130,12 +124,14 @@ async function CreateCategoria(categoria) {
 
         }
 
-        console.log(respuesta); 
+ 
         Swal.fire({
             icon: 'success',
             title: 'Guardado',
             text: 'La categoria se guardó correctamente'
         });
+
+        GetCategoria();
     } catch (error) {
         Swal.fire({
             icon: 'error',
@@ -183,7 +179,7 @@ async function UpdateCategoria(Categoria) {
             text: 'Se guardaron los cambios correctamente'
         });
       
-
+        GetCategoria();
     } catch (error) {
         Swal.fire({
             icon: 'error',

@@ -16,6 +16,7 @@ namespace ALMACEN_V01.Repository
         }
 
 
+        //consultamos en la base
         public async Task<List<DtoCentroC>> GetCentroC()
         {
             return await _context.CentroDeCosto.Select(c => new DtoCentroC
@@ -30,6 +31,7 @@ namespace ALMACEN_V01.Repository
         }
 
 
+        //Guardamos
         public async Task SaveCentro(CentroDeCosto centroDeCosto)
         {
            _context.CentroDeCosto.Add(centroDeCosto);
@@ -38,16 +40,7 @@ namespace ALMACEN_V01.Repository
         }
 
 
-
-
-
-
-
-
-
-
-
-
+        //Actualizamos
         public async Task<bool> UpdateCentro(CentroCRequest centroCRequest)
         {
             var CentroId=  await _context.CentroDeCosto.FirstOrDefaultAsync(c=> c.Id== centroCRequest.Id);

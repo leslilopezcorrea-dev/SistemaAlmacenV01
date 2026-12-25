@@ -16,7 +16,7 @@ namespace ALMACEN_V01.Repository
         }
 
 
-
+        //traemos los datos de la base de datos
         public async Task<List<DtoMaquina>> GetMaquina()
         {
             return await _context.Maquina.Select(m=> new DtoMaquina
@@ -33,12 +33,14 @@ namespace ALMACEN_V01.Repository
         }
 
 
+        //Guardamos 
         public async Task SaveMaquina(Maquina maquina)
         {
             _context.Add(maquina);
             await _context.SaveChangesAsync();
         }
 
+        //Guardamos cambios
         public async Task<bool> UpdateMaquina(MaquinaRequest maquinaRequest)
         {
             var MaquinaId= await _context.Maquina.FirstOrDefaultAsync(m=> m.Id==maquinaRequest.Id);

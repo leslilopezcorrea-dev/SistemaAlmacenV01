@@ -105,13 +105,13 @@ async function Create(centro) {
             throw new Error(mensaje || "Error al crear el centro de costo");
             }
 
-        console.log(respuesta);
+        
         Swal.fire({
             icon: 'success',
             title: 'Guardado',
             text: 'El centro se guardó correctamente'
         });
-
+        GetCentroC();
 
     } catch(error)
     {
@@ -149,14 +149,14 @@ async function Update(centro) {
             throw new Error(mensaje || "Error al modificar");
         }
 
-        console.log(respuesta);
+        
         Swal.fire({
             icon: 'success',
             title: 'Guardado',
             text: 'El centro se modifico correctamente'
         });
 
-
+        GetCentroC();
     } catch (error) {
         Swal.fire({
             icon: 'error',

@@ -24,7 +24,7 @@ namespace ALMACEN_V01.Controllers
             return View();
         }
 
-
+        //Get pasamos por parametro los datos que el usuario mando
         [HttpGet]
         public async Task<IActionResult>Get(DateTime? fechaInicial,DateTime? fechaFinal,int? proveedorId)
         {
@@ -37,7 +37,6 @@ namespace ALMACEN_V01.Controllers
 
         //Obtenemos la entrada completa y sus detalles para Editar
         [HttpGet("GetEntrada/{id}")]
-
         public async Task<IActionResult> GetEntrada(int id)
         {
             return Json(await _serviceEntrada.GetEntradaDetalle(id));
@@ -59,6 +58,7 @@ namespace ALMACEN_V01.Controllers
                 });
 
             }
+            //Variable para guardar el resultado e imprimir un mensaje personalizado
             OperacionResponse resultado;
 
 
@@ -84,18 +84,12 @@ namespace ALMACEN_V01.Controllers
             //Si la lista de IdEliminados no es null y trae algun Id Eliminamos
             if (entradaRequest.IdEliminados != null && entradaRequest.IdEliminados.Count>0)
             {
-                bool eliminado = await _serviceEntrada.DeleteDetalle(entradaRequest);
+                var eliminado = await _serviceEntrada.DeleteDetalle(entradaRequest);
 
-
-
-                    if (!eliminado)
-                {
-                    return BadRequest(new OperacionResponse
-                    {
-                        Exito = false,
-                        Mensaje = "Ocurrió un error al eliminar el detalle de entrada."
-                    });
-                }
+                     if (!eliminado.Exito)
+                     {
+                    return BadRequest(eliminado);
+                     }
 
 
             }
@@ -108,11 +102,11 @@ namespace ALMACEN_V01.Controllers
         [HttpPost]
         public async Task<IActionResult> DeleteEntrada(int id)
         {
-            if (! await _serviceEntrada.DeleteE(id))
-            {
-                return BadRequest("Ocurrio un error al buscar la entrada a eliminar");
-            }
-            return Ok();
+            var resultado = await _serviceEntrada.DeleteE(id);
+            if (!resultado.Exito)
+                return BadRequest(resultado);
+
+            return Ok(resultado);
         }
 
 
@@ -121,7 +115,6 @@ namespace ALMACEN_V01.Controllers
 
      
         //DROPS
-
         [HttpGet]
         public async Task<IActionResult>GetDropProveedor()
         {

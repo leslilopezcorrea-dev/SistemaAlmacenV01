@@ -15,14 +15,14 @@ namespace ALMACEN_V01.Services
             _repositoryProveedor = repositoryProveedor;
         }
 
-
+        //llamamos al metodo que esta en el repositorio
         public async Task<List<DtoProveedor>> Get()
         {
         return  await  _repositoryProveedor.GetProveedor();
         }
 
 
-
+        //Creamos el objeto
         public async Task Save(ProveedorRequest proveedorRequest)
         {
             Proveedor proveedor = new Proveedor()
@@ -38,6 +38,7 @@ namespace ALMACEN_V01.Services
            await _repositoryProveedor.SaveProveedor(proveedor);
         }
 
+        //llamamos al metodo 
         public async Task<bool> Update(ProveedorRequest proveedorRequest)
         {
          return await _repositoryProveedor.UpdateProveedor(proveedorRequest);

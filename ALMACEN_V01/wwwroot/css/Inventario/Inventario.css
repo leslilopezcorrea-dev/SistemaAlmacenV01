@@ -198,7 +198,24 @@ body {
             border-color: #CED8D1 !important;
             color: var(--inventario-verde-oscuro) !important;
         }
+    /* Paginación */
 
+    .dt-container .dt-paging .page-link {
+        color: #17613D !important;
+        border-color: #DEE5E1  !important;
+        font-size: 12px;
+    }
+
+    .dt-container .dt-paging .page-item.active .page-link {
+        background: #17613D !important;
+        border-color: #17613D !important;
+        color: #fff !important;
+    }
+
+    .dt-container .dt-paging .page-link:hover {
+        background: #EAF2ED !important;
+        color: #104A2D !important;
+    }
 /* Responsive */
 @media (max-width: 767.98px) {
 
@@ -482,24 +499,41 @@ body {
     color: #C33D4B !important;
 }
 
-.kpi-footer {
+.kpi-footer-registrados, .kpi-footer-pocas, .kpi-footer-minimas, .kpi-footer-total {
     min-height: 38px;
     padding: 9px 13px;
-    background: #FCFDFC;
+   
     border-top: 1px solid #EDF1EE;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 5px;
     font-size: 10px;
-    color: #77847B;
+    color: #26352D;
 }
 
-    .kpi-footer span:last-child {
-        color: var(--inventario-verde);
-        font-weight: 700;
-        white-space: nowrap;
-    }
+.kpi-footer-registrados {
+    background: #f2f7f2;
+}
+
+.kpi-footer-total {
+    background: #eff6ff;
+}
+
+.kpi-footer-minimas {
+    background: #fff1f2;
+}
+.kpi-footer-pocas {
+    background: #fffbeb;
+}
+
+
+
+.kpi-footer span:last-child {
+    color: #26352D;
+    font-weight: 700;
+    white-space: nowrap;
+}
 
 .inventario-kpi[data-filter="bajo"] .kpi-footer span:last-child {
     color: #B47A16;
@@ -598,15 +632,23 @@ body {
         color: #FFFFFF;
     }
 
-/* Botón limpiar */
-.btn-limpiar-inventario {
-    background: #FFFFFF;
-    border: 1px solid #DEE5E1;
-    color: #526158;
-    border-radius: 7px;
-    font-size: 0.8rem;
-    padding: 7px 13px;
-}
+    .btnEntradas:hover {
+        background: #104A2D;
+        border-color: #104A2D;
+        color: #FFFFFF;
+    }
+
+
+
+    /* Botón limpiar */
+    .btn-limpiar-inventario {
+        background: #FFFFFF;
+        border: 1px solid #DEE5E1;
+        color: #526158;
+        border-radius: 7px;
+        font-size: 0.8rem;
+        padding: 7px 13px;
+    }
 
     .btn-limpiar-inventario:hover {
         background: #EEF3F0;

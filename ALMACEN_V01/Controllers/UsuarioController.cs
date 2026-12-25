@@ -24,6 +24,7 @@ namespace ALMACEN_V01.Controllers
         }
 
 
+        //Get
         [HttpGet]
         public async Task<IActionResult> Get() 
         {
@@ -32,6 +33,7 @@ namespace ALMACEN_V01.Controllers
         
         }
 
+        //Create
         [HttpPost]
         public async Task<IActionResult>Save([FromBody]UsuarioRequest usuarioRequest)
         {
@@ -54,17 +56,7 @@ namespace ALMACEN_V01.Controllers
 
 
 
-
-        [HttpGet]
-        public async Task<IActionResult> GetDropRoles()
-        {
-            return Json(await _serviceUsuario.GetDrownRol());
-        }
-
-
-
-
-
+        //Update
         [HttpPost]
         public async Task< IActionResult> UpdateUsuario(int Id, [FromBody]  UsuarioRequest usuarioRequest)
         {
@@ -79,6 +71,7 @@ namespace ALMACEN_V01.Controllers
 
            var UsuarioUpdate= await _serviceUsuario.Update(Id, usuarioRequest);
 
+            //si algo sale mal ejecutamos el mensaje
             if(!UsuarioUpdate)
             {
                 return BadRequest("Ocurrio un error al buscar el usuario, verifique si existe");
@@ -89,7 +82,7 @@ namespace ALMACEN_V01.Controllers
 
 
 
-
+        //Update password
         [HttpPost]
         public async Task< IActionResult> UpdatePassword([FromBody]NuevaContraseñaRequest nuevaContraseñaRequest)
         {
@@ -98,9 +91,7 @@ namespace ALMACEN_V01.Controllers
                 return BadRequest(ModelState);
             }
 
-
-
-           
+           //si todo sale bien ejecutamos el metodo, si no ejecutamos el mensaje
             if(!await _serviceUsuario.UpdatePassword(nuevaContraseñaRequest))
             {
                 return BadRequest("Las contraseñas no coinciden");
@@ -112,6 +103,18 @@ namespace ALMACEN_V01.Controllers
             
                
         }
+
+
+
+        //Drops
+        [HttpGet]
+        public async Task<IActionResult> GetDropRoles()
+        {
+            return Json(await _serviceUsuario.GetDrownRol());
+        }
+
+
+
 
 
 

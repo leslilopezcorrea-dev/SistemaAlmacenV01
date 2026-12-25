@@ -15,7 +15,7 @@ namespace ALMACEN_V01.Repository
             _context = context;
         }
 
-
+        //traemos los datos de la base
         public async Task<List<DtoReceptor>> GetReceptor()
         {
             return await _context.Receptor.Select(r => new DtoReceptor
@@ -28,13 +28,14 @@ namespace ALMACEN_V01.Repository
             }).ToListAsync();
         }
 
-
+        //Guardamos
         public async Task SaveReceptor(Receptor receptor)
         {
             _context.Receptor.Add(receptor);
             await _context.SaveChangesAsync();
         }
 
+        //Guardamos cambios 
         public async Task<bool> UpdateReceptor(ReceptorRequest receptorRequest)
         {
             var ReceptorId = await _context.Receptor.FirstOrDefaultAsync(r => r.Id == receptorRequest.Id);

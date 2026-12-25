@@ -20,12 +20,14 @@ namespace ALMACEN_V01.Controllers
             return View();
         }
 
+        //Get
         [HttpGet]
         public async Task<IActionResult>Get()
         {
             return Json(await _serviceeProducto.Get());
         }
 
+        //Create
         [HttpPost]
         public async Task<IActionResult> Save([FromBody]ProductoRequest productoRequest)
         {
@@ -38,7 +40,7 @@ namespace ALMACEN_V01.Controllers
             return Ok();
         }
 
-
+        //Update
         [HttpPost]
         public async Task<IActionResult>Update([FromBody]ProductoRequest productoRequest)
         {
@@ -48,7 +50,7 @@ namespace ALMACEN_V01.Controllers
                 return BadRequest(ModelState);
             
             }
-
+            //si todo sale bien ejecutamos el metodo si no, ejecutamos el mensaje
             if (!await _serviceeProducto.Update(productoRequest))
             {
                 return BadRequest("Error al buscar el producto a modificar");

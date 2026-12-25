@@ -9,6 +9,7 @@ namespace ALMACEN_V01.Repository
 {
     public class RepositoryCategoria
     {
+
         private readonly AlmacenSistemaContext _context;
 
         public RepositoryCategoria(AlmacenSistemaContext context)
@@ -16,6 +17,7 @@ namespace ALMACEN_V01.Repository
             _context = context;
         }
 
+        //hacemos la consulta a la base de datos
         public async Task< List<DtoCategoria>> GetCategorias()
         {
 
@@ -32,12 +34,15 @@ namespace ALMACEN_V01.Repository
 
         }
 
+        //Guardamos
         public async Task SaveCategoria(Categoria categoria)
         {
            _context.Categoria.Add(categoria);
             await _context.SaveChangesAsync();  
         }
 
+
+        //Actualizamos
         public async Task<bool> UpdateCategoria(CategoriaRequest categoriaRequest)
         {
             var Categoria= await _context.Categoria.FirstOrDefaultAsync(c=> c.Id==categoriaRequest.Id);
@@ -64,9 +69,11 @@ namespace ALMACEN_V01.Repository
         }
 
 
+        //Drop para llenar selects
         public async Task<List<DropDownDto>>GetDropCategoria()
         {
-            return await _context.Categoria.Select(c => new DropDownDto
+            return await _context.Categoria.Where(a=>a.Activa!=false)
+                .Select(c => new DropDownDto
             {
                 Value = c.Id.ToString(),
                 Text = c.Nombre

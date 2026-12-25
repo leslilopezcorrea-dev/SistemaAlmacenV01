@@ -19,6 +19,8 @@ namespace ALMACEN_V01.Repository
 
         }
 
+
+        //traemos los datos de la Base de datos
         public async Task<List<DtoInventario>>GetInventario()
         {
             return await _context.Inventario.Select(i=> new DtoInventario
@@ -31,75 +33,7 @@ namespace ALMACEN_V01.Repository
             }).ToListAsync();
         }
 
-
-
-
-        public void RestarStock(DetalleSalida detalleSalida, InventarioStock inventario)
-        {
-
-         //Restamos la cantidad al inventario
-            inventario.Cantidad -= detalleSalida.Cantidad;
-
-
-            //Restamos tambien el total que importa el detalle salida
-            inventario.Importe -=
-                detalleSalida.Cantidad * detalleSalida.PrecioUnitario;
-
-            inventario.FechaActualizacion = DateTime.Now;
-            inventario.UsuarioActualizacionId = 1;
-
-            
-
-        }
-
-
-
-        public async Task SumarStock(DetalleEntrada detalleEntrada)
-        {
-            //Buscamos el producto para ver si existe en inventario
-            var inventario = await _context.Inventario
-            .FirstOrDefaultAsync(i => i.ProductoId == detalleEntrada.ProductoId);
-
-            //Si no existe lo agregamos a inventario
-                if (inventario == null)
-            {
-               
-
-                InventarioStock stock= new InventarioStock()
-                {
-                    
-
-                    ProductoId= detalleEntrada.ProductoId,
-                    Cantidad= detalleEntrada.Cantidad,
-                    Importe= detalleEntrada.Cantidad* detalleEntrada.PrecioUnitario,
-                    FechaActualizacion=DateTime.Now,
-                    UsuarioActualizacionId=1,
-                   
-
-                };
-
-                _context.Inventario.Add(stock);
-
-                return;
-
-            }
-
-
-
-
-            // Si ya existe inventario acumulamos
-            inventario.Cantidad += detalleEntrada.Cantidad;
-
-            inventario.Importe +=
-                detalleEntrada.Cantidad * detalleEntrada.PrecioUnitario;
-
-            inventario.FechaActualizacion = DateTime.Now;
-            inventario.UsuarioActualizacionId = 1;
-
-          
-        }
-
-
+        //traemos los datos que colocamos en las kpis
         public async Task<DtoInventarioKpis> GetInventarioKpis()
         {
             return await _context.Inventario
@@ -120,7 +54,7 @@ namespace ALMACEN_V01.Repository
         }
 
 
-
+        //traemos los datos para llenar un modal por ubicacion.
         public async Task<List<DtoExistenciaUbicacion>> GetInventarioDetalles(int productoId,int? ubicacionId)
         {
             // Obtener detalles de entrada
@@ -202,6 +136,7 @@ namespace ALMACEN_V01.Repository
         }
 
 
+        //Calculamos el año inicial
         public async Task<int> GetAnioInicialKardex(int productoId)
         {
             var primeraEntrada = await _context.DetalleEntrada
@@ -226,7 +161,7 @@ namespace ALMACEN_V01.Repository
         }
 
 
-
+        //Traemos los datos para llenar el modal Kardex
         public async Task<DtoKardexResultado> GetKardex(int productoId,int? mes,int? anio,int? ubicacionId)
         {
             // Obtener la última entrada
@@ -374,7 +309,7 @@ namespace ALMACEN_V01.Repository
             };
         }
 
-
+        //Ultimo modal donde se hace un resumen de las entradas de x producto
         public async Task<List<DtoDetalleEntradas>> GetDetalleEntradas(int productoId, int ubicacionId)
         {
             // Obtener las salidas agrupadas por DetalleEntradaId
@@ -433,11 +368,78 @@ namespace ALMACEN_V01.Repository
         }
 
 
+        //Metodos auxiliares
+        public void RestarStock(DetalleSalida detalleSalida, InventarioStock inventario)
+        {
+
+            //Restamos la cantidad al inventario
+            inventario.Cantidad -= detalleSalida.Cantidad;
 
 
+            //Restamos tambien el total que importa el detalle salida
+            inventario.Importe -=
+                detalleSalida.Cantidad * detalleSalida.PrecioUnitario;
+
+            inventario.FechaActualizacion = DateTime.Now;
+            inventario.UsuarioActualizacionId = 1;
+
+
+
+        }
+
+
+
+        public async Task SumarStock(DetalleEntrada detalleEntrada)
+        {
+            //Buscamos el producto para ver si existe en inventario
+            var inventario = await _context.Inventario
+            .FirstOrDefaultAsync(i => i.ProductoId == detalleEntrada.ProductoId);
+
+            //Si no existe lo agregamos a inventario
+            if (inventario == null)
+            {
+
+
+                InventarioStock stock = new InventarioStock()
+                {
+
+
+                    ProductoId = detalleEntrada.ProductoId,
+                    Cantidad = detalleEntrada.Cantidad,
+                    Importe = detalleEntrada.Cantidad * detalleEntrada.PrecioUnitario,
+                    FechaActualizacion = DateTime.Now,
+                    UsuarioActualizacionId = 1,
+
+
+                };
+
+                _context.Inventario.Add(stock);
+
+                return;
+
+            }
+
+
+
+
+            // Si ya existe inventario acumulamos
+            inventario.Cantidad += detalleEntrada.Cantidad;
+
+            inventario.Importe +=
+                detalleEntrada.Cantidad * detalleEntrada.PrecioUnitario;
+
+            inventario.FechaActualizacion = DateTime.Now;
+            inventario.UsuarioActualizacionId = 1;
+
+
+        }
+
+
+
+        //Drop
         public async Task<List<DropDownDto>> GetUbicacion()
         {
-            return await _context.Ubicacion.Select(u => new DropDownDto
+            return await _context.Ubicacion.Where(a=>a.Activa!=false).Select(u => new DropDownDto
             {
                 Text = $"{u.Nivel}-{u.Estante}",
                 Value = u.Id.ToString(),

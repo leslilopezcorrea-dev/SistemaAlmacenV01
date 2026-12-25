@@ -385,6 +385,24 @@
             box-shadow: 0 0 0 .15rem rgba(23, 97, 61, .10) !important;
         }
 
+/* Paginación */
+
+.dt-container .dt-paging .page-link {
+    color: #17613D !important;
+    border-color: #DEE5E1 !important;
+    font-size: 12px;
+}
+
+.dt-container .dt-paging .page-item.active .page-link {
+    background: #17613D !important;
+    border-color: #17613D !important;
+    color: #fff !important;
+}
+
+.dt-container .dt-paging .page-link:hover {
+    background: #EAF2ED !important;
+    color: #104A2D !important;
+}
 
 /* ==========================================
    BUSCADOR

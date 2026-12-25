@@ -1,8 +1,9 @@
 ﻿document.addEventListener("DOMContentLoaded", () => {
-    GetProveedor();
+    GetProducto();
 });
+
 let tabla;
-function GetProveedor() {
+function GetProducto() {
     fetch("https://localhost:7242/Producto/Get")
         .then(response => {
             if (!response.ok) {
@@ -24,7 +25,8 @@ function GetProveedor() {
                 {
                     data: data,
                     language: {
-                        url: "https://cdn.datatables.net/plug-ins/2.3.2/i18n/es-MX.json"
+                        url: "https://cdn.datatables.net/plug-ins/2.3.2/i18n/es-MX.json",
+                        info: "Mostrando _START_ a _END_ de _TOTAL_ productos",
                     },
                     columns:
                         [

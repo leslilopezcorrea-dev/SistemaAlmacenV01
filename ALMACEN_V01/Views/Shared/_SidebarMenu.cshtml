@@ -2,17 +2,19 @@
 
     
         <li class="nav-item">
-            <a asp-controller="Home"
-               asp-action="Index"
-               class="nav-link sidebar-link text-white  sombra">
-                Dashboard
-            </a>
+        <a asp-controller="Inventario"
+           asp-action="Index"
+           class="nav-link sidebar-link text-white sombra">
+
+            Inventario
+
+        </a>
         </li>
     
 
     <li class="nav-item">
 
-        <a class="nav-link sidebar-link text-white"
+        <a class="nav-link sidebar-link text-white sombra"
            data-bs-toggle="collapse"
            href="#menuCatalogos">
 
@@ -27,7 +29,7 @@
                 <li>
                     <a asp-controller="Producto"
                        asp-action="Index"
-                       class="nav-link sidebar-link text-white sombra">
+                       class="nav-link sidebar-link text-white sombra-sub">
 
                         Productos
 
@@ -37,7 +39,7 @@
                 <li>
                     <a asp-controller="Categoria"
                        asp-action="Index"
-                       class="nav-link sidebar-link text-white sombra">
+                       class="nav-link sidebar-link text-white sombra-sub">
 
                         Categorias
 
@@ -47,7 +49,7 @@
                 <li>
                     <a asp-controller="Proveedor"
                        asp-action="Index"
-                       class="nav-link sidebar-link text-white sombra">
+                       class="nav-link sidebar-link text-white sombra-sub">
 
                         Proveedores
 
@@ -57,7 +59,7 @@
                 <li>
                     <a asp-controller="CentroC"
                        asp-action="Index"
-                       class="nav-link sidebar-link text-white sombra">
+                       class="nav-link sidebar-link text-white sombra-sub">
 
                         Centro de costo
 
@@ -66,7 +68,7 @@
                 <li>
                     <a asp-controller="Maquina"
                        asp-action="Index"
-                       class="nav-link sidebar-link text-white sombra">
+                       class="nav-link sidebar-link text-white sombra-sub">
 
                         Maquina
 
@@ -75,7 +77,7 @@
                 <li>
                     <a asp-controller="Receptor"
                        asp-action="Index"
-                       class="nav-link sidebar-link text-white sombra">
+                       class="nav-link sidebar-link text-white sombra-sub">
 
                         Receptor
 
@@ -84,7 +86,7 @@
                 <li>
                     <a asp-controller="Ubicacion"
                        asp-action="Index"
-                       class="nav-link sidebar-link text-white sombra">
+                       class="nav-link sidebar-link text-white sombra-sub">
 
                         Ubicación
 
@@ -93,7 +95,7 @@
                 <li>
                     <a asp-controller="TipoInventario"
                        asp-action="Index"
-                       class="nav-link sidebar-link text-white sombra">
+                       class="nav-link sidebar-link text-white sombra-sub">
 
                         Tipo Inventario
 
@@ -108,7 +110,7 @@
 
     <li class="nav-item">
 
-        <a class="nav-link sidebar-link text-white"
+        <a class="nav-link sidebar-link text-white sombra"
            data-bs-toggle="collapse"
            href="#menuMovimientos">
 
@@ -123,7 +125,7 @@
                 <li>
                     <a asp-controller="Entrada"
                        asp-action="Index"
-                       class="nav-link sidebar-link text-white sombra">
+                       class="nav-link sidebar-link text-white sombra-sub">
 
                       Entradas
 
@@ -134,23 +136,14 @@
                 <li>
                     <a asp-controller="Salida"
                        asp-action="Index"
-                       class="nav-link sidebar-link text-white sombra">
+                       class="nav-link sidebar-link text-white sombra-sub">
 
                         Salidas
 
                     </a>
                 </li>
 
-                <li>
-                    <a asp-controller="Inventario"
-                       asp-action="Index"
-                       class="nav-link sidebar-link text-white sombra">
-
-                        Inventario
-
-                    </a>
-                </li>
-
+               
             </ul>
 
         </div>
@@ -164,7 +157,7 @@
 
     <a asp-controller="Usuario"
        asp-action="Index"
-       class="nav-link sidebar-link text-white">
+       class="nav-link sidebar-link text-white sombra">
 
         Administrador
 
@@ -174,7 +167,7 @@
 
     <a asp-controller="Account"
        asp-action="CerrarSesion"
-       class="nav-link sidebar-link text-white">
+       class="nav-link sidebar-link text-white sombra">
 
        Cerrar sesión
 

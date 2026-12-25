@@ -12,7 +12,7 @@ function GetReceptor() {
             return response.json();
         })
         .then(data => {
-            console.log(data);
+            
             if (tabla) {
                 tabla.clear();
                 tabla.rows.add(data);
@@ -24,7 +24,8 @@ function GetReceptor() {
                 {
                     data: data,
                     language: {
-                        url: "https://cdn.datatables.net/plug-ins/2.3.2/i18n/es-MX.json"
+                        url: "https://cdn.datatables.net/plug-ins/2.3.2/i18n/es-MX.json",
+                        info: "Mostrando _START_ a _END_ de _TOTAL_ receptores",
                     },
                     columns:
                         [

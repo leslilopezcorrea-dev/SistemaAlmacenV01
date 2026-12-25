@@ -20,18 +20,14 @@ namespace ALMACEN_V01.Services
             _repositoryTipoInventario = repositoryTipoInventario ;
         }
 
-
+        //llamamos al metodo que esta en el repositorio
         public async Task<List<DtoProducto>>Get()
         {
           return  await _repositoryProducto.GetProducto();
         }
 
-        public async Task<List<DropDownDto>> GetDropCategoria()
-        {
-            return await _repositoryCategoria.GetDropCategoria();
-        }
-
-
+        
+       //Creamos el objeto
         public async Task Save(ProductoRequest productoRequest)
         {
             Producto producto = new Producto()
@@ -50,6 +46,8 @@ namespace ALMACEN_V01.Services
             await _repositoryProducto.SaveProducto(producto);    
         }
 
+
+        //llamamos al metodo
         public async Task<bool>Update(ProductoRequest productoRequest)
         {
             return await _repositoryProducto.UpdateProducto(productoRequest);
@@ -57,6 +55,11 @@ namespace ALMACEN_V01.Services
         }
 
 
+        //Drops
+        public async Task<List<DropDownDto>> GetDropCategoria()
+        {
+            return await _repositoryCategoria.GetDropCategoria();
+        }
 
 
 

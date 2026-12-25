@@ -13,11 +13,14 @@ namespace ALMACEN_V01.Services
             _repositoryUbicacion = repositoryUbicacion;
         }
 
+
+        //llamamos al metodo que esta en el repositorio
         public async Task<List<DtoUbicacion>> Get()
         {
             return await _repositoryUbicacion.GetUbicacion();
         }
 
+        //Creamos el objeto
         public async Task Save(UbicacionRequest ubicaciondtoRequest)
         {
             Ubicacion ubicacion = new Ubicacion()
@@ -32,7 +35,7 @@ namespace ALMACEN_V01.Services
              await _repositoryUbicacion.SaveUbicacion(ubicacion);   
         }
 
-
+        //llamamos al metodo
         public async Task<bool> Update(UbicacionRequest ubicaciondtoRequest)
         {
          return  await _repositoryUbicacion.UpdateUbicacion(ubicaciondtoRequest);

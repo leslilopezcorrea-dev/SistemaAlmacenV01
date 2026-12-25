@@ -20,14 +20,15 @@ namespace ALMACEN_V01.Controllers
         {
             return View();
         }
-
-
+        
+        //Get
         [HttpGet]
         public async Task<IActionResult>Get()
         {
            return Json( await _serviceProveedor.Get());
         }
 
+        //Create
         [HttpPost]
         public async Task<IActionResult> Save([FromBody] ProveedorRequest proveedor)
         {
@@ -42,6 +43,8 @@ namespace ALMACEN_V01.Controllers
             return Ok();
         }
 
+
+        //Update
         [HttpPost]
 
         public async Task<IActionResult> Update([FromBody]ProveedorRequest proveedorRequest)
@@ -54,7 +57,7 @@ namespace ALMACEN_V01.Controllers
 
             }
 
-
+            //Si todo salio bien ejecutamos el metodo si no, ejecutamos el mensaje
             if (!await _serviceProveedor.Update(proveedorRequest))
             {
                 return BadRequest("Ocurrio un error al buscar el proveedor");

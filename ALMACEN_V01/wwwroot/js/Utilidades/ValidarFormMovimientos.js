@@ -12,7 +12,7 @@ function ValidarForm(FormSeleccionado) {
     });
 
 
-    console.log("Entramos al validar", seccionValida);
+   
     if (seccionValida) {
         Form.classList.remove('was-validated');
 

@@ -10,26 +10,27 @@ namespace ALMACEN_V01.Services
     public class ServiceEntrada
     {
         private readonly RepositoryEntrada _repositoryEntrada;
-        private readonly RepositoryDetalleEntrada _repositoryDetalleEntrada;
+       
 
-        public ServiceEntrada(RepositoryEntrada repositoryEntrada, RepositoryDetalleEntrada repositoryDetalleEntrada)
+        public ServiceEntrada(RepositoryEntrada repositoryEntrada)
         {
             _repositoryEntrada = repositoryEntrada;
-            _repositoryDetalleEntrada = repositoryDetalleEntrada;
+           
         }
 
+        //llamamos al metodo que esta en el repositorio
         public async Task<List<DtoEntrada>>Get(DateTime? fechaInicial,DateTime? fechaFinal,int? proveedorId)
         {
             return await _repositoryEntrada.GetEntrada(fechaInicial, fechaFinal, proveedorId);
         }
 
-
+        //llamamos al metodo que esta en el repositorio
         public async Task<DtoEntradaDetalles?>GetEntradaDetalle(int id)
         {
             return await _repositoryEntrada.GetEntradaDetalle(id);
         }
 
-        
+        //Creamos el objeto 
         public async Task<OperacionResponse> SaveEntrada(EntradaRequest entradaRequest)
         {
 
@@ -67,7 +68,7 @@ namespace ALMACEN_V01.Services
           return  await _repositoryEntrada.SaveEntrada(entrada);
         }
 
-
+        //llamamos al metodo actualizar
         public async Task<OperacionResponse> Update(EntradaRequest entradaRequest)
         {
             return await _repositoryEntrada.UpdateEntrada(entradaRequest);
@@ -75,21 +76,21 @@ namespace ALMACEN_V01.Services
           
         }
 
-        public async Task<bool> DeleteDetalle(EntradaRequest entradaRequest)
+        //llamamos al metodo eliminar Detalle Entrada
+        public async Task<OperacionResponse> DeleteDetalle(EntradaRequest entradaRequest)
         {
             return await _repositoryEntrada.DeleteDetalle(entradaRequest);
 
 
         }
 
-        public async Task<bool> DeleteE(int id)
+        //llamamos al metodo Delet eEntrada, al ejecutar este metodo se eliminan tanto la entrada sus DetallesEntradas
+        public async Task<OperacionResponse> DeleteE(int id)
         {
            
            return await _repositoryEntrada.DeleteEntrada(id);
 
         }
-
-
 
 
         //DROPS

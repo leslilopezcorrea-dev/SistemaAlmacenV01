@@ -19,14 +19,13 @@ const tituloModal = document.getElementById("tituloModal");
 
 
 //EVENTOS
-
 btnAgregar.addEventListener("click", () => {
     LimpiarInputs();
     ValidarCreate(modalGeneralUbi, tituloModal, "Crear Ubicación")
     MostrarModal("modalDetalleUbicacion");
 });
 
-
+//BOTON GUARDAR
 btnGuardar.addEventListener("click", () => {
     Save();
 });
@@ -47,16 +46,12 @@ table.addEventListener("click", (e) => {
 
     }
 
-
-
-
 });
 
 
 
 
 //CRUD
-
 function Save() {
     let Ubicacion=
     {
@@ -80,6 +75,8 @@ function Save() {
     }
 }
 
+
+//CREATE
 async function Create(Ubicacion) {
     const form = document.querySelector('.ModalCrear');
     if (!form.checkValidity()) {
@@ -103,12 +100,13 @@ async function Create(Ubicacion) {
             const mensaje = await respuesta.text();
             throw new Error(mensaje || "Error al crear la ubicación");
         }
-        console.log(respuesta);
+        
         Swal.fire({
             icon: 'success',
             title: 'Guardado',
             text: 'La ubicación se guardó correctamente'
         });
+        GetUbicacion();
     }
     catch(error)
     {
@@ -123,7 +121,6 @@ async function Create(Ubicacion) {
 
 
 //UPDATE
-
 
 async function Update(Ubicacion) {
     const form = document.querySelector('.ModalEditar');
@@ -148,12 +145,13 @@ async function Update(Ubicacion) {
             const mensaje = await respuesta.text();
             throw new Error(mensaje || "Error al modificar la ubicación");
         }
-        console.log(respuesta);
+       
         Swal.fire({
             icon: 'success',
             title: 'Guardado',
             text: 'La ubicación se guardó correctamente'
         });
+        GetUbicacion();
     }
     catch (error) {
         Swal.fire({

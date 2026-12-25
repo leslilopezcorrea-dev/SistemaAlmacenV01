@@ -18,21 +18,19 @@ namespace ALMACEN_V01.Controllers
 
 
 
-        // GET: CategoriaController
         public IActionResult Index()
         {
             return View();
         }
 
-
+        //GET
         [HttpGet]
         public async Task<IActionResult> Get()
         {
             return Json( await _serviceCategoria.Get());   
         }
 
-
-
+        //SAVE
         [HttpPost]
         public async Task<IActionResult> Save([FromBody]CategoriaRequest categoria)
         {
@@ -42,10 +40,13 @@ namespace ALMACEN_V01.Controllers
                 return BadRequest(ModelState);
 
             }
+            //llamamos al metodo Save de la clase service 
             await _serviceCategoria.Save(categoria);
             return Ok();
         }
 
+
+        //UPDATE
         [HttpPost]
 
         public async Task<IActionResult> Update([FromBody] CategoriaRequest categoriaRequest)
@@ -57,6 +58,7 @@ namespace ALMACEN_V01.Controllers
 
             }
 
+            //si nada sale mal ejecutamos el metodo UPDATE si sucede algo ejecutamos el mensaje 
             if (!await _serviceCategoria.Update(categoriaRequest)) 
             {
 

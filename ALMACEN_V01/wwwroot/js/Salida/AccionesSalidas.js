@@ -12,9 +12,6 @@ const modalIdProducto = document.getElementById("txtProductoId");
 
 
 
-
-
-
 // BTN ACCEDEMOS AL MODAL PARA AGREGAR NUEVO DETALLE
 const btnAgregarProducto = document.getElementById("btnNuevoDetalle");
 
@@ -59,7 +56,7 @@ document.addEventListener("DOMContentLoaded",async () => {
         }
         const data = await response.json();
         DropMaquina = data;
-        console.log(DropMaquina);
+       
         
     } catch(error)
     {
@@ -75,7 +72,7 @@ document.addEventListener("DOMContentLoaded",async () => {
         }
         const data = await response.json();
         DropCentro = data;
-        console.log(DropMaquina);
+       
 
     } catch (error) {
         console.error(error);
@@ -89,7 +86,7 @@ document.addEventListener("DOMContentLoaded",async () => {
 
     if (idSalida) {
         const datos = await ObtenerSalida(idSalida);
-        console.log(datos);
+        
         if (datos) {
             DetalleSalida = datos.detalles;
             CargarDatos(datos);
@@ -128,12 +125,12 @@ btnAgregarProducto.addEventListener("click", () => {
 //DELEGACION PARA LA TABLA BUSCAR ENTRADAS
 tableEntradas.addEventListener("click", (e) => {
     const boton = e.target.closest(".btnAgregarSalida");
-    console.log("click");
+   
     if (boton) {
         const fila = boton.closest("tr");
         salida = tabla.row(fila).data();
         AgregarDetalle(salida);
-        console.log(salida);
+       
 
        
         
@@ -152,7 +149,10 @@ tbodyTableDetalles.addEventListener("input", (e) => {
     const indice = parseInt(fila.dataset.indice);
 
     DetalleSalida[indice].cantidad = parseFloat(e.target.value) || 0;
-    console.log("input")
+
+
+    CalcularMontoTotal();
+
 });
 
 //Para el select Maquina y Centro
@@ -190,14 +190,12 @@ tbodyTableDetalles.addEventListener("click", (e) => {
         return;
     }
     const indice = parseInt(fila.dataset.indice);
-    console.log("indeice", indice);
-    //const indiceBuscado = DetalleSalida.findIndex(d => d.id == idEliminar);
-
-
+  
+  
 
     if (idSalida) {
         DetallesEliminados.push(DetalleSalida[indice].id);
-        console.log("id", DetalleSalida[indice].id);
+       
     }
 
    
@@ -212,10 +210,6 @@ tbodyTableDetalles.addEventListener("click", (e) => {
 
     MostrarDetalle(DetalleSalida);
 
-
-    console.log("Salida", DetalleSalida);
-
-    console.log("Eliminados", DetallesEliminados);
 
 });
 
@@ -245,20 +239,18 @@ function AgregarDetalle(salida) {
     }
  
     DetalleSalida.push(detalle);
-    console.log("ver",DetalleSalida)
+
 
     MostrarDetalle(DetalleSalida);
 
-    /*  if (DetalleEntrada.length > 0) {
-  
-          mensajeTabla.textContent = "";
-      }
-      */
 }
 function MostrarDetalle(DetalleSalida) {
 
-    tbodyTableDetalles.innerHTML = "";
-    DetalleSalida.forEach((salida,indice) => {
+    tbodyTableDetalles.innerHTML = ""
+
+   
+
+    DetalleSalida.forEach((salida, indice) => {
         let nuevaFila = tbodyTableDetalles.insertRow();
         nuevaFila.dataset.indice = indice;
 
@@ -276,11 +268,13 @@ function MostrarDetalle(DetalleSalida) {
         celdaUbicacion.textContent = salida.ubicacion;
 
         let celdaCantidad = nuevaFila.insertCell(4);
-       // txtCantidad.textContent = salida.cantidad;
+
+
+        // txtCantidad.textContent = salida.cantidad;
         const txtCantidad = document.createElement("input");
         txtCantidad.type = "number";
         txtCantidad.classList.add("form-control", "form-control-sm", "txtCantidad");
-       // txtCantidad.dataset.indice = indice;
+        // txtCantidad.dataset.indice = indice;
         txtCantidad.value = salida.cantidad || "";
         txtCantidad.required = true;
         celdaCantidad.appendChild(txtCantidad);
@@ -291,7 +285,7 @@ function MostrarDetalle(DetalleSalida) {
         //form - select
 
         let celdaMaquina = nuevaFila.insertCell(5);
-        //  celdaMaquina.textContent = salida.maquina;
+   
         const selectMaquina = document.createElement("select");
         selectMaquina.dataset.indice = indice;
         selectMaquina.classList.add("selectMaquina", "form-select");
@@ -304,10 +298,10 @@ function MostrarDetalle(DetalleSalida) {
         const opctionM = document.createElement("option");
         opctionM.selected = true;
         opctionM.disabled = true;
-        
+
         opctionM.value = "";
         opctionM.textContent = "Elige una opción";
-      
+
         selectMaquina.appendChild(opctionM);
 
         DropMaquina.forEach(maquina => {
@@ -318,24 +312,24 @@ function MostrarDetalle(DetalleSalida) {
 
             selectMaquina.appendChild(opcion);
 
-            selectMaquina.value = salida.maquinaId||"";
+            selectMaquina.value = salida.maquinaId || "";
         });
 
-    
+
 
 
 
         let celdaCentro = nuevaFila.insertCell(6);
-        //celdaCentro.textContent = salida.centro;
+       
         const selectCentro = document.createElement("select");
-        //selectCentro.dataset.indice = indice;
-        selectCentro.classList.add("selectCentro","form-select");
+       
+        selectCentro.classList.add("selectCentro", "form-select");
         selectCentro.required = true;
         celdaCentro.appendChild(selectCentro);
         const divC = document.createElement("div");
         divC.classList.add("invalid-feedback");
         celdaCentro.appendChild(divC);
-        
+
         const opctionC = document.createElement("option");
         opctionC.selected = true;
         opctionC.disabled = true;
@@ -352,21 +346,26 @@ function MostrarDetalle(DetalleSalida) {
             option.textContent = centro.text;
 
             selectCentro.appendChild(option);
-            selectCentro.value = salida.centroId||"";
+            selectCentro.value = salida.centroId || "";
 
         });
-  
-      
-      
+
+
+
 
         let celdaAcciones = nuevaFila.insertCell(7);
 
         const btnEliminar = document.createElement("button");
         btnEliminar.textContent = "Eliminar";
         btnEliminar.type = "button";
-        btnEliminar.classList.add("btnEliminar","btn-danger");
+        btnEliminar.classList.add("btnEliminar", "btn-danger");
         celdaAcciones.appendChild(btnEliminar);
-    })
+
+     
+    });
+    CalcularMontoTotal();
+
+
 
 }
 
@@ -440,7 +439,7 @@ btnBuscarEntradas?.addEventListener("click", async () => {
                     return `
                         <button
                          type="button"
-                            class="btn btn-danger btn-sm btnAgregarSalida"
+                            class="btn btn-sm btnAgregarSalida"
                             data-id="${data}">
                             Agregar salida
                         </button>
@@ -552,12 +551,13 @@ async function Create(detalle) {
         }
 
         // Si todo salió correctamente
-        Swal.fire({
+       await Swal.fire({
             icon: 'success',
             title: '¡Guardado!',
             text: resultado.mensaje
         });
-
+        // Redirigir al listado de entradas
+        window.location.href = "/Salida/Index";
     } catch (error) {
 
         Swal.fire({
@@ -571,7 +571,7 @@ async function Create(detalle) {
 
 
 
-//UPDATE OBTENER SALIDA
+//BOTON UPDATE OBTENER SALIDA
 async function ObtenerSalida(id) {
     try {
         const respuesta = await fetch(`https://localhost:7242/GetSalida/${id}`)
@@ -599,34 +599,22 @@ function CargarDatos(datos) {
     txtDescripcion.value = datos.descripcion;
 }
 
-//UPDATE
-//async function Update(salida) {
-//    try {
-//        const respuesta = await fetch("https://localhost:7242/Salida/Save",
-//            {
-//                method: 'POST',
-//                headers:
-//                {
-//                        'Content-Type':'application/json'
-//                },
-//                     body: JSON.stringify(salida)
-//            })
-//        if (!respuesta.ok) {
-//            const mensaje = await respuesta.text();
-//            throw new Error(mensaje || "Error al guardar la salida");
-//        }
-//        Swal.fire({
-//            icon: 'success',
-//            title: 'Guardado',
-//            text: 'Cambios realizados correctamente'
-//        });
-           
-//    } catch (error) {
-//        Swal.fire({
-//            icon: 'error',
-//            title: 'Error',
-//            text: error.message
-//        });
+function CalcularMontoTotal() {
+    let montoTotal = 0;
 
-//    }
-//}
+    DetalleSalida.forEach(salida => {
+        montoTotal += Number(salida.cantidad || 0) *
+            Number(salida.precioUnitario || 0);
+    });
+
+    document.getElementById("contadorProductos").textContent =
+        formatoMoneda(montoTotal);
+}
+
+// FORMATO MONEDA
+function formatoMoneda(valor) {
+    return Number(valor).toLocaleString("es-MX", {
+        style: "currency",
+        currency: "MXN"
+    });
+}

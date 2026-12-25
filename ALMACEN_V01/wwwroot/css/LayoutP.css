@@ -44,10 +44,34 @@
     padding: 5px;
 }
 
+.sombra {
+    display: block;
+    padding: 10px 14px;
+    border-left: 3px solid transparent; 
+    transition: all 0.2s ease;
+}
 
-.sombra:hover{
+    .sombra:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-left-color: #86efac; 
+        color: #ffffff;
+    }
 
-    border-bottom: 1px solid #ffffff;
+/* Submenús dentro de Catálogos */
+.sombra-sub {
+    display: block;
+    padding: 8px 14px 8px 28px; 
+    font-size: 0.85rem; 
+    border-radius: 6px;
+    color: rgba(255, 255, 255, 0.85);
+    transition: all 0.2s ease;
+}
 
+    .sombra-sub:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+    }
 
+.collapse {
+    border-left: 1px solid rgba(255,255,255,0.18)
 }

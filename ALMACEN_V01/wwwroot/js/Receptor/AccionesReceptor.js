@@ -39,7 +39,6 @@ table.addEventListener("click", (e) => {
 
 
 //EVENTOS
-
 btnAgregar.addEventListener("click", () => {
     LimpiarInputs();
 
@@ -47,6 +46,7 @@ btnAgregar.addEventListener("click", () => {
     MostrarModal("modalDetalleReceptor");
 });
 
+//BOTON GUARDAR
 btnGuardar.addEventListener("click", () => {
     Save();
 });
@@ -55,7 +55,6 @@ btnGuardar.addEventListener("click", () => {
 
 
 //CRUD
-
 function Save() {
     let Receptor =
     {
@@ -100,12 +99,13 @@ async function Create(receptor)
             throw new Error(mensaje || "Error al crear el receptor");
         }
 
-        console.log(respuesta);
+       
         Swal.fire({
             icon: 'success',
             title: 'Guardado',
             text: 'El receptor se guardó correctamente'
         });
+        GetReceptor();
     } catch(error)
     {
         Swal.fire({
@@ -142,12 +142,13 @@ async function Update(receptor) {
             throw new Error(mensaje || "Error al modificar el receptor");
         }
 
-        console.log(respuesta);
+      
         Swal.fire({
             icon: 'success',
             title: 'Guardado',
             text: 'El receptor se modificó correctamente'
         });
+        GetReceptor();
     } catch (error) {
         Swal.fire({
             icon: 'error',
@@ -157,21 +158,6 @@ async function Update(receptor) {
 
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

@@ -21,12 +21,13 @@ namespace ALMACEN_V01.Controllers
         }
 
 
-
+        //Get 
         public async Task<IActionResult> Get()
         {
             return Json( await  _serviceMaquina.Get());    
         }
 
+        //Create
         public async Task<IActionResult> Save([FromBody]MaquinaRequest maquinaRequest)
         {
             if (!ModelState.IsValid)
@@ -37,6 +38,7 @@ namespace ALMACEN_V01.Controllers
            return Ok();
         }
 
+        //Update
         public async Task<IActionResult> Update([FromBody] MaquinaRequest maquinaRequest)
         {
 
@@ -45,7 +47,8 @@ namespace ALMACEN_V01.Controllers
                 return BadRequest(ModelState);
             }
 
-            
+
+            // si todo sale bien llamamos al metodo si no ejecutamos el mensaje.
             if(!await _serviceMaquina.Update(maquinaRequest))
             {
                 return BadRequest("Ocurrio un error al buscar la máquina");

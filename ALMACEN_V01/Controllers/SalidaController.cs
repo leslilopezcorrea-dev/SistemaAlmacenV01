@@ -28,6 +28,7 @@ namespace ALMACEN_V01.Controllers
             return View();
         }
 
+        //Get
         [HttpGet]
         public async Task<IActionResult> Get(DateTime? fechaInicial,DateTime? fechaFinal,int? receptorId)
         
@@ -44,7 +45,7 @@ namespace ALMACEN_V01.Controllers
         }
 
 
-        //Obtenemos los detalles entradas dek producto seleccionado
+        //Obtenemos los detalles entradas del producto seleccionado
         [HttpGet("Salida/GetEntrada/{id}")]
 
         public async Task<IActionResult> GetEntrada(int id)
@@ -53,7 +54,7 @@ namespace ALMACEN_V01.Controllers
         }
 
 
-
+        //Create
         [HttpPost]
         public async Task<IActionResult> Save([FromBody] SalidaRequest salidaRequest)
         {
@@ -89,15 +90,11 @@ namespace ALMACEN_V01.Controllers
             if (salidaRequest.IdEliminados != null &&
                 salidaRequest.IdEliminados.Count > 0)
             {
-                bool eliminado = await _serviceSalida.DeleteDetalle(salidaRequest);
+                var eliminado = await _serviceSalida.DeleteDetalle(salidaRequest);
 
-                if (!eliminado)
+                if (!eliminado.Exito)
                 {
-                    return BadRequest(new OperacionResponse
-                    {
-                        Exito = false,
-                        Mensaje = "Ocurrió un error al eliminar el detalle de salida."
-                    });
+                    return BadRequest(eliminado);
                 }
             }
 
@@ -108,26 +105,21 @@ namespace ALMACEN_V01.Controllers
 
 
         //Eliminamos la Salida Completa
-
         [HttpPost]
         public async Task<IActionResult>DeleteSalida(int id)
         {
-            if(!await _serviceSalida.DeleteSalida(id))
-            {
-                return BadRequest("Error al encontrar la salida a eliminar");
-            }
+            var resultado = await _serviceSalida.DeleteSalida(id);
 
-            return Ok();
+            if (!resultado.Exito)
+                return BadRequest(resultado);
+
+            return Ok(resultado);
         }
-
-
-
-
+        
 
 
 
         //DROPS
-
         [HttpGet]
         public async Task<IActionResult> DropDownReceptor()
         {
@@ -138,14 +130,6 @@ namespace ALMACEN_V01.Controllers
         {
             return Json(await _serviceSalida.DropCentro());
         }
-
-
-      /*  [HttpGet]
-        public async Task<IActionResult> DropDownUbicacion()
-        {
-            return Json(await _serviceSalida.DropUbicacion());
-        }
-      */
 
 
         [HttpGet]

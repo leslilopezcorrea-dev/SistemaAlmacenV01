@@ -22,7 +22,6 @@ const TituloModal = document.getElementById("tituloModal");
 
 
 //DELEGACION DE EVENTOS
-
 let proveedor;
 
 table.addEventListener("click", (e) => {
@@ -53,6 +52,7 @@ BtnAgregar?.addEventListener("click", () => {
     MostrarModal("modalDetalleProvee");
 });
 
+//BOTON GUARDAR
 BtnGuardar?.addEventListener("click", () => {
     Save();
 });
@@ -81,7 +81,6 @@ function Save() {
 
 
 //ACCIOBES CRUD
-
 async function Create(proveedor) {
 
     const form = document.querySelector('.ModalCrear');
@@ -107,13 +106,14 @@ async function Create(proveedor) {
             throw new Error(mensaje || "Error al crear el proveedor");
         }
 
-        console.log(respuesta);
+      
         Swal.fire({
             icon: 'success',
             title: 'Guardado',
             text: 'El proveedor se guardó correctamente'
         });
 
+        GetProveedor();
     }
     catch(error)
     {
@@ -151,13 +151,14 @@ async function Update(proveedor) {
             throw new Error(mensaje || "Error al actualizar el proveedor");
         }
 
-        console.log(respuesta);
+       
         Swal.fire({
             icon: 'success',
             title: 'Guardado',
             text: 'Se guardaron los cambios correctamente'
         });
 
+        GetProveedor();
     }
     catch (error) {
         Swal.fire({

@@ -16,7 +16,7 @@ namespace ALMACEN_V01.Repository
             _context= context;  
         }
 
-
+        //traemos los datos de la base
         public async Task<List<DtoTipoInventario>>GetTipoInventario()
         {
             return await _context.TipoInventario.Select(t => new DtoTipoInventario
@@ -29,7 +29,7 @@ namespace ALMACEN_V01.Repository
             }).ToListAsync();
         }
 
-
+        //Guardamos
         public async Task<bool> SaveTipoInventario(TipoInventarioRequest tipoInventarioRequest)
         {
             var EsUnique= await _context.TipoInventario.AnyAsync(n=> n.Nombre==tipoInventarioRequest.Nombre);
@@ -55,6 +55,7 @@ namespace ALMACEN_V01.Repository
         }
 
 
+        //Guardamos cambios
         public async Task<bool> UpdateTipoInventario(TipoInventarioRequest tipoInventarioRequest)
         {
             var TipoIventarioId = await _context.TipoInventario.FirstOrDefaultAsync(t => t.Id == tipoInventarioRequest.Id);
@@ -76,9 +77,11 @@ namespace ALMACEN_V01.Repository
         }
 
 
+
+        //Drops
         public async Task<List<DropDownDto>> GetDropInventario()
         {
-            return await _context.TipoInventario.Select(t=> new DropDownDto
+            return await _context.TipoInventario.Where(a=>a.Activo!=false).Select(t=> new DropDownDto
             {
                 Value=t.Id.ToString(),
                 Text=t.Nombre,

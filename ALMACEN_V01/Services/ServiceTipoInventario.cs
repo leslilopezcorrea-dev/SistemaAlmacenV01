@@ -15,7 +15,7 @@ namespace ALMACEN_V01.Services
             _repositoryTipoInventario = repositoryTipoInventario;
         }
 
-
+        //llamamos a los metodos que estan en el repositorio
         public async Task<List<DtoTipoInventario>>Get()
         {
             return await _repositoryTipoInventario.GetTipoInventario();

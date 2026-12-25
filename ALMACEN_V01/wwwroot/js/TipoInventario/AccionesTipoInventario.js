@@ -71,6 +71,8 @@ function Save() {
 }
 
 
+//CREATE
+
 async function Create(TipoInventariol) {
     const form = document.querySelector('.ModalCrear');
 
@@ -98,7 +100,7 @@ async function Create(TipoInventariol) {
             const mensaje = await respuesta.text();
             throw new Error(mensaje || "Error al crear el Tipo de inventario");
         }
-        console.log(respuesta);
+       
         Swal.fire({
             icon: 'success',
             title: 'Guardado',
@@ -106,7 +108,7 @@ async function Create(TipoInventariol) {
         });
 
 
-
+        GetTipoInventario();
 
 
     } catch(error)
@@ -120,7 +122,7 @@ async function Create(TipoInventariol) {
     }
 };
 
-
+//UPDATE
 async function Update(TipoInventariol) {
     const form = document.querySelector('.ModalEditar');
     if (!form.checkValidity()) {
@@ -148,7 +150,7 @@ async function Update(TipoInventariol) {
             const mensaje = await respuesta.text();
             throw new Error(mensaje || "Error al modificar el Tipo de inventario");
         }
-        console.log(respuesta);
+      
         Swal.fire({
             icon: 'success',
             title: 'Guardado',
@@ -157,7 +159,7 @@ async function Update(TipoInventariol) {
 
 
 
-
+        GetTipoInventario();
 
     } catch (error) {
         Swal.fire({

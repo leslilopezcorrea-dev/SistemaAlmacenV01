@@ -100,13 +100,7 @@ function renderizarLista(productos) {
 
    
     if (productos.length === 0) {
-      /*  const li = document.createElement("li");
-
-        li.textContent = "No se encontraron resultados";
-        li.classList.add("sin-resultados");
-
-        lista.appendChild(li);
-        */
+    
         lista.style.display = "none";
         return;
     }

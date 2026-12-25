@@ -33,12 +33,7 @@ const btnCancelarD = document.getElementById("btnCancelarDetalle");
 //VALIDAMOS EL FORM
 const formEntrada = document.getElementById("formEntrada");
 
-//ACCEDEMOS AL DATATABLE
-//const table= document.querySelector("#table");
 
-
-//BOTON EDITAR
-//const btnEditar = document.getElementById("btnEditar");
 
 
 //LOGICA PARA LA TABLA DETALLES
@@ -52,7 +47,6 @@ const idEntrada = parametros.get("id");
 
 
 //VENTOS
-//
 document.addEventListener("DOMContentLoaded", async () => {
     await Promise.all([
         LoadDropDown(
@@ -69,9 +63,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         
     ]);
 
+    //si tenemos un id de entrada
     if (idEntrada) {
         const datos = await ObtenerEntrada(idEntrada);
-        console.log("res", datos);
+       
         if (datos) {
             CargarDatos(datos);
 
@@ -81,8 +76,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 });
 
-
-btnCancelarD.addEventListener("click", () => {
+//Boton cancelar
+btnCancelarD?.addEventListener("click", () => {
     LimpiarDetallesForm();
     btnGuardarDetalle.textContent = "Agregar";
 });
@@ -107,12 +102,13 @@ btnGuardarDetalle?.addEventListener("click", () => {
             ubicacion: txtUbicacion.options[txtUbicacion.selectedIndex].text,
 
         }
-
+        //Si no hay un id de entrada entonces vamos a crear una nueva entrada por lo tanto vamos a ingresar nuevos detalles
         if (!idEntrada) {
 
             AgregarDetalle(detalle);
             LimpiarDetallesForm();
         }
+        //Si si hay id de entrada entonces ya tenemos detalles ingresados y los podemos editar
         else {
             UpdateDetalle(detalle);
             LimpiarDetallesForm();
@@ -131,7 +127,6 @@ btnSave.addEventListener("click", () => {
     
 
 });
-
 
 
 
@@ -166,7 +161,7 @@ function UpdateDetalle(detalle) {
         EditarDetalle.ubicacion = detalle.ubicacion;
 
     }
-    console.log("ARREGLO MODIFICADO", DetalleEntrada);
+    
     MostrarDetalle(DetalleEntrada);
 
     if (DetalleEntrada.length > 0) {
@@ -177,12 +172,18 @@ function UpdateDetalle(detalle) {
 }
 
 
+//Aqui construimos la tabla
 function MostrarDetalle(Detalles) {
 
     tablaDetalle.innerHTML = "";
 
-    console.log(Detalles);
+    // ACUMULADORES
+    let totalProductos = Detalles.length;
+    let totalUnidades = 0;
+    let montoTotal = 0;
+
     Detalles.forEach((detalle, indice) => {
+
         let nuevaFila = tablaDetalle.insertRow();
 
         let celdaNombre = nuevaFila.insertCell(0);
@@ -191,35 +192,46 @@ function MostrarDetalle(Detalles) {
         let celdaCantidad = nuevaFila.insertCell(1);
         celdaCantidad.textContent = detalle.cantidad;
 
-
         let celdaPrecio = nuevaFila.insertCell(2);
-        celdaPrecio.textContent = detalle.precioUnitario;
+        celdaPrecio.textContent = formatoMoneda(detalle.precioUnitario);
 
         let celdaImporte = nuevaFila.insertCell(3);
-        celdaImporte.textContent = "$";
+        celdaImporte.textContent = formatoMoneda(
+            detalle.cantidad * detalle.precioUnitario
+        );
 
         let celdaUbicacion = nuevaFila.insertCell(4);
         celdaUbicacion.textContent = detalle.ubicacion;
 
-       
         let celdaAcciones = nuevaFila.insertCell(5);
-        
 
-        if (Detalles.length == 0) {
+        // SUMAR UNIDADES
+        totalUnidades += Number(detalle.cantidad);
 
-            mensajeTabla.textContent = "No hay productos agregadados a esta entrada";
-        }
-        else {
-            mensajeTabla.textContent = "";
-        }
+        // SUMAR IMPORTE
+        montoTotal += Number(detalle.cantidad) * Number(detalle.precioUnitario);
 
-        console.log(indice);
-        BtnDetalles(Detalles,celdaAcciones,indice);
-        
-    })
+        BtnDetalles(Detalles, celdaAcciones, indice);
+    });
 
+    // ACTUALIZAR INDICADORES
+    document.getElementById("contadorProductos").textContent = `Total productos: ${totalProductos}` ;
+    
+    document.getElementById("totalUnidades").textContent =
+        totalUnidades.toLocaleString("es-MX");
 
+    document.getElementById("totalEntrada").textContent =
+        formatoMoneda(montoTotal);
+
+    // MENSAJE TABLA
+    if (Detalles.length === 0) {
+        mensajeTabla.textContent = "No hay productos agregados a esta entrada";
+    } else {
+        mensajeTabla.textContent = "";
+    }
 }
+
+
 
 //GUARDAR FORMULARIO
 function Save() {
@@ -235,12 +247,9 @@ function Save() {
         idEliminados: DetalleEliminados,
 
     }
-    console.log(entrada);
-
-
+  
 
     Create(entrada);
-    
    
    
 }
@@ -267,11 +276,14 @@ async function Create(entrada) {
             throw new Error(resultado.mensaje || "Ocurrió un error al guardar la entrada.");
         }
 
-        Swal.fire({
+        await Swal.fire({
             icon: 'success',
             title: '¡Éxito!',
             text: resultado.mensaje
         });
+
+        // Redirigir al listado de entradas
+        window.location.href = "/Entrada/Index";
 
     }
     catch (error) {
@@ -286,7 +298,6 @@ async function Create(entrada) {
 
 
 //OBTENER ENTRADA PARA EDITAR
-
 async function ObtenerEntrada(id) {
     try {
         const respuesta = await fetch(`https://localhost:7242/GetEntrada/${id}`);
@@ -315,7 +326,7 @@ async function ObtenerEntrada(id) {
 
 //CARGAR DATOS AL EDITAR
 function CargarDatos(datos) {
-    txtidEntrada.value = datos.id;
+    txtIdEntrada.value = datos.id;
     txtFecha.value = datos.fecha.substring(0,10);
     txtProveedor.value = datos.proveedorId;
     txtNoFactura.value = datos.noFactura;
@@ -362,8 +373,8 @@ function BtnDetalles(Detalles,  celdaAcciones,indice) {
         celdaAcciones.appendChild(botonEliminar);
     }
 
-        //UPDATE una entrada
 
+     //UPDATE una entrada
     else {
 
       
@@ -374,7 +385,7 @@ function BtnDetalles(Detalles,  celdaAcciones,indice) {
         botonEditar.classList.add("btn", "btn-sm", "btnEditar");
         botonEditar.textContent = "Editar";
 
-      //  console.log("idde", detalle.productoId);
+      
         //Le asignamos su evento al boton Editar
         botonEditar.addEventListener("click", () => {
 
@@ -388,10 +399,6 @@ function BtnDetalles(Detalles,  celdaAcciones,indice) {
             txtUbicacion.value = detalle.ubicacionId;
 
           
-            const idEditar = detalle.id;
-
-
-            console.log("ID Editar", idEditar);
 
             
         });
@@ -447,4 +454,13 @@ function LimpiarDetallesForm() {
     txtCantidad.value = "";
     txtPrecioU.value = "";
     txtUbicacion.value = "";
+}
+
+
+// FORMATO MONEDA
+function formatoMoneda(valor) {
+    return Number(valor).toLocaleString("es-MX", {
+        style: "currency",
+        currency: "MXN"
+    });
 }

@@ -24,6 +24,8 @@ table.addEventListener("click", async(e) => {
         const fila = btnVerDetalles.closest("tr");
         const data = tabla.row(fila).data();
         idProductoDetalles = btnVerDetalles.dataset.id;
+
+        //Cargamos los selects
         await FilterLoadDropDown(
             "https://localhost:7242/Inventario/GetDropUbicacion",
             "filtroUbicacionExistencia",
@@ -47,8 +49,8 @@ table.addEventListener("click", async(e) => {
             formatoMoneda(data.importe);
 
 
-  
-            await GetDetalles(idProductoDetalles);
+        //Llamamos lo metodos
+        await GetDetalles(idProductoDetalles);
 
         await CargarAniosKardex(idProductoDetalles);
 
@@ -91,7 +93,6 @@ modalEntradas.addEventListener("hidden.bs.modal", () => {
 });
 
 //BOTON FILTRAR EXISTENCIAS POR UBICACION
-
 btnFiltrarUbicaciones.addEventListener("click", () => {
     GetDetalles(idProductoDetalles);
 });
@@ -99,7 +100,6 @@ btnFiltrarUbicaciones.addEventListener("click", () => {
 
 
 //BOTON LIMPIAR EXISTENCIAS POR UBICACION
-
 btnLimpiarUbicaciones.addEventListener("click", () => {
 
     txtUbicacionId.value = "";
@@ -107,7 +107,6 @@ btnLimpiarUbicaciones.addEventListener("click", () => {
 });
 
 //BOTON FILTRAR KARDEX
-
 document.getElementById("btnFiltrarKardex").addEventListener("click", () => {
 
     const mes = document.getElementById("filtroMes").value;
@@ -157,8 +156,7 @@ async function GetDetalles(id) {
                 url: "https://cdn.datatables.net/plug-ins/2.3.2/i18n/es-MX.json"
             },
             columns: [
-                //{ data: "productoId", visible: false },
-                //{ data: "ubicacionId", visible: false },
+                
                 { data: "ubicacion" },
                 { data: "entradas" },
                 { data: "cantidad" },
@@ -198,8 +196,7 @@ async function GetDetalles(id) {
         console.error(error);
     }
 }
-//GET KARDEX
-
+//GET KARDEX AÑOS
 async function CargarAniosKardex(productoId) {
 
     try {
@@ -229,7 +226,7 @@ async function CargarAniosKardex(productoId) {
 }
 
 
-
+//GET KARDEX 
 async function GetKardex(productoId, mes = "", anio = "", ubicacionId = "") {
 
     try {
@@ -273,7 +270,8 @@ function ConstruirTablaKardex(data) {
     tablaKardex = new DataTable("#tablaKardex", {
         data: data,
         language: {
-            url: "https://cdn.datatables.net/plug-ins/2.3.2/i18n/es-MX.json"
+            url: "https://cdn.datatables.net/plug-ins/2.3.2/i18n/es-MX.json",
+            info: "Mostrando _START_ a _END_ de _TOTAL_ movimientos",
         },
         order: [],
         columns: [
@@ -319,8 +317,6 @@ function ConstruirTablaKardex(data) {
 
 
 //GET MODAL DETALLE ENTRADAS
-
-
 async function GetDetalleEntradas(datos) {
 
     try {
@@ -332,7 +328,6 @@ async function GetDetalleEntradas(datos) {
 
         const data = await response.json();
 
-        console.log("data", data);
 
         const tbody = document.getElementById("tbodyDetalleEntradas");
 
@@ -363,7 +358,6 @@ async function GetDetalleEntradas(datos) {
         });
 
         //Actualizar Encabezado
-
         document.getElementById("detalleEntradaProducto").textContent =
             datos.producto.toLocaleString("es-MX");
 

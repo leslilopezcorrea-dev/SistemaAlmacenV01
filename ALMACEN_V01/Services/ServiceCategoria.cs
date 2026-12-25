@@ -16,12 +16,13 @@ namespace ALMACEN_V01.Services
         }
 
 
-
+        //Llamamos al metodo del repositorio
         public async Task<List<DtoCategoria>>Get()
         {
            return  await _repositoryCategoria.GetCategorias();
         }
 
+        //Creamos al objeto
         public async Task Save( CategoriaRequest categoriaRequest)
         {
             Categoria categoria = new Categoria
@@ -30,12 +31,14 @@ namespace ALMACEN_V01.Services
                 Descripcion=categoriaRequest.Descripcion,
                 Activa=categoriaRequest.Activa,
                 Fecha_creacion = DateTime.Now,
+                //Este usuario es provisional
                 Usuario_creacion_id = 1,
             };
 
             await _repositoryCategoria.SaveCategoria(categoria);
         }
 
+        //Llamamo al metodo Actualizar
         public async Task<bool> Update(CategoriaRequest categoriaRequest)
         {
           return  await _repositoryCategoria.UpdateCategoria(categoriaRequest);

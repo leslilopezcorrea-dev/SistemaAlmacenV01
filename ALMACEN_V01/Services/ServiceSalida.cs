@@ -17,12 +17,13 @@ namespace ALMACEN_V01.Services
             _repositorySalida = repositorySalida;
         }
 
-
+        //llamamos a los metodos que estan en el repositorio
         public async Task<List<DtoSalida>> GetSalida(DateTime? fechaInicial, DateTime? fechaFinal, int? receptorId)
         {
             return await _repositorySalida.GetSalida(fechaInicial,fechaFinal,receptorId);
         }
 
+        
         public async Task<DtoSalidasDetalles?>GetSalidaDetalle(int id)
         {
             return await _repositorySalida.GetSalidaDetalle(id);
@@ -75,12 +76,12 @@ namespace ALMACEN_V01.Services
 
 
 
-        public async Task<bool> DeleteDetalle(SalidaRequest salidaRequest)
+        public async Task<OperacionResponse> DeleteDetalle(SalidaRequest salidaRequest)
         {
             return await _repositorySalida.DeleteDetalle(salidaRequest);
         }
 
-        public async Task<bool> DeleteSalida(int id)
+        public async Task<OperacionResponse> DeleteSalida(int id)
         {
             return await _repositorySalida.DeleteSalida(id);
         }
@@ -99,11 +100,7 @@ namespace ALMACEN_V01.Services
             return await _repositorySalida.GetDropCentro();
         }
 
-        /*public async Task<List<DropDownDto>> DropUbicacion()
-        {
-            return await _repositorySalida.GetDropUbicacion();
-        }
-        */
+     
         public async Task<List<DropDownDto>> DropMaquina()
         {
             return await _repositorySalida.GetDropMaquina();

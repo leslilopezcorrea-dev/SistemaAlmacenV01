@@ -59,3 +59,23 @@
 .table input {
     text-align: center;
 }
+
+
+/* Paginación */
+
+.dt-container .dt-paging .page-link {
+    color: #17613D !important;
+    border-color: #DEE5E1 !important;
+    font-size: 12px;
+}
+
+.dt-container .dt-paging .page-item.active .page-link {
+    background: #17613D !important;
+    border-color: #17613D !important;
+    color: #fff !important;
+}
+
+.dt-container .dt-paging .page-link:hover {
+    background: #EAF2ED !important;
+    color: #104A2D !important;
+}

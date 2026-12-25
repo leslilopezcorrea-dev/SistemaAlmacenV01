@@ -56,7 +56,6 @@ BtnGuardar?.addEventListener("click", () => {
 });
 
 //CHANGE PASSWORD
-
 BtnSavePassword.addEventListener("click", () => {
    
     if (PasswordValidada) {
@@ -69,8 +68,7 @@ BtnSavePassword.addEventListener("click", () => {
 
 //VALIDAR CONTRASEÑA
 
-//const password = document.getElementById("txtPassword1");
-//const password2 = document.getElementById("txtPassword2");
+
 let PasswordValidada = false;
 
 Password1.addEventListener("input", ValidarContraseña);
@@ -162,7 +160,6 @@ function MostrarPassword(id, boton) {
 
 
 //DELEGACION DE EVENTOS//
-//--------------------//
 
 let usuario;
 table.addEventListener("click", (e) => {
@@ -180,7 +177,7 @@ table.addEventListener("click", (e) => {
         ModalGeneral.classList.remove('ModalCrear');
         TituloModal.textContent = '';
         TituloModal.textContent = 'Editar Usuario'
-        //ModalGeneral.id = ''
+       
         ModalGeneral.classList.add('ModalEditar');
         MostrarModal("modalDetalle");
         CargarInputs(usuario);
@@ -201,7 +198,6 @@ table.addEventListener("click", (e) => {
 
 
 //ACCIONES CRUD//
-//------------//
 
 //SAVE
 function SaveUsuario() {
@@ -214,9 +210,7 @@ function SaveUsuario() {
         Activo: CheckActivo.checked,
 
     };
-    console.log("id",Usuario.Id)
-
-
+   
    
 
     if (Usuario.Id == 0) {
@@ -396,7 +390,7 @@ function MostrarModal(modalId) {
 
 function CargarInputs(usuario) {
 
-    console.log(usuario);
+  
     TxtId.value = usuario.id,
     TxtNombre.value = usuario.nombre,
     SelectRol.value=usuario.rol_Id,

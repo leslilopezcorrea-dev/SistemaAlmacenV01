@@ -30,7 +30,6 @@ const tituloModal = document.getElementById("tituloModal");
 
 
 //EVENTOS
-
 btnAgregar.addEventListener("click", () => {
     LimpiarInputs();
     ValidarCreate(modalGeneralProducto, tituloModal,"Crear Producto")
@@ -72,7 +71,6 @@ table.addEventListener("click", (e) => {
 
 
 //CRUD
-
 function Save() {
     let Producto=
     {
@@ -86,7 +84,7 @@ function Save() {
 
 
     }
-    console.log("po", Producto)
+   
     if (Producto.id == 0) {
         Create(Producto);
     } else {
@@ -127,6 +125,8 @@ async function Create(Producto) {
             text: 'El producto se guardó correctamente'
         });
 
+        GetProducto()
+
     } catch(error) {
         Swal.fire({
             icon: 'error',
@@ -166,6 +166,7 @@ async function Update(Producto) {
             title: 'Guardado',
             text: 'El producto se modificó correctamente'
         });
+        GetProducto()
 
     } catch (error) {
         Swal.fire({
